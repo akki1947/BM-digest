@@ -4,9 +4,10 @@
 
 ## Milestones
 * **Phase 0:** Local workspace and GitHub repository setup.
-* **Phase 1:** Kliniko-themed Next.js portal, OpenFDA/PubMed/CrossRef feeds, Directory, and Policy page.
-* **Phase 2:** Modular architecture, Global Societies page (Global, MEA, India, China, Americas, Europe, APAC), live clock, and visitor counter.
-* **Phase 3:** Learning hub with 5 dedicated child views (Technical documents, Research Paper, Standards and safety, Engineering tools, Free Courses).
-* **Phase 4:** Free Engineering Software & Tools page covering 8 specialized biomedical domains.
-* **Phase 5:** Integrated Medical Equipment Resources under Learning, Manufacturer Portals under Directory, and expanded Directory to 34 verified resources.
-* **Phase 6 (Current):** Added dedicated Projects, Innovation & Design page across 8 tracks, decluttered 7-tab header, and cleaned UTF-8 text encoding.
+* **Phase 1:** Kliniko-themed Next.js portal, feeds, Directory, and Policy page.
+* **Phase 2:** Modular architecture, Societies page, live clock, and visitor counter.
+* **Phase 3:** Learning hub with 5 child views.
+* **Phase 4:** Engineering Software & Tools page across 8 domains.
+* **Phase 5:** Medical Equipment Resources under Learning and Manufacturer Portals under Directory.
+* **Phase 6:** Projects, Innovation & Design page across 8 tracks.
+* **Phase 7 (Current):** Single-line dynamic news feed (Biomedical News, Startups, New Discoveries), live Echo/ECG monitor, and live PubMed research under Learning.

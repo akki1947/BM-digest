@@ -22,7 +22,7 @@
   {
     "id": "sw-sig-3",
     "category": "Biomedical signal processing",
-    "name": "BioSPPy — Biosignal Processing in Python",
+    "name": "BioSPPy - Biosignal Processing in Python",
     "license": "Open Source (BSD-3)",
     "platform": "Cross-Platform (Python)",
     "summary": "Toolbox bundling signal filtering and feature extraction algorithms for BVP, ECG, EDA, EEG, EMG, and respiration signals.",

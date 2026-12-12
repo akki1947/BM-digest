@@ -2,7 +2,7 @@
   {
     "id": "prj-fyp-1",
     "category": "Final-year projects",
-    "title": "Johns Hopkins CBID — Biomedical Engineering Design Projects",
+    "title": "Johns Hopkins CBID - Biomedical Engineering Design Projects",
     "source": "Johns Hopkins CBID",
     "buildType": "Capstone & Clinical Needs",
     "disclaimer": "Academic / Research Reference",
@@ -24,7 +24,7 @@
   {
     "id": "prj-fyp-3",
     "category": "Final-year projects",
-    "title": "MIT OCW — Medical Device Design Capstone Projects",
+    "title": "MIT OCW - Medical Device Design Capstone Projects",
     "source": "MIT OpenCourseWare",
     "buildType": "Mechanical & Instrumentation Capstone",
     "disclaimer": "Academic / Research Reference",
@@ -35,7 +35,7 @@
   {
     "id": "prj-oss-1",
     "category": "Open-source biomedical projects",
-    "title": "OSHWA — Certified Open-Source Medical Hardware Directory",
+    "title": "OSHWA - Certified Open-Source Medical Hardware Directory",
     "source": "Open Source Hardware Assoc.",
     "buildType": "OSHWA Certified Hardware",
     "disclaimer": "Open Hardware (Non-Clinical)",
@@ -46,7 +46,7 @@
   {
     "id": "prj-oss-2",
     "category": "Open-source biomedical projects",
-    "title": "Open Source Medical Supplies (OSMS) — Device Library",
+    "title": "Open Source Medical Supplies (OSMS) - Device Library",
     "source": "OSMS Global Network",
     "buildType": "Community-Validated Medical Gear",
     "disclaimer": "Open Hardware (Non-Clinical)",
@@ -57,7 +57,7 @@
   {
     "id": "prj-oss-3",
     "category": "Open-source biomedical projects",
-    "title": "OpenFlexure — 3D-Printed Laboratory & Clinical Microscope",
+    "title": "OpenFlexure - 3D-Printed Laboratory & Clinical Microscope",
     "source": "University of Bath / OpenFlexure",
     "buildType": "Optics, Mechanics & Raspberry Pi",
     "disclaimer": "Research Prototype",
@@ -68,7 +68,7 @@
   {
     "id": "prj-pro-1",
     "category": "Medical device prototypes",
-    "title": "MIT E-Vent — Emergency Ventilator Prototype Documentation",
+    "title": "MIT E-Vent - Emergency Ventilator Prototype Documentation",
     "source": "MIT E-Vent Team",
     "buildType": "Electro-Mechanical Life Support",
     "disclaimer": "Research / Emergency Reference",
@@ -79,7 +79,7 @@
   {
     "id": "prj-pro-2",
     "category": "Medical device prototypes",
-    "title": "GliaX — Open-Source Stethoscope, Pulse Oximeter & Otoscope",
+    "title": "GliaX - Open-Source Stethoscope, Pulse Oximeter & Otoscope",
     "source": "Glia Free Medical Hardware",
     "buildType": "Low-Cost Diagnostic Prototypes",
     "disclaimer": "Open Hardware Prototype",
@@ -90,7 +90,7 @@
   {
     "id": "prj-pro-3",
     "category": "Medical device prototypes",
-    "title": "OpenVentilator & RespiraWorks — ICU Ventilator Prototype",
+    "title": "OpenVentilator & RespiraWorks - ICU Ventilator Prototype",
     "source": "RespiraWorks",
     "buildType": "Embedded Firmware & Flow Control",
     "disclaimer": "Open Hardware Prototype",
@@ -101,7 +101,7 @@
   {
     "id": "prj-res-1",
     "category": "Research project examples",
-    "title": "HardwareX — Open-Source Scientific & Biomedical Hardware",
+    "title": "HardwareX - Open-Source Scientific & Biomedical Hardware",
     "source": "Elsevier Open Access",
     "buildType": "Peer-Reviewed Hardware Papers",
     "disclaimer": "Peer-Reviewed Research",
@@ -112,7 +112,7 @@
   {
     "id": "prj-res-2",
     "category": "Research project examples",
-    "title": "PLOS ONE — Open-Source Labware & Bioinstrumentation Collection",
+    "title": "PLOS ONE - Open-Source Labware & Bioinstrumentation Collection",
     "source": "PLOS ONE",
     "buildType": "Reproducible Lab Prototypes",
     "disclaimer": "Peer-Reviewed Research",
@@ -123,7 +123,7 @@
   {
     "id": "prj-res-3",
     "category": "Research project examples",
-    "title": "eLife — Tools and Resources in Biomedical Engineering",
+    "title": "eLife - Tools and Resources in Biomedical Engineering",
     "source": "eLife Sciences",
     "buildType": "Translational Engineering Builds",
     "disclaimer": "Peer-Reviewed Research",
@@ -134,7 +134,7 @@
   {
     "id": "prj-3dp-1",
     "category": "3D printing",
-    "title": "NIH 3D — Peer-Reviewed Biomedical & Anatomical STL Library",
+    "title": "NIH 3D - Peer-Reviewed Biomedical & Anatomical STL Library",
     "source": "NIH / NIAID",
     "buildType": "STL / CAD Medical Models",
     "disclaimer": "Educational / Research Models",
@@ -145,7 +145,7 @@
   {
     "id": "prj-3dp-2",
     "category": "3D printing",
-    "title": "e-NABLE — Open-Source 3D-Printed Upper-Limb Prosthetics",
+    "title": "e-NABLE - Open-Source 3D-Printed Upper-Limb Prosthetics",
     "source": "Enabling The Future",
     "buildType": "Assistive Prosthetic Devices",
     "disclaimer": "Assistive Open Design",
@@ -167,7 +167,7 @@
   {
     "id": "prj-elc-1",
     "category": "Electronics projects",
-    "title": "OpenBCI — Open-Source EEG, EMG & ECG Biosensing Hardware",
+    "title": "OpenBCI - Open-Source EEG, EMG & ECG Biosensing Hardware",
     "source": "OpenBCI",
     "buildType": "Biopotential Amplifier Boards",
     "disclaimer": "Research / Educational Hardware",
@@ -178,7 +178,7 @@
   {
     "id": "prj-elc-2",
     "category": "Electronics projects",
-    "title": "Backyard Brains — DIY Electrophysiology & Bio-Amplifier Builds",
+    "title": "Backyard Brains - DIY Electrophysiology & Bio-Amplifier Builds",
     "source": "Backyard Brains",
     "buildType": "Educational Bio-Instrumentation",
     "disclaimer": "Educational Hardware",
@@ -189,7 +189,7 @@
   {
     "id": "prj-elc-3",
 "category": "Electronics projects",
-"title": "Analog Devices — Biomedical Front-End Reference Circuits",
+"title": "Analog Devices - Biomedical Front-End Reference Circuits",
 "source": "Analog Devices",
 "buildType": "Validated Analog Reference Designs",
 "disclaimer": "Engineering Reference Design",
@@ -200,7 +200,7 @@
 {
 "id": "prj-rob-1",
 "category": "Robotics",
-"title": "dVRK — da Vinci Research Kit (Surgical Robotics Platform)",
+"title": "dVRK - da Vinci Research Kit (Surgical Robotics Platform)",
 "source": "Johns Hopkins / WPI / Intuitive",
 "buildType": "Teleoperated Surgical Robotics",
 "disclaimer": "Academic Research Platform",
@@ -211,7 +211,7 @@
 {
 "id": "prj-rob-2",
 "category": "Robotics",
-"title": "OpenExo — Open-Source Rehabilitation Exoskeleton Framework",
+"title": "OpenExo - Open-Source Rehabilitation Exoskeleton Framework",
 "source": "Northern Arizona University",
 "buildType": "Wearable Assistive Robotics",
 "disclaimer": "Research Prototype",
@@ -222,7 +222,7 @@
 {
 "id": "prj-rob-3",
 "category": "Robotics",
-"title": "CHAI3D — Open-Source Haptics & Surgical Simulation Engine",
+"title": "CHAI3D - Open-Source Haptics & Surgical Simulation Engine",
 "source": "Stanford / CHAI3D",
 "buildType": "Force-Feedback & Medical Haptics",
 "disclaimer": "Research Software & Hardware",
@@ -233,7 +233,7 @@
 {
 "id": "prj-des-1",
 "category": "Design resources",
-"title": "U.S. FDA — Design Control Guidance for Medical Device Manufacturers",
+"title": "U.S. FDA - Design Control Guidance for Medical Device Manufacturers",
 "source": "U.S. FDA CDRH",
 "buildType": "Design History File (DHF) & V&V",
 "disclaimer": "Regulatory Design Guide",
@@ -244,7 +244,7 @@
 {
 "id": "prj-des-2",
 "category": "Design resources",
-"title": "Stanford Mussallem Center for Biodesign — Innovation Process",
+"title": "Stanford Mussallem Center for Biodesign - Innovation Process",
 "source": "Stanford Biodesign",
 "buildType": "Needs-Driven MedTech Biodesign",
 "disclaimer": "Educational Framework",
@@ -255,7 +255,7 @@
 {
 "id": "prj-des-3",
 "category": "Design resources",
-"title": "MatWeb — Medical-Grade Polymers & Biomaterials Property Index",
+"title": "MatWeb - Medical-Grade Polymers & Biomaterials Property Index",
 "source": "MatWeb Material Data",
 "buildType": "Biocompatible Materials Selection",
 "disclaimer": "Engineering Material Reference",

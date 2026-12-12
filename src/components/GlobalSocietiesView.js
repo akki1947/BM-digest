@@ -17,6 +17,7 @@ const h = React.createElement;
 
 const REGIONS = [
   'All Regions',
+  'Conferences & Events',
   'Global',
 'Middle East & Africa',
 'India',
@@ -101,7 +102,7 @@ export default function GlobalSocietiesView({ societies = [], onBackHome }) {
                 className:
                   'text-2xl sm:text-3xl font-extrabold text-[#0B1E45] tracking-tight'
               },
-              'Global Biomedical Engineering Societies'
+              'Global Biomedical Societies & Conferences'
             ),
             h(
               'p',

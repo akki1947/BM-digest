@@ -62,7 +62,7 @@ const SUBCATEGORIES = [
   }
 ];
 
-export default function LearningView({ items = [], onBackHome }) {
+export default function LearningView({ items = [], liveResearch = [], onBackHome }) {
   const [activeChild, setActiveChild] = useState(null);
   const [subTagFilter, setSubTagFilter] = useState('All');
 
@@ -73,14 +73,14 @@ export default function LearningView({ items = [], onBackHome }) {
 
   const childItems = useMemo(() => {
     if (!activeChild) return [];
-    const base = items.filter((i) => i.category === activeChild);
+    const base = allLearningItems.filter((i) => i.category === activeChild);
     if (subTagFilter === 'All') return base;
     return base.filter((i) => i.tag === subTagFilter);
   }, [activeChild, subTagFilter, items]);
 
   const childTags = useMemo(() => {
     if (!activeChild) return [];
-    const base = items.filter((i) => i.category === activeChild);
+    const base = allLearningItems.filter((i) => i.category === activeChild);
     const unique = Array.from(new Set(base.map((i) => i.tag).filter(Boolean)));
     return unique.length > 1 ? ['All', ...unique] : [];
   }, [activeChild, items]);
@@ -303,7 +303,7 @@ h(
 { className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' },
 ...SUBCATEGORIES.map((sub) => {
 const SubIcon = sub.icon;
-const count = items.filter((i) => i.category === sub.id).length;
+const count = allLearningItems.filter((i) => i.category === sub.id).length;
 return h(
 'button',
 {

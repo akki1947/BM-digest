@@ -286,23 +286,6 @@
                  ]
     },
     {
-        "id":  "physionet-signals",
-        "title":  "PhysioNet - Physiological Signal \u0026 Software Repository",
-        "category":  "Medical Equipment Directory",
-        "role":  "Academic",
-        "equipmentType":  "ECG, EEG, PPG Signals, Datasets \u0026 Tutorials",
-        "accessType":  "Open and controlled-access resources",
-        "summary":  "MIT archive of clinical physiological waveform databases, open-source signal analysis software, and tutorials.",
-        "sourceName":  "MIT PhysioNet",
-        "externalUrl":  "https://physionet.org",
-        "tags":  [
-                     "ECG",
-                     "EEG",
-                     "Datasets",
-                     "Biosignals"
-                 ]
-    },
-    {
         "id":  "bme-global-health",
         "title":  "BME for Global Health - Equipment \u0026 HTM Education",
         "category":  "Healthcare Technology Management",
@@ -419,121 +402,122 @@
                  ]
     },
     {
-        "id":  "gnu-octave",
-        "title":  "GNU Octave - Scientific Computing \u0026 Numerical Analysis",
-        "category":  "Open-Source Software \u0026 Modeling",
+        "id":  "physionet-signals",
+        "title":  "PhysioNet - Clinical Waveform \u0026 Signal Databases (MIT)",
+        "category":  "Biomedical Datasets",
         "role":  "R\u0026D",
-        "equipmentType":  "Scientific Computing \u0026 Matrix Simulation",
-        "accessType":  "Free open-source software",
-        "summary":  "High-level numerical computing environment compatible with MATLAB scripts for physiological modeling and signal analysis.",
-        "sourceName":  "GNU Project",
-        "externalUrl":  "https://octave.org",
+        "equipmentType":  "ECG, EEG, PPG, ICU \u0026 Wearable Signals",
+        "accessType":  "Open and credentialed-access datasets",
+        "summary":  "Gold-standard physiological signal archive (MIT-BIH Arrhythmia, MIMIC Waveform) with open and credentialed research access.",
+        "sourceName":  "MIT PhysioNet",
+        "externalUrl":  "https://physionet.org",
         "tags":  [
-                     "NumericalAnalysis",
-                     "MATLABCompatible",
-                     "Simulation"
+                     "ECG",
+                     "EEG",
+                     "Waveforms",
+                     "Benchmarks"
                  ]
     },
     {
-        "id":  "3d-slicer",
-        "title":  "3D Slicer - Medical Image Visualization \u0026 Analysis",
-        "category":  "Open-Source Software \u0026 Modeling",
+        "id":  "tcia-imaging",
+        "title":  "TCIA - The Cancer Imaging Archive (NCI)",
+        "category":  "Biomedical Datasets",
         "role":  "R\u0026D",
-        "equipmentType":  "3D DICOM Visualization \u0026 Surgical Planning",
-        "accessType":  "Free open-source software",
-        "summary":  "Extensible platform for 3D medical image computing, multi-planar reconstruction, segmentation, and anatomical STL export.",
-        "sourceName":  "3D Slicer Community",
-        "externalUrl":  "https://slicer.org",
+        "equipmentType":  "De-Identified CT, MRI, PET \u0026 Histopathology",
+        "accessType":  "Free open-access DICOM collections",
+        "summary":  "National Cancer Institute repository of de-identified clinical DICOM imaging collections and segmentation masks for medical AI.",
+        "sourceName":  "NCI / TCIA",
+        "externalUrl":  "https://cancerimagingarchive.net",
         "tags":  [
                      "DICOM",
-                     "3DVisualization",
-                     "Segmentation",
-                     "STL"
+                     "CT",
+                     "MRI",
+                     "Radiomics"
                  ]
     },
     {
-        "id":  "imagej-fiji",
-        "title":  "ImageJ / Fiji - Biomedical Image Processing",
-        "category":  "Open-Source Software \u0026 Modeling",
+        "id":  "openneuro-bids",
+        "title":  "OpenNeuro - Open BIDS Neuroimaging \u0026 EEG Datasets",
+        "category":  "Biomedical Datasets",
         "role":  "Academic",
-        "equipmentType":  "Microscopy \u0026 Cellular Image Analysis",
-        "accessType":  "Free open-source software",
-        "summary":  "Public-domain Java image processing platform widely used for fluorescence microscopy, histology, and quantitative imaging.",
-        "sourceName":  "NIH / ImageJ",
-        "externalUrl":  "https://imagej.net",
+        "equipmentType":  "MRI, MEG, EEG, iEEG \u0026 fNIRS Datasets",
+        "accessType":  "Free public domain (CC0) datasets",
+        "summary":  "Open platform sharing validated BIDS-formatted neuroimaging and electrophysiology datasets for reproducible neuroscience.",
+        "sourceName":  "Stanford / OpenNeuro",
+        "externalUrl":  "https://openneuro.org",
         "tags":  [
-                     "Microscopy",
-                     "ImageAnalysis",
-                     "NIH",
-                     "Plugins"
+                     "BIDS",
+                     "Neuroimaging",
+                     "EEG",
+                     "CC0"
                  ]
     },
     {
-        "id":  "mitk-toolkit",
-        "title":  "MITK - Medical Imaging Interaction Toolkit",
-        "category":  "Open-Source Software \u0026 Modeling",
+        "id":  "mimic-iv-clinical",
+        "title":  "MIMIC-IV - Critical Care \u0026 ICU Electronic Health Dataset",
+        "category":  "Biomedical Datasets",
         "role":  "R\u0026D",
-        "equipmentType":  "Medical Imaging \u0026 Image-Guided Therapy",
-        "accessType":  "Free open-source software",
-        "summary":  "C++ software framework combining ITK and VTK for building interactive medical imaging and surgical navigation applications.",
-        "sourceName":  "DKFZ German Cancer Research",
-        "externalUrl":  "https://mitk.org",
+        "equipmentType":  "De-Identified ICU Vitals, Labs \u0026 Ventilator Logs",
+        "accessType":  "Credentialed access (Free after CITI training)",
+        "summary":  "Comprehensive critical care dataset featuring ICU bedside monitor trends, ventilator settings, and clinical outcomes.",
+        "sourceName":  "MIT LCP / PhysioNet",
+        "externalUrl":  "https://physionet.org",
         "tags":  [
-                     "C++",
-                     "VTK",
-                     "ITK",
-                     "SurgicalNavigation"
+                     "ICU",
+                     "CriticalCare",
+                     "ClinicalAI",
+                     "MIMIC"
                  ]
     },
     {
-        "id":  "kicad-eda",
-        "title":  "KiCad - Electronic Circuit \u0026 PCB Design Suite",
-        "category":  "Open-Source Software \u0026 Modeling",
-        "role":  "R\u0026D",
-        "equipmentType":  "Schematic Capture, SPICE \u0026 PCB Layout",
-        "accessType":  "Free open-source software",
-        "summary":  "Cross-platform electronics design automation suite with integrated SPICE simulation for medical sensor and PCB prototyping.",
-        "sourceName":  "KiCad Project",
-        "externalUrl":  "https://kicad.org",
+        "id":  "aami-careers-hub",
+        "title":  "AAMI Career Center - Clinical Engineering \u0026 HTM Jobs",
+        "category":  "Career Opportunities",
+        "role":  "Clinical/HTM",
+        "equipmentType":  "BMET, Clinical Engineer \u0026 HTM Director Roles",
+        "accessType":  "Free job search; free resume posting",
+        "summary":  "Dedicated healthcare technology management job board connecting hospital biomedical technicians and clinical engineers with employers.",
+        "sourceName":  "AAMI Career Center",
+        "externalUrl":  "https://aami.org",
         "tags":  [
-                     "PCB",
-                     "CircuitDesign",
-                     "SPICE",
-                     "Hardware"
+                     "BMET",
+                     "HTMJobs",
+                     "ClinicalEngineer"
                  ]
     },
     {
-        "id":  "itk-toolkit",
-        "title":  "ITK - Insight Segmentation \u0026 Registration Toolkit",
-        "category":  "Open-Source Software \u0026 Modeling",
+        "id":  "ieee-embs-careers",
+        "title":  "IEEE EMBS \u0026 Job Site - MedTech R\u0026D \u0026 Academic Positions",
+        "category":  "Career Opportunities",
         "role":  "R\u0026D",
-        "equipmentType":  "Multi-Dimensional Medical Image Processing",
-        "accessType":  "Free open-source software",
-        "summary":  "NLM open-source cross-platform library providing advanced algorithms for medical image registration and segmentation.",
-        "sourceName":  "Kitware / NLM",
-        "externalUrl":  "https://itk.org",
+        "equipmentType":  "Medical Device R\u0026D, Postdoc \u0026 Faculty Roles",
+        "accessType":  "Free global job discovery",
+        "summary":  "International biomedical engineering job portal featuring R\u0026D, regulatory affairs, imaging scientist, and academic positions.",
+        "sourceName":  "IEEE Job Site",
+        "externalUrl":  "https://ieee.org",
         "tags":  [
-                     "Registration",
-                     "Segmentation",
-                     "MedicalImaging",
-                     "C++"
+                     "MedTechJobs",
+                     "R\u0026D",
+                     "Postdoc",
+                     "Global"
                  ]
     },
     {
-        "id":  "opensim-biomech",
-        "title":  "OpenSim - Musculoskeletal Modelling \u0026 Biomechanics",
-        "category":  "Open-Source Software \u0026 Modeling",
-        "role":  "R\u0026D",
-        "equipmentType":  "Neuromusculoskeletal Dynamics \u0026 Gait Analysis",
-        "accessType":  "Free research software",
-        "summary":  "Stanford open-source software system for building dynamic musculoskeletal models, gait simulations, and prosthetic design.",
-        "sourceName":  "Stanford / SimTK",
-        "externalUrl":  "https://stanford.edu",
+        "id":  "gcc-uae-bme-careers",
+        "title":  "GCC \u0026 UAE Healthcare Engineering Career Portals (DOH / DHA)",
+        "category":  "Career Opportunities",
+        "role":  "Clinical/HTM",
+        "equipmentType":  "Hospital Clinical Engineering \u0026 MedTech Specialists",
+        "accessType":  "Free public career portals",
+        "summary":  "Official healthcare regulator and hospital network career portals for biomedical engineers across Abu Dhabi, Dubai, and the GCC.",
+        "sourceName":  "UAE / GCC Health Networks",
+        "externalUrl":  "https://doh.gov.ae",
         "tags":  [
-                     "Biomechanics",
-                     "GaitAnalysis",
-                     "Prosthetics",
-                     "Modeling"
+                     "UAE",
+                     "AbuDhabi",
+                     "Dubai",
+                     "GCC",
+                     "ClinicalEngineering"
                  ]
     }
 ]

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { Search, X, Plus, Leaf, Menu } from 'lucide-react';
 import HomeView from './HomeView';
 import DirectoryView from './DirectoryView';
@@ -29,18 +29,25 @@ learningItems = []
 }) {
 const [activeNav, setActiveNav] = useState('home');
 const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-const homeItems = useMemo(
-() => [...initialNews, ...directoryItems],
-[initialNews, directoryItems]
-);
+const [headerSearchOpen, setHeaderSearchOpen] = useState(false);
+const [headerQuery, setHeaderQuery] = useState('');
 const handleNavSelect = (navKey) => {
 setMobileMenuOpen(false);
 setActiveNav(navKey);
 window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 const handleSearchFocus = () => {
+if (activeNav === 'home') {
+setHeaderSearchOpen((prev) => !prev);
+setTimeout(() => {
+const el = document.getElementById('header-home-search');
+if (el) el.focus();
+}, 50);
+return;
+}
 if (activeNav === 'policy' || activeNav === 'learning') {
 handleNavSelect('home');
+setHeaderSearchOpen(true);
 return;
 }
 const inputId =
@@ -50,9 +57,7 @@ activeNav === 'projects'
 ? 'software-search-input'
 : activeNav === 'societies'
 ? 'societies-search-input'
-: activeNav === 'directory'
-? 'directory-search-input'
-: 'global-search-input';
+: 'directory-search-input';
 const input = document.getElementById(inputId);
 if (input) {
 input.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -71,14 +76,18 @@ h(
 'div',
 {
 className:
-'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3'
+'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2'
 },
 h(
 'button',
 {
 type: 'button',
-onClick: () => handleNavSelect('home'),
-className: 'flex items-center gap-2.5 min-w-0 text-left cursor-pointer shrink-0'
+onClick: () => {
+setHeaderQuery('');
+setHeaderSearchOpen(false);
+handleNavSelect('home');
+},
+className: 'flex items-center gap-2 min-w-0 text-left cursor-pointer shrink-0'
 },
 h(
 'div',
@@ -118,7 +127,7 @@ key: nav.id,
 type: 'button',
 onClick: () => handleNavSelect(nav.id),
 className:
-'relative px-3 lg:px-4 flex items-center whitespace-nowrap transition-all duration-300 ease-out cursor-pointer ' +
+'relative px-2.5 lg:px-3.5 flex items-center whitespace-nowrap transition-all duration-300 ease-out cursor-pointer ' +
 (isActive
 ? 'bg-[#0B1E45] text-white'
 : 'text-white/85 hover:text-white hover:bg-white/10')
@@ -134,18 +143,20 @@ className:
 ),
 h(
 'div',
-{ className: 'flex items-center gap-2.5 shrink-0' },
+{ className: 'flex items-center gap-2 shrink-0' },
 h(GlobalClock),
 h(
 'button',
 {
 type: 'button',
 onClick: handleSearchFocus,
-'aria-label': 'Focus search',
+'aria-label': 'Search portal',
 className:
 'h-9 w-9 rounded-full bg-[#0C234B] hover:bg-[#1E98B0] hover:text-white flex items-center justify-center text-[#1E98B0] transition-colors duration-200 cursor-pointer'
 },
-h(Search, { className: 'h-4 w-4' })
+headerSearchOpen && activeNav === 'home'
+? h(X, { className: 'h-4 w-4' })
+: h(Search, { className: 'h-4 w-4' })
 ),
 h(
 'button',
@@ -160,6 +171,41 @@ mobileMenuOpen ? h(X, { className: 'h-5 w-5' }) : h(Menu, { className: 'h-5 w-5'
 )
 )
 ),
+// Expandable Header Search Bar when Search Icon is Clicked on Home
+headerSearchOpen && activeNav === 'home'
+? h(
+'div',
+{ className: 'bg-[#0B1E45] border-t border-white/10 px-4 py-3' },
+h(
+'div',
+{ className: 'max-w-3xl mx-auto relative flex items-center' },
+h(Search, {
+className: 'absolute left-3.5 h-4 w-4 text-[#4FD1E8] pointer-events-none'
+}),
+h('input', {
+id: 'header-home-search',
+type: 'text',
+value: headerQuery,
+onChange: (e) => setHeaderQuery(e.target.value),
+placeholder: 'Filter live FDA recalls, PubMed research, journals, and Zenodo datasets...',
+className:
+'w-full pl-10 pr-10 py-2 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-[#4FD1E8]'
+}),
+headerQuery
+? h(
+'button',
+{
+type: 'button',
+onClick: () => setHeaderQuery(''),
+'aria-label': 'Clear search',
+className: 'absolute right-3.5 text-slate-300 hover:text-white cursor-pointer'
+},
+h(X, { className: 'h-4 w-4' })
+)
+: null
+)
+)
+: null,
 mobileMenuOpen
 ? h(
 'div',
@@ -217,8 +263,13 @@ onBackHome: () => handleNavSelect('home')
 onBackHome: () => handleNavSelect('home')
 })
 : h(HomeView, {
-items: homeItems,
-onBackHome: () => handleNavSelect('home')
+items: initialNews,
+headerQuery: headerQuery,
+onClearHeaderQuery: () => setHeaderQuery(''),
+onBackHome: () => {
+setHeaderQuery('');
+handleNavSelect('home');
+}
 })
 );
 }

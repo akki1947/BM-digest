@@ -18,7 +18,7 @@ import {
   ExternalLink,
   ArrowLeft,
   Building2,
-  Terminal,
+  Database,
   CheckCircle2,
   Info
 } from 'lucide-react';
@@ -27,7 +27,7 @@ const h = React.createElement;
 
 const DIRECTORY_CATEGORIES = [
   { id: 'All', label: 'All Directory Resources', icon: Layers },
-  { id: 'Open-Source Software & Modeling', label: 'Open-Source Software', icon: Terminal },
+  { id: 'Biomedical Datasets', label: 'Biomedical Datasets', icon: Database },
   { id: 'Medical Equipment Directory', label: 'Medical Equipment', icon: Cpu },
   { id: 'Manufacturer Portals', label: 'Manufacturer Portals', icon: Building2 },
   { id: 'Engineering Knowledge', label: 'Engineering Knowledge', icon: Wrench },

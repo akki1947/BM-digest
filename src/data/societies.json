@@ -1,189 +1,355 @@
 [
-  {
-    "id": "ifmbe-global",
-    "name": "IFMBE — International Federation for Medical and Biological Engineering",
-    "acronym": "IFMBE",
-    "region": "Global",
-    "country": "International (WHO NGO)",
-    "focus": "Global Clinical & Biomedical Engineering",
-    "description": "Umbrella global federation uniting national biomedical and clinical engineering societies, organizing the World Congress, and advancing Clinical Engineering worldwide.",
-    "url": "https://ifmbe.org",
-    "tags": ["Global", "ClinicalEngineering", "WorldCongress", "Standards"]
-  },
-  {
-    "id": "ieee-embs",
-    "name": "IEEE Engineering in Medicine and Biology Society",
-    "acronym": "IEEE EMBS",
-    "region": "Global",
-    "country": "International",
-    "focus": "MedTech R&D, Biosignals & Imaging",
-    "description": "World's largest international society of biomedical engineers offering peer-reviewed journals, technical committees, regional chapters, and flagship EMBC conferences.",
-    "url": "https://embs.org",
-    "tags": ["R&D", "Journals", "Conferences", "Chapters"]
-  },
-  {
-    "id": "ema-uae",
-    "name": "Emirates Medical Association — Biomedical & Health Tech Network",
-    "acronym": "EMA UAE",
-    "region": "Middle East & Africa",
-    "country": "United Arab Emirates",
-    "focus": "UAE Healthcare Technology & Medical Conferences",
-    "description": "National medical and healthcare professional association in the UAE supporting clinical engineering forums, medical device exhibitions, and continuing professional development.",
-    "url": "https://ema.ae",
-    "tags": ["UAE", "AbuDhabi", "Dubai", "HealthcareTech"]
-  },
-  {
-    "id": "ssbe-ksa",
-    "name": "Saudi Society of Biomedical Engineering",
-    "acronym": "SSBE",
-    "region": "Middle East & Africa",
-    "country": "Saudi Arabia",
-    "focus": "Clinical Engineering & HTM Standards",
-    "description": "Dedicated national society advancing biomedical engineering education, hospital technology management, and regulatory collaboration across Saudi Arabia and the GCC.",
-    "url": "https://ssbe.org.sa",
-    "tags": ["SaudiArabia", "GCC", "HTM", "ClinicalEngineering"]
-  },
-  {
-    "id": "afbe-africa",
-    "name": "IFMBE African Regional Group & Biomedical Networks",
-    "acronym": "IFMBE Africa",
-    "region": "Middle East & Africa",
-    "country": "Pan-African",
-    "focus": "Medical Equipment Capacity & HTM",
-    "description": "Regional network strengthening clinical engineering capacity, medical equipment maintenance, and academic collaboration across African healthcare systems.",
-    "url": "https://ifmbe.org",
-    "tags": ["Africa", "CapacityBuilding", "HTM", "GlobalHealth"]
-  },
-  {
-    "id": "bmesi-india",
-    "name": "Biomedical Engineering Society of India",
-    "acronym": "BMESI",
-    "region": "India",
-    "country": "India",
-    "focus": "Biomedical Education, HTM & MedTech",
-    "description": "National professional society uniting biomedical engineers, clinical technologists, and academic departments across India.",
-    "url": "https://bmesi.org.in",
-    "tags": ["India", "Education", "ClinicalEngineering", "Conferences"]
-  },
-  {
-    "id": "sbaoi-india",
-    "name": "Society for Biomaterials and Artificial Organs (India)",
-    "acronym": "SBAOI",
-    "region": "India",
-    "country": "India",
-    "focus": "Biomaterials, Implants & Tissue Engineering",
-    "description": "Leading Indian scientific society advancing medical implants, biocompatible materials, artificial organs, and translational MedTech research.",
-    "url": "https://sbaoi.org",
-    "tags": ["India", "Biomaterials", "ArtificialOrgans", "Implants"]
-  },
-  {
-    "id": "csbme-china",
-    "name": "Chinese Society of Biomedical Engineering",
-    "acronym": "CSBME",
-    "region": "China",
-    "country": "China",
-    "focus": "Medical Instrumentation, Imaging & Clinical Engineering",
-    "description": "National academic and engineering society under CAST representing biomedical researchers, medical device engineers, and clinical engineering divisions across China.",
-    "url": "http://csbme.org",
-    "tags": ["China", "MedicalImaging", "Instrumentation", "ClinicalEngineering"]
-  },
-  {
-    "id": "hkie-bmd",
-    "name": "Hong Kong Institution of Engineers — Biomedical Division",
-    "acronym": "HKIE BMD",
-    "region": "China",
-    "country": "Hong Kong, China",
-    "focus": "Professional BME Accreditation & Hospital Engineering",
-    "description": "Dedicated biomedical division advancing professional engineering qualification, medical device regulation, and clinical engineering practice in Hong Kong and the Greater Bay Area.",
-    "url": "https://hkie.org.hk",
-    "tags": ["China", "HongKong", "Accreditation", "HTM"]
-  },
-  {
-    "id": "aami-usa",
-    "name": "Association for the Advancement of Medical Instrumentation",
-    "acronym": "AAMI",
-    "region": "Americas",
-    "country": "United States / Global",
-    "focus": "HTM, Sterilization & CBET Certification",
-    "description": "Premier authority for healthcare technology management standards, medical device sterilization guidelines, and CBET/CCET professional certifications.",
-    "url": "https://aami.org",
-    "tags": ["CBET", "HTM", "Sterilization", "Standards"]
-  },
-  {
-    "id": "bmes-usa",
-    "name": "Biomedical Engineering Society",
-    "acronym": "BMES",
-    "region": "Americas",
-    "country": "United States",
-    "focus": "Bioengineering Research, Industry & Careers",
-    "description": "Leading professional society for biomedical engineering researchers, students, and medical device innovators with annual meetings and career portals.",
-    "url": "https://bmes.org",
-    "tags": ["Bioengineering", "Careers", "Students", "R&D"]
-  },
-  {
-    "id": "acce-clinical",
-    "name": "American College of Clinical Engineering",
-    "acronym": "ACCE",
-    "region": "Americas",
-    "country": "United States / International",
-    "focus": "Hospital Clinical Engineering & CCE",
-    "description": "International organization dedicated to establishing clinical engineering standards, hospital technology leadership, and Certified Clinical Engineer (CCE) credentialing.",
-    "url": "https://accenet.org",
-    "tags": ["ClinicalEngineering", "CCE", "HospitalLeadership", "HTM"]
-  },
-  {
-    "id": "eambes-europe",
-    "name": "European Alliance for Medical and Biological Engineering & Science",
-    "acronym": "EAMBES",
-    "region": "Europe",
-    "country": "European Union",
-    "focus": "EU MedTech Policy, Research & Societies",
-    "description": "European federation representing national biomedical engineering societies and academic institutions across Europe in policy and research initiatives.",
-    "url": "https://eambes.org",
-    "tags": ["Europe", "EUMDR", "Research", "Policy"]
-  },
-  {
-    "id": "ipem-uk",
-    "name": "Institute of Physics and Engineering in Medicine",
-    "acronym": "IPEM",
-    "region": "Europe",
-    "country": "United Kingdom",
-    "focus": "Clinical Engineering, Medical Physics & NHS",
-    "description": "UK professional body and learned society for clinical engineers, medical physicists, and healthcare technologists working across hospitals and academia.",
-    "url": "https://ipem.ac.uk",
-    "tags": ["UK", "ClinicalEngineering", "MedicalPhysics", "Training"]
-  },
-  {
-    "id": "dgbmt-germany",
-    "name": "German Society for Biomedical Engineering (VDE DGBMT)",
-    "acronym": "VDE DGBMT",
-    "region": "Europe",
-    "country": "Germany",
-    "focus": "Medical Device Engineering & Standards",
-    "description": "Leading German scientific and technical society connecting MedTech manufacturers, clinical engineers, and regulatory experts across DACH.",
-    "url": "https://vde.com",
-    "tags": ["Germany", "MedTech", "Standards", "Innovation"]
-  },
-  {
-    "id": "jsmbe-japan",
-    "name": "Japanese Society for Medical and Biological Engineering",
-    "acronym": "JSMBE",
-    "region": "Asia-Pacific",
-    "country": "Japan",
-    "focus": "Medical Electronics, Robotics & Bioengineering",
-    "description": "Historic Japanese academic and engineering society advancing medical instrumentation, surgical robotics, and physiological measurement.",
-    "url": "https://jsmbe.org",
-    "tags": ["Japan", "MedicalRobotics", "Instrumentation", "Research"]
-  },
-  {
-    "id": "ea-biomed-au",
-    "name": "Engineers Australia — Biomedical College",
-    "acronym": "EA Biomedical",
-    "region": "Asia-Pacific",
-    "country": "Australia",
-    "focus": "Chartered Biomedical Engineering & HTM",
-    "description": "National college supporting chartered biomedical engineers, hospital clinical engineering teams, and regulatory standards across Australia and ANZ.",
-    "url": "https://engineersaustralia.org.au",
-    "tags": ["Australia", "CharteredEngineer", "HTM", "ANZ"]
-  }
+    {
+        "id":  "ifmbe-global",
+        "name":  "IFMBE - International Federation for Medical and Biological Engineering",
+        "acronym":  "IFMBE",
+        "region":  "Global",
+        "country":  "International (WHO NGO)",
+        "focus":  "Global Clinical \u0026 Biomedical Engineering",
+        "description":  "Umbrella global federation uniting national biomedical and clinical engineering societies, organizing the World Congress, and advancing Clinical Engineering worldwide.",
+        "url":  "https://ifmbe.org",
+        "tags":  [
+                     "Global",
+                     "ClinicalEngineering",
+                     "WorldCongress",
+                     "Standards"
+                 ]
+    },
+    {
+        "id":  "ieee-embs",
+        "name":  "IEEE Engineering in Medicine and Biology Society",
+        "acronym":  "IEEE EMBS",
+        "region":  "Global",
+        "country":  "International",
+        "focus":  "MedTech R\u0026D, Biosignals \u0026 Imaging",
+        "description":  "World\u0027s largest international society of biomedical engineers offering peer-reviewed journals, technical committees, regional chapters, and flagship EMBC conferences.",
+        "url":  "https://embs.org",
+        "tags":  [
+                     "R\u0026D",
+                     "Journals",
+                     "Conferences",
+                     "Chapters"
+                 ]
+    },
+    {
+        "id":  "ema-uae",
+        "name":  "Emirates Medical Association - Biomedical \u0026 Health Tech Network",
+        "acronym":  "EMA UAE",
+        "region":  "Middle East \u0026 Africa",
+        "country":  "United Arab Emirates",
+        "focus":  "UAE Healthcare Technology \u0026 Medical Conferences",
+        "description":  "National medical and healthcare professional association in the UAE supporting clinical engineering forums, medical device exhibitions, and continuing professional development.",
+        "url":  "https://ema.ae",
+        "tags":  [
+                     "UAE",
+                     "AbuDhabi",
+                     "Dubai",
+                     "HealthcareTech"
+                 ]
+    },
+    {
+        "id":  "ssbe-ksa",
+        "name":  "Saudi Society of Biomedical Engineering",
+        "acronym":  "SSBE",
+        "region":  "Middle East \u0026 Africa",
+        "country":  "Saudi Arabia",
+        "focus":  "Clinical Engineering \u0026 HTM Standards",
+        "description":  "Dedicated national society advancing biomedical engineering education, hospital technology management, and regulatory collaboration across Saudi Arabia and the GCC.",
+        "url":  "https://ssbe.org.sa",
+        "tags":  [
+                     "SaudiArabia",
+                     "GCC",
+                     "HTM",
+                     "ClinicalEngineering"
+                 ]
+    },
+    {
+        "id":  "afbe-africa",
+        "name":  "IFMBE African Regional Group \u0026 Biomedical Networks",
+        "acronym":  "IFMBE Africa",
+        "region":  "Middle East \u0026 Africa",
+        "country":  "Pan-African",
+        "focus":  "Medical Equipment Capacity \u0026 HTM",
+        "description":  "Regional network strengthening clinical engineering capacity, medical equipment maintenance, and academic collaboration across African healthcare systems.",
+        "url":  "https://ifmbe.org",
+        "tags":  [
+                     "Africa",
+                     "CapacityBuilding",
+                     "HTM",
+                     "GlobalHealth"
+                 ]
+    },
+    {
+        "id":  "bmesi-india",
+        "name":  "Biomedical Engineering Society of India",
+        "acronym":  "BMESI",
+        "region":  "India",
+        "country":  "India",
+        "focus":  "Biomedical Education, HTM \u0026 MedTech",
+        "description":  "National professional society uniting biomedical engineers, clinical technologists, and academic departments across India.",
+        "url":  "https://bmesi.org.in",
+        "tags":  [
+                     "India",
+                     "Education",
+                     "ClinicalEngineering",
+                     "Conferences"
+                 ]
+    },
+    {
+        "id":  "sbaoi-india",
+        "name":  "Society for Biomaterials and Artificial Organs (India)",
+        "acronym":  "SBAOI",
+        "region":  "India",
+        "country":  "India",
+        "focus":  "Biomaterials, Implants \u0026 Tissue Engineering",
+        "description":  "Leading Indian scientific society advancing medical implants, biocompatible materials, artificial organs, and translational MedTech research.",
+        "url":  "https://sbaoi.org",
+        "tags":  [
+                     "India",
+                     "Biomaterials",
+                     "ArtificialOrgans",
+                     "Implants"
+                 ]
+    },
+    {
+        "id":  "csbme-china",
+        "name":  "Chinese Society of Biomedical Engineering",
+        "acronym":  "CSBME",
+        "region":  "China",
+        "country":  "China",
+        "focus":  "Medical Instrumentation, Imaging \u0026 Clinical Engineering",
+        "description":  "National academic and engineering society under CAST representing biomedical researchers, medical device engineers, and clinical engineering divisions across China.",
+        "url":  "http://csbme.org",
+        "tags":  [
+                     "China",
+                     "MedicalImaging",
+                     "Instrumentation",
+                     "ClinicalEngineering"
+                 ]
+    },
+    {
+        "id":  "hkie-bmd",
+        "name":  "Hong Kong Institution of Engineers - Biomedical Division",
+        "acronym":  "HKIE BMD",
+        "region":  "China",
+        "country":  "Hong Kong, China",
+        "focus":  "Professional BME Accreditation \u0026 Hospital Engineering",
+        "description":  "Dedicated biomedical division advancing professional engineering qualification, medical device regulation, and clinical engineering practice in Hong Kong and the Greater Bay Area.",
+        "url":  "https://hkie.org.hk",
+        "tags":  [
+                     "China",
+                     "HongKong",
+                     "Accreditation",
+                     "HTM"
+                 ]
+    },
+    {
+        "id":  "aami-usa",
+        "name":  "Association for the Advancement of Medical Instrumentation",
+        "acronym":  "AAMI",
+        "region":  "Americas",
+        "country":  "United States / Global",
+        "focus":  "HTM, Sterilization \u0026 CBET Certification",
+        "description":  "Premier authority for healthcare technology management standards, medical device sterilization guidelines, and CBET/CCET professional certifications.",
+        "url":  "https://aami.org",
+        "tags":  [
+                     "CBET",
+                     "HTM",
+                     "Sterilization",
+                     "Standards"
+                 ]
+    },
+    {
+        "id":  "bmes-usa",
+        "name":  "Biomedical Engineering Society",
+        "acronym":  "BMES",
+        "region":  "Americas",
+        "country":  "United States",
+        "focus":  "Bioengineering Research, Industry \u0026 Careers",
+        "description":  "Leading professional society for biomedical engineering researchers, students, and medical device innovators with annual meetings and career portals.",
+        "url":  "https://bmes.org",
+        "tags":  [
+                     "Bioengineering",
+                     "Careers",
+                     "Students",
+                     "R\u0026D"
+                 ]
+    },
+    {
+        "id":  "acce-clinical",
+        "name":  "American College of Clinical Engineering",
+        "acronym":  "ACCE",
+        "region":  "Americas",
+        "country":  "United States / International",
+        "focus":  "Hospital Clinical Engineering \u0026 CCE",
+        "description":  "International organization dedicated to establishing clinical engineering standards, hospital technology leadership, and Certified Clinical Engineer (CCE) credentialing.",
+        "url":  "https://accenet.org",
+        "tags":  [
+                     "ClinicalEngineering",
+                     "CCE",
+                     "HospitalLeadership",
+                     "HTM"
+                 ]
+    },
+    {
+        "id":  "eambes-europe",
+        "name":  "European Alliance for Medical and Biological Engineering \u0026 Science",
+        "acronym":  "EAMBES",
+        "region":  "Europe",
+        "country":  "European Union",
+        "focus":  "EU MedTech Policy, Research \u0026 Societies",
+        "description":  "European federation representing national biomedical engineering societies and academic institutions across Europe in policy and research initiatives.",
+        "url":  "https://eambes.org",
+        "tags":  [
+                     "Europe",
+                     "EUMDR",
+                     "Research",
+                     "Policy"
+                 ]
+    },
+    {
+        "id":  "ipem-uk",
+        "name":  "Institute of Physics and Engineering in Medicine",
+        "acronym":  "IPEM",
+        "region":  "Europe",
+        "country":  "United Kingdom",
+        "focus":  "Clinical Engineering, Medical Physics \u0026 NHS",
+        "description":  "UK professional body and learned society for clinical engineers, medical physicists, and healthcare technologists working across hospitals and academia.",
+        "url":  "https://ipem.ac.uk",
+        "tags":  [
+                     "UK",
+                     "ClinicalEngineering",
+                     "MedicalPhysics",
+                     "Training"
+                 ]
+    },
+    {
+        "id":  "dgbmt-germany",
+        "name":  "German Society for Biomedical Engineering (VDE DGBMT)",
+        "acronym":  "VDE DGBMT",
+        "region":  "Europe",
+        "country":  "Germany",
+        "focus":  "Medical Device Engineering \u0026 Standards",
+        "description":  "Leading German scientific and technical society connecting MedTech manufacturers, clinical engineers, and regulatory experts across DACH.",
+        "url":  "https://vde.com",
+        "tags":  [
+                     "Germany",
+                     "MedTech",
+                     "Standards",
+                     "Innovation"
+                 ]
+    },
+    {
+        "id":  "jsmbe-japan",
+        "name":  "Japanese Society for Medical and Biological Engineering",
+        "acronym":  "JSMBE",
+        "region":  "Asia-Pacific",
+        "country":  "Japan",
+        "focus":  "Medical Electronics, Robotics \u0026 Bioengineering",
+        "description":  "Historic Japanese academic and engineering society advancing medical instrumentation, surgical robotics, and physiological measurement.",
+        "url":  "https://jsmbe.org",
+        "tags":  [
+                     "Japan",
+                     "MedicalRobotics",
+                     "Instrumentation",
+                     "Research"
+                 ]
+    },
+    {
+        "id":  "ea-biomed-au",
+        "name":  "Engineers Australia - Biomedical College",
+        "acronym":  "EA Biomedical",
+        "region":  "Asia-Pacific",
+        "country":  "Australia",
+        "focus":  "Chartered Biomedical Engineering \u0026 HTM",
+        "description":  "National college supporting chartered biomedical engineers, hospital clinical engineering teams, and regulatory standards across Australia and ANZ.",
+        "url":  "https://engineersaustralia.org.au",
+        "tags":  [
+                     "Australia",
+                     "CharteredEngineer",
+                     "HTM",
+                     "ANZ"
+                 ]
+    },
+    {
+        "id":  "conf-whx-dubai",
+        "name":  "WHX Dubai (formerly Arab Health) - Global Healthcare \u0026 MedTech Expo",
+        "acronym":  "WHX Dubai",
+        "region":  "Conferences \u0026 Events",
+        "country":  "Dubai, United Arab Emirates",
+        "focus":  "Annual Flagship MENA Healthcare \u0026 Biomedical Exhibition",
+        "description":  "Premier Middle East medical device exhibition and clinical engineering congress hosted annually at Dubai World Trade Centre.",
+        "url":  "https://worldhealthexpo.com",
+        "tags":  [
+                     "Dubai",
+                     "UAE",
+                     "MENA",
+                     "MedTechExpo",
+                     "Conference"
+                 ]
+    },
+    {
+        "id":  "conf-ieee-embc",
+        "name":  "IEEE EMBC - Annual International Engineering in Medicine \u0026 Biology Conference",
+        "acronym":  "IEEE EMBC",
+        "region":  "Conferences \u0026 Events",
+        "country":  "Global Rotating Venue",
+        "focus":  "Flagship Biomedical Engineering Research Conference",
+        "description":  "World\u0027s largest annual biomedical engineering scientific conference covering biosignals, imaging, robotics, and wearables.",
+        "url":  "https://embs.org",
+        "tags":  [
+                     "IEEE",
+                     "EMBC",
+                     "ResearchConference",
+                     "CallForPapers"
+                 ]
+    },
+    {
+        "id":  "conf-ifmbe-wc",
+        "name":  "IUPESM World Congress on Medical Physics \u0026 Biomedical Engineering",
+        "acronym":  "IUPESM WC",
+        "region":  "Conferences \u0026 Events",
+        "country":  "International (IFMBE / IOMP)",
+        "focus":  "Triennial Global Clinical Engineering \u0026 Medical Physics Congress",
+        "description":  "Global congress uniting national clinical engineering societies, WHO health technology leaders, and academic researchers.",
+        "url":  "https://ifmbe.org",
+        "tags":  [
+                     "IFMBE",
+                     "WorldCongress",
+                     "ClinicalEngineering",
+                     "Global"
+                 ]
+    },
+    {
+        "id":  "conf-aami-exchange",
+        "name":  "AAMI eXchange - Annual Healthcare Technology Management Conference",
+        "acronym":  "AAMI eXchange",
+        "region":  "Conferences \u0026 Events",
+        "country":  "United States",
+        "focus":  "Clinical Engineering, BMET \u0026 Medical Device Cybersecurity",
+        "description":  "Premier annual HTM conference featuring hands-on medical device workshops, CBET prep, and hospital cybersecurity sessions.",
+        "url":  "https://aami.org",
+        "tags":  [
+                     "HTM",
+                     "BMET",
+                     "Cybersecurity",
+                     "AAMI"
+                 ]
+    },
+    {
+        "id":  "conf-medica",
+        "name":  "MEDICA - World Forum for Medicine \u0026 Medical Technology",
+        "acronym":  "MEDICA",
+        "region":  "Conferences \u0026 Events",
+        "country":  "Dusseldorf, Germany",
+        "focus":  "Global Medical Device Manufacturing \u0026 Diagnostics Trade Fair",
+        "description":  "International medical technology forum showcasing diagnostic instrumentation, surgical robotics, and OEM supply chains.",
+        "url":  "https://medica-tradefair.com",
+        "tags":  [
+                     "Europe",
+                     "MedicalDevices",
+                     "Diagnostics",
+                     "TradeFair"
+                 ]
+    }
 ]
