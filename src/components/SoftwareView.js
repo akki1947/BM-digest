@@ -105,7 +105,7 @@ export default function SoftwareView({ items = [], onBackHome }) {
             ),
             h(
               'p',
-              { className: 'text-xs sm:text-sm text-slate-600 mt-1' },
+              { className: 'text-xs sm:text-sm text-slate-600 mt-1 lg:whitespace-nowrap' },
               'Verified zero-cost software across biosignal analysis, medical imaging, 3D CAD, SPICE simulation, biostatistics, and clinical AI.'
             )
           ),
@@ -113,7 +113,7 @@ export default function SoftwareView({ items = [], onBackHome }) {
           // Search Box
           h(
             'div',
-            { className: 'relative w-full lg:w-96 flex items-center shrink-0' },
+            { className: 'relative w-full lg:w-80 flex items-center shrink-0' },
             h(Search, {
               className: 'absolute left-3.5 h-4 w-4 text-slate-400 pointer-events-none'
             }),

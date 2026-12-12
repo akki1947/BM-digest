@@ -63,18 +63,9 @@
         "tag":  "Biosignals"
     },
     {
-        "id":  "et-2",
-        "category":  "Engineering tools",
-        "title":  "NIH 3D Open Biomedical CAD Library",
-        "source":  "NIH 3D Exchange",
-        "summary":  "Downloadable STL and CAD models for prosthetics, lab fixtures, and anatomical parts.",
-        "url":  "https://nih.gov",
-        "tag":  "CAD / 3D"
-    },
-    {
         "id":  "fc-1",
         "category":  "Free Courses",
-        "title":  "MIT OpenCourseWare â€” Biological \u0026 Biomedical Engineering",
+        "title":  "MIT OpenCourseWare Ã¢â‚¬â€ Biological \u0026 Biomedical Engineering",
         "source":  "MIT OCW",
         "summary":  "Complete university lecture notes, labs, and problem sets on quantitative physiology, biomechanics, and medical device design.",
         "url":  "https://mit.edu",
@@ -83,7 +74,7 @@
     {
         "id":  "fc-2",
         "category":  "Free Courses",
-        "title":  "FDA CDRH Learn â€” Medical Device Regulatory Training",
+        "title":  "FDA CDRH Learn Ã¢â‚¬â€ Medical Device Regulatory Training",
         "source":  "U.S. FDA",
         "summary":  "Free video modules and slide decks covering 510(k) submissions, PMA, QMSR/ISO 13485 compliance, and post-market surveillance.",
         "url":  "https://fda.gov",
@@ -92,7 +83,7 @@
     {
         "id":  "fc-3",
         "category":  "Free Courses",
-        "title":  "OpenWHO â€” Biomedical Equipment \u0026 Clinical Engineering",
+        "title":  "OpenWHO Ã¢â‚¬â€ Biomedical Equipment \u0026 Clinical Engineering",
         "source":  "World Health Organization",
         "summary":  "Free self-paced WHO courses on hospital oxygen systems, biomedical equipment management, and infection prevention.",
         "url":  "https://openwho.org",
@@ -101,7 +92,7 @@
     {
         "id":  "fc-4",
         "category":  "Free Courses",
-        "title":  "NPTEL â€” Biomedical Signal Processing \u0026 Instrumentation",
+        "title":  "NPTEL Ã¢â‚¬â€ Biomedical Signal Processing \u0026 Instrumentation",
         "source":  "IIT / NPTEL",
         "summary":  "Free semester-length engineering video courses on medical imaging, bioinstrumentation, and physiological signal analysis.",
         "url":  "https://nptel.ac.in",

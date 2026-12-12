@@ -5,6 +5,7 @@ import HomeView from './HomeView';
 import DirectoryView from './DirectoryView';
 import SoftwareView from './SoftwareView';
 import LearningView from './LearningView';
+import ProjectsView from './ProjectsView';
 import GlobalSocietiesView from './GlobalSocietiesView';
 import PolicyView from './PolicyView';
 import GlobalClock from './GlobalClock';
@@ -12,15 +13,17 @@ const h = React.createElement;
 const NAV_ITEMS = [
 { id: 'home', label: 'Home' },
 { id: 'directory', label: 'Directory' },
-{ id: 'software', label: 'Software & Tools' },
+{ id: 'software', label: 'Software' },
 { id: 'learning', label: 'Learning' },
-{ id: 'societies', label: 'Global Societies' },
+{ id: 'projects', label: 'Projects' },
+{ id: 'societies', label: 'Societies' },
 { id: 'policy', label: 'Policy' }
 ];
 export default function PortalWorkspace({
 initialNews = [],
 directoryItems = [],
 softwareItems = [],
+projectsItems = [],
 societies = [],
 learningItems = []
 }) {
@@ -41,7 +44,9 @@ handleNavSelect('home');
 return;
 }
 const inputId =
-activeNav === 'software'
+activeNav === 'projects'
+? 'projects-search-input'
+: activeNav === 'software'
 ? 'software-search-input'
 : activeNav === 'societies'
 ? 'societies-search-input'
@@ -113,7 +118,7 @@ key: nav.id,
 type: 'button',
 onClick: () => handleNavSelect(nav.id),
 className:
-'relative px-3.5 lg:px-4 flex items-center whitespace-nowrap transition-all duration-300 ease-out cursor-pointer ' +
+'relative px-3 lg:px-4 flex items-center whitespace-nowrap transition-all duration-300 ease-out cursor-pointer ' +
 (isActive
 ? 'bg-[#0B1E45] text-white'
 : 'text-white/85 hover:text-white hover:bg-white/10')
@@ -195,6 +200,11 @@ onBackHome: () => handleNavSelect('home')
 : activeNav === 'learning'
 ? h(LearningView, {
 items: learningItems,
+onBackHome: () => handleNavSelect('home')
+})
+: activeNav === 'projects'
+? h(ProjectsView, {
+items: projectsItems,
 onBackHome: () => handleNavSelect('home')
 })
 : activeNav === 'societies'

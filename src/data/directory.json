@@ -143,22 +143,6 @@
                  ]
     },
     {
-        "id":  "nih-3d-print",
-        "title":  "NIH 3D - Open-Source Biomedical Models \u0026 Prosthetic Designs",
-        "category":  "Medical Equipment Directory",
-        "role":  "R\u0026D",
-        "equipmentType":  "Prosthetics, Labware \u0026 Anatomical Models",
-        "summary":  "Peer-reviewed, downloadable STL/CAD files for open-source medical devices, assistive tools, laboratory fixtures, and anatomical models.",
-        "sourceName":  "NIH 3D Exchange",
-        "externalUrl":  "https://nih.gov",
-        "tags":  [
-                     "CAD",
-                     "3DPrinting",
-                     "Prosthetics",
-                     "OpenHardware"
-                 ]
-    },
-    {
         "id":  "open-imaging-dicom",
         "title":  "DICOM Standard \u0026 Open Medical Imaging Specifications",
         "category":  "Medical Equipment Directory",
@@ -286,7 +270,7 @@
     },
     {
         "id":  "ewh-bmet",
-        "title":  "Engineering World Health — BMET Library",
+        "title":  "Engineering World Health - BMET Library",
         "category":  "Engineering Knowledge",
         "role":  "Clinical/HTM",
         "equipmentType":  "Equipment Manuals, Technician Guides \u0026 Repair",
@@ -303,7 +287,7 @@
     },
     {
         "id":  "physionet-signals",
-        "title":  "PhysioNet — Physiological Signal \u0026 Software Repository",
+        "title":  "PhysioNet - Physiological Signal \u0026 Software Repository",
         "category":  "Medical Equipment Directory",
         "role":  "Academic",
         "equipmentType":  "ECG, EEG, PPG Signals, Datasets \u0026 Tutorials",
@@ -320,7 +304,7 @@
     },
     {
         "id":  "bme-global-health",
-        "title":  "BME for Global Health — Equipment \u0026 HTM Education",
+        "title":  "BME for Global Health - Equipment \u0026 HTM Education",
         "category":  "Healthcare Technology Management",
         "role":  "Clinical/HTM",
         "equipmentType":  "Biomedical Equipment Courses \u0026 Maintenance",
@@ -337,7 +321,7 @@
     },
     {
         "id":  "nih-pubmed-central",
-        "title":  "PubMed Central (PMC) — Full-Text Biomedical Archive",
+        "title":  "PubMed Central (PMC) - Full-Text Biomedical Archive",
         "category":  "Education \u0026 Research",
         "role":  "Academic",
         "equipmentType":  "Full-Text Biomedical Research Articles",
@@ -354,7 +338,7 @@
     },
     {
         "id":  "doaj-journals",
-        "title":  "DOAJ — Directory of Open Access Journals",
+        "title":  "DOAJ - Directory of Open Access Journals",
         "category":  "Education \u0026 Research",
         "role":  "Academic",
         "equipmentType":  "Peer-Reviewed Open-Access Journals",
@@ -370,7 +354,7 @@
     },
     {
         "id":  "europe-pmc",
-        "title":  "Europe PMC — Publications, Preprints \u0026 Research Data",
+        "title":  "Europe PMC - Publications, Preprints \u0026 Research Data",
         "category":  "Education \u0026 Research",
         "role":  "Academic",
         "equipmentType":  "Biomedical Publications, Preprints \u0026 Data Links",
@@ -386,7 +370,7 @@
     },
     {
         "id":  "openstax-textbooks",
-        "title":  "OpenStax — Open Engineering, Biology \u0026 Math Textbooks",
+        "title":  "OpenStax - Open Engineering, Biology \u0026 Math Textbooks",
         "category":  "Education \u0026 Research",
         "role":  "Academic",
         "equipmentType":  "Peer-Reviewed Foundation Textbooks",
@@ -403,7 +387,7 @@
     },
     {
         "id":  "mit-ocw-bme",
-        "title":  "MIT OpenCourseWare — Biomedical \u0026 Biological Engineering",
+        "title":  "MIT OpenCourseWare - Biomedical \u0026 Biological Engineering",
         "category":  "Education \u0026 Research",
         "role":  "Academic",
         "equipmentType":  "University Lecture Notes, Courses \u0026 Labs",
@@ -420,7 +404,7 @@
     },
     {
         "id":  "nptel-bme",
-        "title":  "NPTEL — Biomedical Engineering Video Lectures \u0026 Courses",
+        "title":  "NPTEL - Biomedical Engineering Video Lectures \u0026 Courses",
         "category":  "Education \u0026 Research",
         "role":  "Academic",
         "equipmentType":  "Engineering Courses, Lectures \u0026 Educational Videos",
@@ -436,7 +420,7 @@
     },
     {
         "id":  "gnu-octave",
-        "title":  "GNU Octave — Scientific Computing \u0026 Numerical Analysis",
+        "title":  "GNU Octave - Scientific Computing \u0026 Numerical Analysis",
         "category":  "Open-Source Software \u0026 Modeling",
         "role":  "R\u0026D",
         "equipmentType":  "Scientific Computing \u0026 Matrix Simulation",
@@ -452,7 +436,7 @@
     },
     {
         "id":  "3d-slicer",
-        "title":  "3D Slicer — Medical Image Visualization \u0026 Analysis",
+        "title":  "3D Slicer - Medical Image Visualization \u0026 Analysis",
         "category":  "Open-Source Software \u0026 Modeling",
         "role":  "R\u0026D",
         "equipmentType":  "3D DICOM Visualization \u0026 Surgical Planning",
@@ -469,7 +453,7 @@
     },
     {
         "id":  "imagej-fiji",
-        "title":  "ImageJ / Fiji — Biomedical Image Processing",
+        "title":  "ImageJ / Fiji - Biomedical Image Processing",
         "category":  "Open-Source Software \u0026 Modeling",
         "role":  "Academic",
         "equipmentType":  "Microscopy \u0026 Cellular Image Analysis",
@@ -486,7 +470,7 @@
     },
     {
         "id":  "mitk-toolkit",
-        "title":  "MITK — Medical Imaging Interaction Toolkit",
+        "title":  "MITK - Medical Imaging Interaction Toolkit",
         "category":  "Open-Source Software \u0026 Modeling",
         "role":  "R\u0026D",
         "equipmentType":  "Medical Imaging \u0026 Image-Guided Therapy",
@@ -503,7 +487,7 @@
     },
     {
         "id":  "kicad-eda",
-        "title":  "KiCad — Electronic Circuit \u0026 PCB Design Suite",
+        "title":  "KiCad - Electronic Circuit \u0026 PCB Design Suite",
         "category":  "Open-Source Software \u0026 Modeling",
         "role":  "R\u0026D",
         "equipmentType":  "Schematic Capture, SPICE \u0026 PCB Layout",
@@ -520,7 +504,7 @@
     },
     {
         "id":  "itk-toolkit",
-        "title":  "ITK — Insight Segmentation \u0026 Registration Toolkit",
+        "title":  "ITK - Insight Segmentation \u0026 Registration Toolkit",
         "category":  "Open-Source Software \u0026 Modeling",
         "role":  "R\u0026D",
         "equipmentType":  "Multi-Dimensional Medical Image Processing",
@@ -537,7 +521,7 @@
     },
     {
         "id":  "opensim-biomech",
-        "title":  "OpenSim — Musculoskeletal Modelling \u0026 Biomechanics",
+        "title":  "OpenSim - Musculoskeletal Modelling \u0026 Biomechanics",
         "category":  "Open-Source Software \u0026 Modeling",
         "role":  "R\u0026D",
         "equipmentType":  "Neuromusculoskeletal Dynamics \u0026 Gait Analysis",
