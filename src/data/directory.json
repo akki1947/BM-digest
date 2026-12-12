@@ -1,0 +1,90 @@
+[
+  {
+    "id": "iso-13485",
+    "title": "ISO 13485:2016 - Medical Devices Quality Management Systems",
+    "category": "Regulations & Standards",
+    "role": "Regulatory",
+    "equipmentType": "Quality & Manufacturing Systems",
+    "summary": "International standard specifying requirements for a quality management system where an organization demonstrates its ability to provide safe medical devices.",
+    "sourceName": "ISO Standards Portal",
+    "externalUrl": "https://iso.org",
+    "tags": ["ISO13485", "QMS", "Compliance", "Auditing", "Regulatory"]
+  },
+  {
+    "id": "iec-60601",
+    "title": "IEC 60601 Series - Medical Electrical Equipment Safety & Performance",
+    "category": "Regulations & Standards",
+    "role": "R&D",
+    "equipmentType": "Electrical & Diagnostic Equipment",
+    "summary": "Benchmark technical standards for the safety, electromagnetic compatibility (EMC), and essential performance of medical electrical equipment.",
+    "sourceName": "IEC Webstore",
+    "externalUrl": "https://iec.ch",
+    "tags": ["IEC60601", "ElectricalSafety", "EMC", "Testing", "Design"]
+  },
+  {
+    "id": "franks-hospital-workshop",
+    "title": "Frank's Hospital Workshop - Open Clinical Engineering & Service Guides",
+    "category": "Engineering Knowledge",
+    "role": "Clinical/HTM",
+    "equipmentType": "Patient Monitors, Defibrillators, Infusion Pumps",
+    "summary": "Free open-access repository of medical equipment maintenance principles, circuit troubleshooting guides, and technical training notes for hospital biomedical technicians.",
+    "sourceName": "Frank's Hospital Workshop",
+    "externalUrl": "http://frankshospitalworkshop.com",
+    "tags": ["HTM", "Repair", "PreventiveMaintenance", "Troubleshooting"]
+  },
+  {
+    "id": "openfda-maude",
+    "title": "FDA MAUDE & Medical Device Recall Public Database",
+    "category": "Healthcare Technology Management",
+    "role": "Clinical/HTM",
+    "equipmentType": "All Hospital Medical Devices",
+    "summary": "Searchable federal database housing medical device adverse event reports, safety alerts, and Class I/II/III recall notices for hospital risk management.",
+    "sourceName": "U.S. FDA Open Data",
+    "externalUrl": "https://fda.gov",
+    "tags": ["MAUDE", "Recalls", "RiskManagement", "PatientSafety", "HTM"]
+  },
+  {
+    "id": "who-medical-devices",
+    "title": "WHO Medical Device Technical Series & Priority Compendium",
+    "category": "Healthcare Technology Management",
+    "role": "Clinical/HTM",
+    "equipmentType": "Hospital Infrastructure & Essential Devices",
+    "summary": "World Health Organization open-access guidelines on medical device procurement, lifecycle management, nomenclature, and maintenance planning.",
+    "sourceName": "World Health Organization",
+    "externalUrl": "https://who.int",
+    "tags": ["WHO", "Procurement", "Lifecycle", "GlobalHealth", "HTM"]
+  },
+  {
+    "id": "nih-pubmed-central",
+    "title": "PubMed Central (PMC) - Open-Access Biomedical Engineering Literature",
+    "category": "Education & Research",
+    "role": "Academic",
+    "equipmentType": "Biomaterials, Imaging, Biosensors, Biomechanics",
+    "summary": "Free full-text archive of peer-reviewed biomedical and life sciences journal literature maintained by the U.S. National Library of Medicine.",
+    "sourceName": "NIH / NLM",
+    "externalUrl": "https://nih.gov",
+    "tags": ["Research", "OpenAccess", "Journals", "Papers", "Students"]
+  },
+  {
+    "id": "aami-htm",
+    "title": "AAMI - Healthcare Technology Management & Sterilization Resources",
+    "category": "Professional Community",
+    "role": "Clinical/HTM",
+    "equipmentType": "Clinical Engineering & Sterilization",
+    "summary": "Association for the Advancement of Medical Instrumentation resources covering HTM benchmarking, CBET certification paths, and medical device standards.",
+    "sourceName": "AAMI",
+    "externalUrl": "https://aami.org",
+    "tags": ["AAMI", "CBET", "Certification", "Community", "Standards"]
+  },
+  {
+    "id": "ifmbe-global",
+    "title": "IFMBE - International Federation for Medical and Biological Engineering",
+    "category": "Professional Community",
+    "role": "Academic",
+    "equipmentType": "Global BME Societies & Clinical Engineering Division",
+    "summary": "Global federation connecting national biomedical and clinical engineering societies, international conferences, and working groups worldwide.",
+    "sourceName": "IFMBE",
+    "externalUrl": "https://ifmbe.org",
+    "tags": ["IFMBE", "GlobalNetwork", "Conferences", "Societies", "Careers"]
+  }
+]

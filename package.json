@@ -1,6 +1,21 @@
 {
+  "name": "biomedical-intel",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
-    "lucide-react": "^1.91.0",
-    "rss-parser": "^3.13.0"
+    "@tailwindcss/postcss": "^4.1.0",
+    "fuse.js": "^7.1.0",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.0",
+    "postcss": "^8.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rss-parser": "^3.13.0",
+    "tailwindcss": "^4.1.0"
   }
 }

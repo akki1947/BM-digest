@@ -1,0 +1,32 @@
+[
+  {
+    "name": "FDA Medical Device Safety",
+    "url": "https://fda.gov",
+    "category": "Regulations & Standards",
+    "role": "Regulatory"
+  },
+  {
+    "name": "IEEE Spectrum - Biomedical",
+    "url": "https://ieee.org",
+    "category": "Biomedical Engineering News",
+    "role": "R&D"
+  },
+  {
+    "name": "PubMed - Biomedical Engineering",
+    "url": "https://nih.gov",
+    "category": "Education & Research",
+    "role": "Academic"
+  },
+  {
+    "name": "ScienceDaily - Medical Devices",
+    "url": "https://sciencedaily.com",
+    "category": "Biomedical Engineering News",
+    "role": "R&D"
+  },
+  {
+    "name": "MedTech Dive",
+    "url": "https://medtechdive.com",
+    "category": "Biomedical Engineering News",
+    "role": "Industry"
+  }
+]

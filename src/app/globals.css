@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .kliniko-gradient {
+    background: linear-gradient(90deg, #0E3A47 0%, #195567 48%, #216686 100%);
+  }
+  .kliniko-hero-gradient {
+    background: linear-gradient(135deg, #0E3A47 0%, #185264 55%, #216686 100%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
