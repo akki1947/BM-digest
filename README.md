@@ -5,7 +5,7 @@
 Independent zero-cost portal indexing medical device regulations, clinical engineering guides, open-access studies, and global societies.
 
 ## Milestones
-* **Phase 0:** Setup local repository and project files.
-* **Phase 1:** Built Kliniko-styled Next.js portal, OpenFDA/PubMed/CrossRef feeds, and 18-item directory.
-* **Phase 1.4:** Added dedicated Policy & Declaration page, 6-chip Home bar, two-column Directory sidebar, and Back to Home buttons.
-* **Phase 2:** Add regional societies, career boards, and equipment taxonomy.
+* **Phase 0:** Local workspace and repository setup.
+* **Phase 1:** Kliniko-styled Next.js portal, OpenFDA/PubMed/CrossRef feeds, 18-item directory, and Policy & Declaration page.
+* **Phase 2 (Current):** Modularized views and added dedicated Global Societies page with regional filtering across Global, Middle East & Africa (UAE/GCC), India, China, Americas, Europe, and Asia-Pacific.
+* **Phase 3:** Medical equipment taxonomy and live OpenFDA 510(k) & MAUDE search.
