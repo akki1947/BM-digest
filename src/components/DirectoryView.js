@@ -15,12 +15,14 @@ Users,
 Layers,
 FolderOpen,
 ExternalLink,
-ArrowLeft
+ArrowLeft,
+  Building2
 } from 'lucide-react';
 const h = React.createElement;
 const DIRECTORY_CATEGORIES = [
 { id: 'All', label: 'All Directory Resources', icon: Layers },
 { id: 'Medical Equipment Directory', label: 'Medical Equipment', icon: Cpu },
+  { id: 'Manufacturer Portals', label: 'Manufacturer Portals', icon: Building2 },
 { id: 'Engineering Knowledge', label: 'Engineering Knowledge', icon: Wrench },
 { id: 'Healthcare Technology Management', label: 'HTM & Clinical Safety', icon: ShieldAlert },
 { id: 'Regulations & Standards', label: 'Standards & Regulatory', icon: Scale },

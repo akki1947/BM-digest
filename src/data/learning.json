@@ -1,110 +1,164 @@
 [
-  {
-    "id": "td-1",
-    "category": "Technical documents",
-    "title": "Frank's Clinical Service Notes",
-    "source": "Frank's Workshop",
-    "summary": "Practical troubleshooting notes for monitors, defibrillators, and infusion pumps.",
-    "url": "http://frankshospitalworkshop.com",
-    "tag": "Service Guides"
-  },
-  {
-    "id": "td-2",
-    "category": "Technical documents",
-    "title": "WHO Medical Equipment Compendium",
-    "source": "World Health Organization",
-    "summary": "Technical specifications and lifecycle maintenance guides for hospital devices.",
-    "url": "https://who.int",
-    "tag": "Specifications"
-  },
-  {
-    "id": "rp-1",
-    "category": "Research Paper",
-    "title": "PubMed Central Biomedical Archive",
-    "source": "NIH / NLM",
-    "summary": "Open-access peer-reviewed papers on biosensors, biomechanics, and imaging.",
-    "url": "https://nih.gov",
-    "tag": "Open Access"
-  },
-  {
-    "id": "rp-2",
-    "category": "Research Paper",
-    "title": "IEEE Xplore Biomedical Open Papers",
-    "source": "IEEE EMBS",
-    "summary": "Engineering research articles covering neural engineering and medical instrumentation.",
-    "url": "https://embs.org",
-    "tag": "IEEE Journals"
-  },
-  {
-    "id": "ss-1",
-    "category": "Standards and safety",
-    "title": "IEC 60601 Electrical Safety Framework",
-    "source": "IEC Standards",
-    "summary": "Core safety and electromagnetic compatibility requirements for medical electrical devices.",
-    "url": "https://iec.ch",
-    "tag": "IEC 60601"
-  },
-  {
-    "id": "ss-2",
-    "category": "Standards and safety",
-    "title": "ISO 13485 & ISO 14971 Quality Risk Guides",
-    "source": "ISO Portal",
-    "summary": "Quality management and risk control standards for medical device design and auditing.",
-    "url": "https://iso.org",
-    "tag": "ISO 13485"
-  },
-  {
-    "id": "et-1",
-    "category": "Engineering tools",
-    "title": "PhysioNet Signal & ECG Analysis Toolkit",
-    "source": "MIT PhysioNet",
-    "summary": "Open-source waveform datasets and software utilities for physiological signal processing.",
-    "url": "https://physionet.org",
-    "tag": "Biosignals"
-  },
-  {
-    "id": "et-2",
-    "category": "Engineering tools",
-    "title": "NIH 3D Open Biomedical CAD Library",
-    "source": "NIH 3D Exchange",
-    "summary": "Downloadable STL and CAD models for prosthetics, lab fixtures, and anatomical parts.",
-    "url": "https://nih.gov",
-    "tag": "CAD / 3D"
-  },
-  {
-    "id": "fc-1",
-    "category": "Free Courses",
-    "title": "MIT OpenCourseWare — Biological & Biomedical Engineering",
-    "source": "MIT OCW",
-    "summary": "Complete university lecture notes, labs, and problem sets on quantitative physiology, biomechanics, and medical device design.",
-    "url": "https://mit.edu",
-    "tag": "University Lectures"
-  },
-  {
-    "id": "fc-2",
-    "category": "Free Courses",
-    "title": "FDA CDRH Learn — Medical Device Regulatory Training",
-    "source": "U.S. FDA",
-    "summary": "Free video modules and slide decks covering 510(k) submissions, PMA, QMSR/ISO 13485 compliance, and post-market surveillance.",
-    "url": "https://fda.gov",
-    "tag": "Regulatory Training"
-  },
-  {
-    "id": "fc-3",
-    "category": "Free Courses",
-    "title": "OpenWHO — Biomedical Equipment & Clinical Engineering",
-    "source": "World Health Organization",
-    "summary": "Free self-paced WHO courses on hospital oxygen systems, biomedical equipment management, and infection prevention.",
-    "url": "https://openwho.org",
-    "tag": "WHO Certification"
-  },
-  {
-    "id": "fc-4",
-    "category": "Free Courses",
-    "title": "NPTEL — Biomedical Signal Processing & Instrumentation",
-    "source": "IIT / NPTEL",
-    "summary": "Free semester-length engineering video courses on medical imaging, bioinstrumentation, and physiological signal analysis.",
-    "url": "https://nptel.ac.in",
-    "tag": "Bioinstrumentation"
-  }
+    {
+        "id":  "td-1",
+        "category":  "Technical documents",
+        "title":  "Frank\u0027s Clinical Service Notes",
+        "source":  "Frank\u0027s Workshop",
+        "summary":  "Practical troubleshooting notes for monitors, defibrillators, and infusion pumps.",
+        "url":  "http://frankshospitalworkshop.com",
+        "tag":  "Service Guides"
+    },
+    {
+        "id":  "td-2",
+        "category":  "Technical documents",
+        "title":  "WHO Medical Equipment Compendium",
+        "source":  "World Health Organization",
+        "summary":  "Technical specifications and lifecycle maintenance guides for hospital devices.",
+        "url":  "https://who.int",
+        "tag":  "Specifications"
+    },
+    {
+        "id":  "rp-1",
+        "category":  "Research Paper",
+        "title":  "PubMed Central Biomedical Archive",
+        "source":  "NIH / NLM",
+        "summary":  "Open-access peer-reviewed papers on biosensors, biomechanics, and imaging.",
+        "url":  "https://nih.gov",
+        "tag":  "Open Access"
+    },
+    {
+        "id":  "rp-2",
+        "category":  "Research Paper",
+        "title":  "IEEE Xplore Biomedical Open Papers",
+        "source":  "IEEE EMBS",
+        "summary":  "Engineering research articles covering neural engineering and medical instrumentation.",
+        "url":  "https://embs.org",
+        "tag":  "IEEE Journals"
+    },
+    {
+        "id":  "ss-1",
+        "category":  "Standards and safety",
+        "title":  "IEC 60601 Electrical Safety Framework",
+        "source":  "IEC Standards",
+        "summary":  "Core safety and electromagnetic compatibility requirements for medical electrical devices.",
+        "url":  "https://iec.ch",
+        "tag":  "IEC 60601"
+    },
+    {
+        "id":  "ss-2",
+        "category":  "Standards and safety",
+        "title":  "ISO 13485 \u0026 ISO 14971 Quality Risk Guides",
+        "source":  "ISO Portal",
+        "summary":  "Quality management and risk control standards for medical device design and auditing.",
+        "url":  "https://iso.org",
+        "tag":  "ISO 13485"
+    },
+    {
+        "id":  "et-1",
+        "category":  "Engineering tools",
+        "title":  "PhysioNet Signal \u0026 ECG Analysis Toolkit",
+        "source":  "MIT PhysioNet",
+        "summary":  "Open-source waveform datasets and software utilities for physiological signal processing.",
+        "url":  "https://physionet.org",
+        "tag":  "Biosignals"
+    },
+    {
+        "id":  "et-2",
+        "category":  "Engineering tools",
+        "title":  "NIH 3D Open Biomedical CAD Library",
+        "source":  "NIH 3D Exchange",
+        "summary":  "Downloadable STL and CAD models for prosthetics, lab fixtures, and anatomical parts.",
+        "url":  "https://nih.gov",
+        "tag":  "CAD / 3D"
+    },
+    {
+        "id":  "fc-1",
+        "category":  "Free Courses",
+        "title":  "MIT OpenCourseWare â€” Biological \u0026 Biomedical Engineering",
+        "source":  "MIT OCW",
+        "summary":  "Complete university lecture notes, labs, and problem sets on quantitative physiology, biomechanics, and medical device design.",
+        "url":  "https://mit.edu",
+        "tag":  "University Lectures"
+    },
+    {
+        "id":  "fc-2",
+        "category":  "Free Courses",
+        "title":  "FDA CDRH Learn â€” Medical Device Regulatory Training",
+        "source":  "U.S. FDA",
+        "summary":  "Free video modules and slide decks covering 510(k) submissions, PMA, QMSR/ISO 13485 compliance, and post-market surveillance.",
+        "url":  "https://fda.gov",
+        "tag":  "Regulatory Training"
+    },
+    {
+        "id":  "fc-3",
+        "category":  "Free Courses",
+        "title":  "OpenWHO â€” Biomedical Equipment \u0026 Clinical Engineering",
+        "source":  "World Health Organization",
+        "summary":  "Free self-paced WHO courses on hospital oxygen systems, biomedical equipment management, and infection prevention.",
+        "url":  "https://openwho.org",
+        "tag":  "WHO Certification"
+    },
+    {
+        "id":  "fc-4",
+        "category":  "Free Courses",
+        "title":  "NPTEL â€” Biomedical Signal Processing \u0026 Instrumentation",
+        "source":  "IIT / NPTEL",
+        "summary":  "Free semester-length engineering video courses on medical imaging, bioinstrumentation, and physiological signal analysis.",
+        "url":  "https://nptel.ac.in",
+        "tag":  "Bioinstrumentation"
+    },
+    {
+        "id":  "mer-specs-1",
+        "category":  "Medical Equipment Resources",
+        "title":  "WHO Priority Medical Device Specifications",
+        "source":  "World Health Organization",
+        "summary":  "Benchmark performance parameters, power ratings, and procurement specs.",
+        "url":  "https://who.int",
+        "tag":  "Technical Specs"
+    },
+    {
+        "id":  "mer-specs-2",
+        "category":  "Medical Equipment Resources",
+        "title":  "FDA 510(k) Device Technical Summaries",
+        "source":  "U.S. FDA CDRH",
+        "summary":  "Substantial equivalence summaries detailing device testing and specifications.",
+        "url":  "https://fda.gov",
+        "tag":  "Technical Specs"
+    },
+    {
+        "id":  "mer-maint-1",
+        "category":  "Medical Equipment Resources",
+        "title":  "WHO Medical Equipment Maintenance Guide",
+        "source":  "World Health Organization",
+        "summary":  "Framework for preventive maintenance schedules, calibration, and safety checks.",
+        "url":  "https://who.int",
+        "tag":  "Maintenance Guides"
+    },
+    {
+        "id":  "mer-maint-2",
+        "category":  "Medical Equipment Resources",
+        "title":  "IEC 62353 Recurrent Electrical Safety Guide",
+        "source":  "EBME Clinical Engineering",
+        "summary":  "Earth leakage, touch current, and insulation testing after equipment repair.",
+        "url":  "https://ebme.co.uk",
+        "tag":  "Maintenance Guides"
+    },
+    {
+        "id":  "mer-demo-1",
+        "category":  "Medical Equipment Resources",
+        "title":  "OpenWHO Biomedical Equipment Demonstrations",
+        "source":  "World Health Organization",
+        "summary":  "Video demonstrations covering clinical setup, flow calibration, and alarm checks.",
+        "url":  "https://openwho.org",
+        "tag":  "Demonstrations"
+    },
+    {
+        "id":  "mer-demo-2",
+        "category":  "Medical Equipment Resources",
+        "title":  "Fluke Biomedical Analyzer Demonstrations",
+        "source":  "Fluke Biomedical",
+        "summary":  "Application notes and demos for testing defibrillators, ventilators, and monitors.",
+        "url":  "https://flukebiomedical.com",
+        "tag":  "Demonstrations"
+    }
 ]

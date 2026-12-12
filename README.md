@@ -6,4 +6,7 @@
 * **Phase 0:** Local workspace and GitHub repository setup.
 * **Phase 1:** Kliniko-themed Next.js portal, OpenFDA/PubMed/CrossRef feeds, Directory, and Policy page.
 * **Phase 2:** Modular architecture, Global Societies page (Global, MEA, India, China, Americas, Europe, APAC), live clock, and visitor counter.
-* **Phase 3 (Current):** Added Learning hub with 5 dedicated child views (Technical documents, Research Paper, Standards and safety, Engineering tools, Free Courses).
+* **Phase 3:** Learning hub with 5 dedicated child views (Technical documents, Research Paper, Standards and safety, Engineering tools, Free Courses).
+* **Phase 4:** Free Engineering Software & Tools page covering 8 specialized biomedical domains.
+* **Phase 5 (Current):** Integrated Medical Equipment Resources under Learning (Technical Specs, Maintenance Guides, Demonstrations) and Manufacturer Portals under Directory.
+* **Phase 6:** Projects, Innovation & Design hub covering 8 maker, R&D, and academic tracks.

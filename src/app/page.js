@@ -1,6 +1,7 @@
 import React from 'react';
 import { getAggregatedFeed } from '@/lib/aggregator';
 import directoryItems from '@/data/directory.json';
+import softwareItems from '@/data/software.json';
 import societies from '@/data/societies.json';
 import learningItems from '@/data/learning.json';
 import PortalWorkspace from '@/components/PortalWorkspace';
@@ -19,6 +20,7 @@ h(
 h(PortalWorkspace, {
 initialNews: initialNews,
 directoryItems: directoryItems,
+softwareItems: softwareItems,
 societies: societies,
 learningItems: learningItems
 })

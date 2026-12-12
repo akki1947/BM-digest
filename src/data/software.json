@@ -1,0 +1,242 @@
+[
+  {
+    "id": "sw-sig-1",
+    "category": "Biomedical signal processing",
+    "name": "PhysioNet WFDB Toolbox",
+    "license": "Open Source (BSD/GPL)",
+    "platform": "Python / MATLAB / C",
+    "summary": "Standard library for reading, writing, and analyzing physiological signals (ECG, EEG, PPG, ABP) from clinical databases.",
+    "url": "https://physionet.org",
+    "tags": ["ECG", "EEG", "WFDB", "Biosignals"]
+  },
+  {
+    "id": "sw-sig-2",
+    "category": "Biomedical signal processing",
+    "name": "MNE-Python",
+    "license": "Open Source (BSD-3)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Comprehensive Python package for exploring, visualizing, and analyzing human neurophysiological data (MEG, EEG, sEEG, ECoG).",
+    "url": "https://mne.tools",
+    "tags": ["EEG", "MEG", "Neuroscience", "Python"]
+  },
+  {
+    "id": "sw-sig-3",
+    "category": "Biomedical signal processing",
+    "name": "BioSPPy — Biosignal Processing in Python",
+    "license": "Open Source (BSD-3)",
+    "platform": "Cross-Platform (Python)",
+    "summary": "Toolbox bundling signal filtering and feature extraction algorithms for BVP, ECG, EDA, EEG, EMG, and respiration signals.",
+    "url": "https://readthedocs.io",
+    "tags": ["EMG", "ECG", "Filtering", "Python"]
+  },
+  {
+    "id": "sw-img-1",
+    "category": "Medical image processing",
+    "name": "Fiji / ImageJ",
+    "license": "Open Source (GPL/Public Domain)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Scientific image processing distribution packed with plugins for microscopy, cellular segmentation, and biomedical image analysis.",
+    "url": "https://imagej.net",
+    "tags": ["Microscopy", "Segmentation", "ImageJ", "Plugins"]
+  },
+  {
+    "id": "sw-img-2",
+    "category": "Medical image processing",
+    "name": "SimpleITK (Insight Toolkit)",
+    "license": "Open Source (Apache 2.0)",
+    "platform": "Python / C++ / R / Java",
+    "summary": "Simplified interface to the NLM Insight Segmentation and Registration Toolkit for multi-dimensional medical image registration.",
+    "url": "https://simpleitk.org",
+    "tags": ["Registration", "Segmentation", "ITK", "DICOM"]
+  },
+  {
+    "id": "sw-img-3",
+    "category": "Medical image processing",
+    "name": "pydicom",
+    "license": "Open Source (MIT)",
+    "platform": "Cross-Platform (Python)",
+    "summary": "Pure Python library for inspecting, modifying, anonymizing, and processing DICOM medical imaging files and metadata.",
+    "url": "https://github.io",
+    "tags": ["DICOM", "PACS", "Anonymization", "Python"]
+  },
+  {
+    "id": "sw-cad-1",
+    "category": "CAD and 3D modelling",
+    "name": "FreeCAD",
+    "license": "Open Source (LGPL)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Parametric 3D CAD modeler with finite element analysis (FEA) workbenches ideal for medical enclosures, prosthetics, and fixtures.",
+    "url": "https://freecad.org",
+    "tags": ["ParametricCAD", "STEP", "FEA", "Prosthetics"]
+  },
+  {
+    "id": "sw-cad-2",
+    "category": "CAD and 3D modelling",
+    "name": "OpenSCAD",
+    "license": "Open Source (GPLv2)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Script-based programmatic 3D CAD compiler widely used for customizable orthotics, microfluidic molds, and lab adapters.",
+    "url": "https://openscad.org",
+    "tags": ["Parametric", "3DPrinting", "STL", "Microfluidics"]
+  },
+  {
+    "id": "sw-cad-3",
+    "category": "CAD and 3D modelling",
+    "name": "Blender (Biomedical & Anatomical Modeling)",
+    "license": "Open Source (GPL)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "3D mesh sculpting, anatomical surface cleanup, and biomechanical animation suite used alongside 3D Slicer exports.",
+    "url": "https://blender.org",
+    "tags": ["MeshCleanup", "Anatomy", "3DModeling", "STL"]
+  },
+  {
+    "id": "sw-cir-1",
+    "category": "Circuit simulation",
+    "name": "KiCad EDA",
+    "license": "Open Source (GPLv3)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Professional schematic capture, integrated ngspice circuit simulator, and multi-layer PCB layout suite for medical instrumentation.",
+    "url": "https://kicad.org",
+    "tags": ["PCB", "Schematic", "SPICE", "Instrumentation"]
+  },
+  {
+    "id": "sw-cir-2",
+    "category": "Circuit simulation",
+    "name": "LTspice (Analog Devices)",
+    "license": "Freeware",
+    "platform": "Windows / macOS",
+    "summary": "High-performance SPICE analog circuit simulator essential for designing low-noise biopotential amplifiers (ECG/EEG) and active filters.",
+    "url": "https://analog.com",
+    "tags": ["SPICE", "Analog", "Biopotential", "Amplifiers"]
+  },
+  {
+    "id": "sw-cir-3",
+    "category": "Circuit simulation",
+    "name": "Qucs-S (Quite Universal Circuit Simulator)",
+    "license": "Open Source (GPL)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Graphical circuit simulator supporting Ngspice and Xyce backends for analog, RF, and biomedical sensor front-end modeling.",
+    "url": "https://github.io",
+    "tags": ["Ngspice", "Analog", "Sensors", "Simulation"]
+  },
+  {
+    "id": "sw-stat-1",
+    "category": "Statistical analysis",
+    "name": "R & Bioconductor",
+    "license": "Open Source (GPL / Artistic)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Gold-standard statistical computing environment and bioinformatics package ecosystem for clinical trial and genomics analysis.",
+    "url": "https://bioconductor.org",
+    "tags": ["Biostatistics", "ClinicalTrials", "Genomics", "R"]
+  },
+  {
+    "id": "sw-stat-2",
+    "category": "Statistical analysis",
+    "name": "jamovi",
+    "license": "Open Source (AGPLv3)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "User-friendly graphical statistical spreadsheet built on R for clinical research, ANOVA, regression, and survival analysis.",
+    "url": "https://jamovi.org",
+    "tags": ["ClinicalData", "ANOVA", "Biostatistics", "GUI"]
+  },
+  {
+    "id": "sw-stat-3",
+    "category": "Statistical analysis",
+    "name": "JASP",
+    "license": "Open Source (AGPLv3)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Open-source statistical package offering both frequentist and Bayesian methods for biomedical and clinical validation studies.",
+    "url": "https://jasp-stats.org",
+    "tags": ["Bayesian", "Validation", "Statistics", "Research"]
+  },
+  {
+    "id": "sw-sci-1",
+    "category": "Scientific programming",
+    "name": "SciPy & NumPy Scientific Stack",
+    "license": "Open Source (BSD)",
+    "platform": "Cross-Platform (Python)",
+    "summary": "Foundational numerical computing, differential equation solvers, optimization, and signal filtering libraries for biomedical R&D.",
+    "url": "https://scipy.org",
+    "tags": ["Python", "NumPy", "Numerical", "Modeling"]
+  },
+  {
+    "id": "sw-sci-2",
+    "category": "Scientific programming",
+    "name": "GNU Octave",
+    "license": "Open Source (GPLv3)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "High-level numerical language largely compatible with MATLAB scripts for physiological modeling, control systems, and matrix math.",
+    "url": "https://octave.org",
+    "tags": ["MATLABCompatible", "ControlSystems", "Matrix", "Simulation"]
+  },
+  {
+    "id": "sw-sci-3",
+    "category": "Scientific programming",
+    "name": "JupyterLab",
+    "license": "Open Source (BSD-3)",
+    "platform": "Web / Windows / macOS / Linux",
+    "summary": "Interactive computational notebook environment for reproducible biomedical data workflows, visualizations, and documentation.",
+    "url": "https://jupyter.org",
+    "tags": ["Notebooks", "Reproducible", "DataScience", "Python"]
+  },
+  {
+    "id": "sw-ai-1",
+    "category": "AI and machine learning",
+    "name": "MONAI (Medical Open Network for AI)",
+    "license": "Open Source (Apache 2.0)",
+    "platform": "Python / PyTorch",
+    "summary": "PyTorch-based healthcare AI framework providing domain-optimized transforms, 3D segmentation networks, and clinical deployment tools.",
+    "url": "https://monai.io",
+    "tags": ["MedicalAI", "PyTorch", "3DSegmentation", "DeepLearning"]
+  },
+  {
+    "id": "sw-ai-2",
+    "category": "AI and machine learning",
+    "name": "nnU-Net",
+    "license": "Open Source (Apache 2.0)",
+    "platform": "Python / PyTorch",
+    "summary": "Self-configuring biomedical image segmentation framework recognized as an international benchmark across CT and MRI challenges.",
+    "url": "https://github.com",
+    "tags": ["Segmentation", "CT", "MRI", "DeepLearning"]
+  },
+  {
+    "id": "sw-ai-3",
+    "category": "AI and machine learning",
+    "name": "scikit-learn",
+    "license": "Open Source (BSD-3)",
+    "platform": "Cross-Platform (Python)",
+    "summary": "Versatile machine learning library for diagnostic classification, biomarker feature selection, cross-validation, and ROC analysis.",
+    "url": "https://scikit-learn.org",
+    "tags": ["MachineLearning", "Classification", "Biomarkers", "Python"]
+  },
+  {
+    "id": "sw-vis-1",
+    "category": "Medical imaging visualization",
+    "name": "3D Slicer",
+    "license": "Open Source (BSD-style)",
+    "platform": "Windows / macOS / Linux",
+    "summary": "Premier platform for 3D medical image visualization, multi-planar reconstruction (MPR), surgical planning, and STL export.",
+    "url": "https://slicer.org",
+    "tags": ["3DVisualization", "DICOM", "SurgicalPlanning", "MPR"]
+  },
+  {
+    "id": "sw-vis-2",
+    "category": "Medical imaging visualization",
+"name": "OHIF Viewer (Open Health Imaging Foundation)",
+"license": "Open Source (MIT)",
+"platform": "Web Browser (Zero-Footprint)",
+"summary": "Extensible web-based DICOM medical image viewer supporting DICOMweb, volumetric rendering, and clinical annotation workflows.",
+"url": "ohif.org",
+"tags": ["WebViewer", "DICOMweb", "Radiology", "ZeroFootprint"]
+},
+{
+"id": "sw-vis-3",
+"category": "Medical imaging visualization",
+"name": "Horos",
+"license": "Open Source (LGPL)",
+"platform": "macOS",
+"summary": "Free open-source 64-bit medical image viewer for macOS featuring 3D volume rendering, MIP, and PACS query/retrieve.",
+"url": "horosproject.org",
+"tags": ["DICOMViewer", "VolumeRendering", "PACS", "macOS"]
+}
+]

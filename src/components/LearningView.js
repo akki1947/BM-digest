@@ -6,11 +6,12 @@ import {
   BookOpen,
   ShieldCheck,
   Wrench,
+  PlayCircle,
+  Stethoscope,
   ArrowLeft,
   ArrowRight,
   ExternalLink,
   GraduationCap,
-  PlayCircle,
   ChevronRight
 } from 'lucide-react';
 
@@ -49,23 +50,40 @@ const SUBCATEGORIES = [
     id: 'Free Courses',
     num: '05',
     title: 'Free Courses',
-    desc: 'Free university lectures, FDA regulatory training modules, and WHO clinical engineering courses.',
+    desc: 'Free university lectures, FDA regulatory training modules, and WHO courses.',
     icon: PlayCircle
+  },
+  {
+    id: 'Medical Equipment Resources',
+    num: '06',
+    title: 'Medical Equipment Resources',
+    desc: 'Technical specs, preventive maintenance guides, and clinical equipment demonstrations.',
+    icon: Stethoscope
   }
 ];
 
 export default function LearningView({ items = [], onBackHome }) {
   const [activeChild, setActiveChild] = useState(null);
+  const [subTagFilter, setSubTagFilter] = useState('All');
 
   const selectedMeta = useMemo(
     () => SUBCATEGORIES.find((c) => c.id === activeChild) || null,
     [activeChild]
   );
 
-  const childItems = useMemo(
-    () => (activeChild ? items.filter((i) => i.category === activeChild) : []),
-    [activeChild, items]
-  );
+  const childItems = useMemo(() => {
+    if (!activeChild) return [];
+    const base = items.filter((i) => i.category === activeChild);
+    if (subTagFilter === 'All') return base;
+    return base.filter((i) => i.tag === subTagFilter);
+  }, [activeChild, subTagFilter, items]);
+
+  const childTags = useMemo(() => {
+    if (!activeChild) return [];
+    const base = items.filter((i) => i.category === activeChild);
+    const unique = Array.from(new Set(base.map((i) => i.tag).filter(Boolean)));
+    return unique.length > 1 ? ['All', ...unique] : [];
+  }, [activeChild, items]);
 
   const renderFooterChip = () =>
     h(
@@ -78,6 +96,7 @@ export default function LearningView({ items = [], onBackHome }) {
               type: 'button',
               onClick: () => {
                 setActiveChild(null);
+                setSubTagFilter('All');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               },
               className:
@@ -93,6 +112,7 @@ export default function LearningView({ items = [], onBackHome }) {
           type: 'button',
           onClick: () => {
             setActiveChild(null);
+            setSubTagFilter('All');
             if (onBackHome) onBackHome();
           },
           className:
@@ -103,7 +123,6 @@ export default function LearningView({ items = [], onBackHome }) {
       )
     );
 
-  // CHILD SUBCATEGORY PAGE VIEW
   if (selectedMeta) {
     const ChildIcon = selectedMeta.icon;
     return h(
@@ -122,7 +141,10 @@ export default function LearningView({ items = [], onBackHome }) {
               'button',
               {
                 type: 'button',
-                onClick: () => setActiveChild(null),
+                onClick: () => {
+                  setActiveChild(null);
+                  setSubTagFilter('All');
+                },
                 className: 'text-[#1E98B0] hover:underline cursor-pointer'
               },
               'Learning'
@@ -148,7 +170,30 @@ export default function LearningView({ items = [], onBackHome }) {
               ),
               h('p', { className: 'text-xs sm:text-sm text-slate-600 mt-0.5' }, selectedMeta.desc)
             )
-          )
+          ),
+          childTags.length > 0
+            ? h(
+                'div',
+                { className: 'flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-slate-100' },
+                ...childTags.map((t) => {
+                  const isSel = subTagFilter === t;
+                  return h(
+                    'button',
+                    {
+                      key: t,
+                      type: 'button',
+                      onClick: () => setSubTagFilter(t),
+                      className:
+                        'px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ' +
+                        (isSel
+                          ? 'bg-[#0B1E45] text-white border-[#0B1E45]'
+                          : 'bg-[#F4F8FA] text-[#0E3A47] border-slate-200 hover:border-[#1E98B0]')
+                    },
+                    t
+                  );
+                })
+              )
+            : null
         )
       ),
       h(
@@ -157,8 +202,10 @@ export default function LearningView({ items = [], onBackHome }) {
         h(
           'div',
           { className: 'grid grid-cols-1 md:grid-cols-2 gap-6' },
-          ...childItems.map((item) =>
-            h(
+          ...childItems.map((item) => {
+            const hrefUrl =
+              item.url && item.url.startsWith('http') ? item.url : 'https://' + item.url;
+            return h(
               'article',
               {
                 key: item.id,
@@ -183,7 +230,7 @@ export default function LearningView({ items = [], onBackHome }) {
                     'span',
                     {
                       className:
-                        'text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#F4F8FA] text-slate-600'
+                        'text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#F4F8FA] text-[#4B56D2]'
                     },
                     item.tag
                   )
@@ -201,7 +248,7 @@ export default function LearningView({ items = [], onBackHome }) {
                 h(
                   'a',
                   {
-                    href: item.url,
+                    href: hrefUrl,
                     target: '_blank',
                     rel: 'noopener noreferrer',
                     className:
@@ -211,94 +258,93 @@ export default function LearningView({ items = [], onBackHome }) {
                   h(ExternalLink, { className: 'h-3.5 w-3.5' })
                 )
               )
-            )
-          )
-        ),
-        renderFooterChip()
-      )
-    );
-  }
-
-  // PARENT LEARNING PAGE VIEW
-  return h(
-    'div',
-    { className: 'flex-1 flex flex-col bg-[#F4F8FA]' },
-    h(
-      'section',
-      { className: 'bg-white border-b border-slate-200/90 py-8 sm:py-10' },
-      h(
-        'div',
-        { className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' },
-        h(
-          'div',
-          {
-            className:
-              'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8F4F7] text-[#0E3A47] text-xs font-bold uppercase tracking-wider mb-3'
-          },
-          h(GraduationCap, { className: 'h-4 w-4 text-[#1E98B0]' }),
-          h('span', null, 'Biomedical Knowledge Hub')
-        ),
-        h(
-          'h1',
-          { className: 'text-2xl sm:text-4xl font-extrabold text-[#0B1E45] tracking-tight' },
-          'Learning & Engineering Resources'
-        ),
-        h(
-          'p',
-          { className: 'text-sm sm:text-base text-slate-600 mt-2 max-w-2xl' },
-          'Select a specialized learning track below to open its dedicated resource section.'
-        )
-      )
-    ),
-    h(
-      'div',
-      { className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-9' },
-      h(
-        'div',
-        { className: 'grid grid-cols-1 md:grid-cols-2 gap-6' },
-        ...SUBCATEGORIES.map((sub) => {
-          const SubIcon = sub.icon;
-          const count = items.filter((i) => i.category === sub.id).length;
-          return h(
-            'button',
-            {
-              key: sub.id,
-              type: 'button',
-              onClick: () => {
-                setActiveChild(sub.id);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              },
-              className:
-                'group text-left bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-7 hover:border-[#1E98B0] hover:shadow-xl transition-all duration-200 flex flex-col justify-between cursor-pointer'
-            },
-            h(
-              'div',
-              null,
-              h(
-                'div',
-                { className: 'flex items-center justify-between mb-4' },
-                h(
-                  'div',
-                  {
-                    className:
-                      'h-12 w-12 rounded-xl bg-[#E8F4F7] group-hover:bg-[#1E98B0] flex items-center justify-center transition-colors'
-                  },
-                  h(SubIcon, {
-                    className: 'h-6 w-6 text-[#1E98B0] group-hover:text-white transition-colors'
-                  })
-                ),
-                h(
-                  'span',
-                  {
-                    className:
-                      'text-xs font-extrabold px-3 py-1 rounded-full bg-[#F4F8FA] text-[#0B1E45]'
-                  },
-                  sub.num + ' • ' + count + ' Modules'
-                )
-              ),
-              h(
-                'h2',
-                {
+            );
+          })
+),
+renderFooterChip()
+)
+);
+}
+return h(
+'div',
+{ className: 'flex-1 flex flex-col bg-[#F4F8FA]' },
+h(
+'section',
+{ className: 'bg-white border-b border-slate-200/90 py-8 sm:py-10' },
+h(
+'div',
+{ className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' },
+h(
+'div',
+{
+className:
+'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8F4F7] text-[#0E3A47] text-xs font-bold uppercase tracking-wider mb-3'
+},
+h(GraduationCap, { className: 'h-4 w-4 text-[#1E98B0]' }),
+h('span', null, 'Biomedical Knowledge Hub')
+),
+h(
+'h1',
+{ className: 'text-2xl sm:text-4xl font-extrabold text-[#0B1E45] tracking-tight' },
+'Learning & Engineering Resources'
+),
+h(
+'p',
+{ className: 'text-sm sm:text-base text-slate-600 mt-2 max-w-2xl' },
+'Select a specialized learning track below to open its dedicated resource section.'
+)
+)
+),
+h(
+'div',
+{ className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-9' },
+h(
+'div',
+{ className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' },
+...SUBCATEGORIES.map((sub) => {
+const SubIcon = sub.icon;
+const count = items.filter((i) => i.category === sub.id).length;
+return h(
+'button',
+{
+key: sub.id,
+type: 'button',
+onClick: () => {
+setActiveChild(sub.id);
+setSubTagFilter('All');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+},
+className:
+'group text-left bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-7 hover:border-[#1E98B0] hover:shadow-xl transition-all duration-200 flex flex-col justify-between cursor-pointer'
+},
+h(
+'div',
+null,
+h(
+'div',
+{ className: 'flex items-center justify-between mb-4' },
+h(
+'div',
+{
+className:
+'h-12 w-12 rounded-xl bg-[#E8F4F7] group-hover:bg-[#1E98B0] flex items-center justify-center transition-colors'
+},
+h(SubIcon, {
+className: 'h-6 w-6 text-[#1E98B0] group-hover:text-white transition-colors'
+})
+),
+h(
+'span',
+{
+className:
+'text-xs font-extrabold px-3 py-1 rounded-full bg-[#F4F8FA] text-[#0B1E45]'
+},
+sub.num + ' • ' + count + ' Items'
+)
+),
+h(
+'h2',
+{
 className:
 'text-lg sm:text-xl font-bold text-[#0B1E45] group-hover:text-[#1E98B0] transition-colors mb-2'
 },

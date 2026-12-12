@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { Search, X, Plus, Leaf, Menu } from 'lucide-react';
 import HomeView from './HomeView';
 import DirectoryView from './DirectoryView';
+import SoftwareView from './SoftwareView';
 import LearningView from './LearningView';
 import GlobalSocietiesView from './GlobalSocietiesView';
 import PolicyView from './PolicyView';
@@ -11,6 +12,7 @@ const h = React.createElement;
 const NAV_ITEMS = [
 { id: 'home', label: 'Home' },
 { id: 'directory', label: 'Directory' },
+{ id: 'software', label: 'Software & Tools' },
 { id: 'learning', label: 'Learning' },
 { id: 'societies', label: 'Global Societies' },
 { id: 'policy', label: 'Policy' }
@@ -18,6 +20,7 @@ const NAV_ITEMS = [
 export default function PortalWorkspace({
 initialNews = [],
 directoryItems = [],
+softwareItems = [],
 societies = [],
 learningItems = []
 }) {
@@ -38,7 +41,9 @@ handleNavSelect('home');
 return;
 }
 const inputId =
-activeNav === 'societies'
+activeNav === 'software'
+? 'software-search-input'
+: activeNav === 'societies'
 ? 'societies-search-input'
 : activeNav === 'directory'
 ? 'directory-search-input'
@@ -61,22 +66,22 @@ h(
 'div',
 {
 className:
-'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4'
+'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3'
 },
 h(
 'button',
 {
 type: 'button',
 onClick: () => handleNavSelect('home'),
-className: 'flex items-center gap-3 min-w-0 text-left cursor-pointer'
+className: 'flex items-center gap-2.5 min-w-0 text-left cursor-pointer shrink-0'
 },
 h(
 'div',
-{ className: 'relative h-10 w-10 flex items-center justify-center shrink-0' },
-h(Plus, { className: 'h-9 w-9 text-[#1E98B0]', strokeWidth: 3 }),
+{ className: 'relative h-9 w-9 flex items-center justify-center shrink-0' },
+h(Plus, { className: 'h-8 w-8 text-[#1E98B0]', strokeWidth: 3 }),
 h(Leaf, {
 className:
-'h-4 w-4 text-[#4B56D2] fill-[#4B56D2] absolute bottom-0.5 right-0.5'
+'h-3.5 w-3.5 text-[#4B56D2] fill-[#4B56D2] absolute bottom-0.5 right-0.5'
 })
 ),
 h(
@@ -84,21 +89,21 @@ h(
 { className: 'truncate' },
 h(
 'div',
-{ className: 'text-xl sm:text-2xl font-extrabold tracking-tight leading-none' },
+{ className: 'text-lg sm:text-xl font-extrabold tracking-tight leading-none' },
 h('span', { className: 'text-white' }, 'Biomedical '),
 h('span', { className: 'text-[#1E98B0]' }, 'In'),
 h('span', { className: 'text-white' }, 'tel')
 ),
 h(
 'p',
-{ className: 'hidden sm:block text-[11px] text-slate-200 mt-1 truncate' },
+{ className: 'hidden sm:block text-[10px] text-slate-200 mt-1 truncate' },
 'One Platform. Global Knowledge.'
 )
 )
 ),
 h(
 'nav',
-{ className: 'hidden md:flex items-stretch h-full text-sm font-semibold' },
+{ className: 'hidden md:flex items-stretch h-full text-xs lg:text-sm font-semibold' },
 ...NAV_ITEMS.map((nav) => {
 const isActive = activeNav === nav.id;
 return h(
@@ -108,7 +113,7 @@ key: nav.id,
 type: 'button',
 onClick: () => handleNavSelect(nav.id),
 className:
-'relative px-5 flex items-center transition-all duration-300 ease-out cursor-pointer ' +
+'relative px-3.5 lg:px-4 flex items-center whitespace-nowrap transition-all duration-300 ease-out cursor-pointer ' +
 (isActive
 ? 'bg-[#0B1E45] text-white'
 : 'text-white/85 hover:text-white hover:bg-white/10')
@@ -124,7 +129,7 @@ className:
 ),
 h(
 'div',
-{ className: 'flex items-center gap-3 shrink-0' },
+{ className: 'flex items-center gap-2.5 shrink-0' },
 h(GlobalClock),
 h(
 'button',
@@ -133,7 +138,7 @@ type: 'button',
 onClick: handleSearchFocus,
 'aria-label': 'Focus search',
 className:
-'h-10 w-10 rounded-full bg-[#0C234B] hover:bg-[#1E98B0] hover:text-white flex items-center justify-center text-[#1E98B0] transition-colors duration-200 cursor-pointer'
+'h-9 w-9 rounded-full bg-[#0C234B] hover:bg-[#1E98B0] hover:text-white flex items-center justify-center text-[#1E98B0] transition-colors duration-200 cursor-pointer'
 },
 h(Search, { className: 'h-4 w-4' })
 ),
@@ -144,7 +149,7 @@ type: 'button',
 onClick: () => setMobileMenuOpen(!mobileMenuOpen),
 'aria-label': 'Toggle menu',
 className:
-'md:hidden h-10 w-10 rounded-full bg-[#0C234B] hover:bg-[#0B1E45] flex items-center justify-center text-white transition-colors duration-200'
+'md:hidden h-9 w-9 rounded-full bg-[#0C234B] hover:bg-[#0B1E45] flex items-center justify-center text-white transition-colors duration-200'
 },
 mobileMenuOpen ? h(X, { className: 'h-5 w-5' }) : h(Menu, { className: 'h-5 w-5' })
 )
@@ -180,6 +185,11 @@ nav.label
 activeNav === 'directory'
 ? h(DirectoryView, {
 directoryItems: directoryItems,
+onBackHome: () => handleNavSelect('home')
+})
+: activeNav === 'software'
+? h(SoftwareView, {
+items: softwareItems,
 onBackHome: () => handleNavSelect('home')
 })
 : activeNav === 'learning'
