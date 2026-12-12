@@ -176,55 +176,6 @@
                  ]
     },
     {
-        "id":  "physionet-signals",
-        "title":  "PhysioNet - Open Physiological Signal \u0026 Biosensor Databases",
-        "category":  "Medical Equipment Directory",
-        "role":  "Academic",
-        "equipmentType":  "ECG, EEG, PPG \u0026 Patient Monitoring",
-        "summary":  "MIT Laboratory for Computational Physiology repository of clinical waveform databases (ECG, EEG, ICU vitals) and open-source signal analysis tools.",
-        "sourceName":  "MIT PhysioNet",
-        "externalUrl":  "https://physionet.org",
-        "tags":  [
-                     "ECG",
-                     "EEG",
-                     "Biosignals",
-                     "Datasets",
-                     "Algorithms"
-                 ]
-    },
-    {
-        "id":  "nih-pubmed-central",
-        "title":  "PubMed Central (PMC) - Open-Access Biomedical Literature",
-        "category":  "Education \u0026 Research",
-        "role":  "Academic",
-        "equipmentType":  "Biomaterials, Imaging, Biosensors, Biomechanics",
-        "summary":  "Free full-text archive of peer-reviewed biomedical and life sciences journal literature maintained by the U.S. National Library of Medicine.",
-        "sourceName":  "NIH / NLM",
-        "externalUrl":  "https://nih.gov",
-        "tags":  [
-                     "Research",
-                     "OpenAccess",
-                     "Journals",
-                     "Papers"
-                 ]
-    },
-    {
-        "id":  "mit-ocw-bme",
-        "title":  "MIT OpenCourseWare - Biological \u0026 Biomedical Engineering",
-        "category":  "Education \u0026 Research",
-        "role":  "Academic",
-        "equipmentType":  "Biomechanics, Instrumentation \u0026 Quantitative Physiology",
-        "summary":  "Free university lecture notes, problem sets, and lab materials covering medical device design, physiological systems, and biomedical instrumentation.",
-        "sourceName":  "MIT OCW",
-        "externalUrl":  "https://mit.edu",
-        "tags":  [
-                     "Courses",
-                     "FreeEducation",
-                     "Biomechanics",
-                     "Students"
-                 ]
-    },
-    {
         "id":  "aami-cbet-careers",
         "title":  "AAMI CBET Certification \u0026 HTM Career Pathway Guide",
         "category":  "Career Opportunities",
@@ -331,6 +282,274 @@
                      "Siemens",
                      "OEM",
                      "DICOM"
+                 ]
+    },
+    {
+        "id":  "ewh-bmet",
+        "title":  "Engineering World Health — BMET Library",
+        "category":  "Engineering Knowledge",
+        "role":  "Clinical/HTM",
+        "equipmentType":  "Equipment Manuals, Technician Guides \u0026 Repair",
+        "accessType":  "Free resource library",
+        "summary":  "Open repository of biomedical equipment service manuals, technician troubleshooting guides, and hospital repair resources.",
+        "sourceName":  "Engineering World Health",
+        "externalUrl":  "https://ewh.org",
+        "tags":  [
+                     "BMET",
+                     "Manuals",
+                     "Maintenance",
+                     "HTM"
+                 ]
+    },
+    {
+        "id":  "physionet-signals",
+        "title":  "PhysioNet — Physiological Signal \u0026 Software Repository",
+        "category":  "Medical Equipment Directory",
+        "role":  "Academic",
+        "equipmentType":  "ECG, EEG, PPG Signals, Datasets \u0026 Tutorials",
+        "accessType":  "Open and controlled-access resources",
+        "summary":  "MIT archive of clinical physiological waveform databases, open-source signal analysis software, and tutorials.",
+        "sourceName":  "MIT PhysioNet",
+        "externalUrl":  "https://physionet.org",
+        "tags":  [
+                     "ECG",
+                     "EEG",
+                     "Datasets",
+                     "Biosignals"
+                 ]
+    },
+    {
+        "id":  "bme-global-health",
+        "title":  "BME for Global Health — Equipment \u0026 HTM Education",
+        "category":  "Healthcare Technology Management",
+        "role":  "Clinical/HTM",
+        "equipmentType":  "Biomedical Equipment Courses \u0026 Maintenance",
+        "accessType":  "Free educational resources",
+        "summary":  "Structured biomedical equipment training modules, preventive maintenance workflows, and healthcare technology management resources.",
+        "sourceName":  "BME for Global Health",
+        "externalUrl":  "https://bmeforglobalhealth.org",
+        "tags":  [
+                     "HTM",
+                     "Training",
+                     "Maintenance",
+                     "GlobalHealth"
+                 ]
+    },
+    {
+        "id":  "nih-pubmed-central",
+        "title":  "PubMed Central (PMC) — Full-Text Biomedical Archive",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic",
+        "equipmentType":  "Full-Text Biomedical Research Articles",
+        "accessType":  "Free full-text collection",
+        "summary":  "Free full-text digital archive of peer-reviewed biomedical, clinical engineering, and life sciences journal literature.",
+        "sourceName":  "NIH / NLM",
+        "externalUrl":  "https://nih.gov",
+        "tags":  [
+                     "FullText",
+                     "Research",
+                     "Journals",
+                     "NIH"
+                 ]
+    },
+    {
+        "id":  "doaj-journals",
+        "title":  "DOAJ — Directory of Open Access Journals",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic",
+        "equipmentType":  "Peer-Reviewed Open-Access Journals",
+        "accessType":  "Free discovery",
+        "summary":  "Community-curated online directory indexing high-quality, peer-reviewed open-access biomedical and engineering journals.",
+        "sourceName":  "DOAJ",
+        "externalUrl":  "https://doaj.org",
+        "tags":  [
+                     "OpenAccess",
+                     "Journals",
+                     "PeerReviewed"
+                 ]
+    },
+    {
+        "id":  "europe-pmc",
+        "title":  "Europe PMC — Publications, Preprints \u0026 Research Data",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic",
+        "equipmentType":  "Biomedical Publications, Preprints \u0026 Data Links",
+        "accessType":  "Free search",
+        "summary":  "Open science repository providing free search and access to life science publications, preprints, and linked clinical datasets.",
+        "sourceName":  "EMBL-EBI / Europe PMC",
+        "externalUrl":  "https://europepmc.org",
+        "tags":  [
+                     "Preprints",
+                     "ResearchData",
+                     "OpenScience"
+                 ]
+    },
+    {
+        "id":  "openstax-textbooks",
+        "title":  "OpenStax — Open Engineering, Biology \u0026 Math Textbooks",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic",
+        "equipmentType":  "Peer-Reviewed Foundation Textbooks",
+        "accessType":  "Free textbooks",
+        "summary":  "Peer-reviewed, openly licensed foundational textbooks covering anatomy, physiology, physics, calculus, and engineering statistics.",
+        "sourceName":  "Rice University / OpenStax",
+        "externalUrl":  "https://openstax.org",
+        "tags":  [
+                     "Textbooks",
+                     "Physiology",
+                     "Mathematics",
+                     "Students"
+                 ]
+    },
+    {
+        "id":  "mit-ocw-bme",
+        "title":  "MIT OpenCourseWare — Biomedical \u0026 Biological Engineering",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic",
+        "equipmentType":  "University Lecture Notes, Courses \u0026 Labs",
+        "accessType":  "Free learning resources",
+        "summary":  "Open university lecture notes, assignments, and laboratory materials covering medical device design, biomechanics, and instrumentation.",
+        "sourceName":  "MIT OCW",
+        "externalUrl":  "https://mit.edu",
+        "tags":  [
+                     "MIT",
+                     "LectureNotes",
+                     "Biomechanics",
+                     "Courses"
+                 ]
+    },
+    {
+        "id":  "nptel-bme",
+        "title":  "NPTEL — Biomedical Engineering Video Lectures \u0026 Courses",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic",
+        "equipmentType":  "Engineering Courses, Lectures \u0026 Educational Videos",
+        "accessType":  "Free learning access; certificates may cost",
+        "summary":  "Semester-length engineering video lectures from IIT faculty covering bioinstrumentation, medical imaging, and signal processing.",
+        "sourceName":  "IIT / NPTEL",
+        "externalUrl":  "https://nptel.ac.in",
+        "tags":  [
+                     "VideoLectures",
+                     "Bioinstrumentation",
+                     "Courses"
+                 ]
+    },
+    {
+        "id":  "gnu-octave",
+        "title":  "GNU Octave — Scientific Computing \u0026 Numerical Analysis",
+        "category":  "Open-Source Software \u0026 Modeling",
+        "role":  "R\u0026D",
+        "equipmentType":  "Scientific Computing \u0026 Matrix Simulation",
+        "accessType":  "Free open-source software",
+        "summary":  "High-level numerical computing environment compatible with MATLAB scripts for physiological modeling and signal analysis.",
+        "sourceName":  "GNU Project",
+        "externalUrl":  "https://octave.org",
+        "tags":  [
+                     "NumericalAnalysis",
+                     "MATLABCompatible",
+                     "Simulation"
+                 ]
+    },
+    {
+        "id":  "3d-slicer",
+        "title":  "3D Slicer — Medical Image Visualization \u0026 Analysis",
+        "category":  "Open-Source Software \u0026 Modeling",
+        "role":  "R\u0026D",
+        "equipmentType":  "3D DICOM Visualization \u0026 Surgical Planning",
+        "accessType":  "Free open-source software",
+        "summary":  "Extensible platform for 3D medical image computing, multi-planar reconstruction, segmentation, and anatomical STL export.",
+        "sourceName":  "3D Slicer Community",
+        "externalUrl":  "https://slicer.org",
+        "tags":  [
+                     "DICOM",
+                     "3DVisualization",
+                     "Segmentation",
+                     "STL"
+                 ]
+    },
+    {
+        "id":  "imagej-fiji",
+        "title":  "ImageJ / Fiji — Biomedical Image Processing",
+        "category":  "Open-Source Software \u0026 Modeling",
+        "role":  "Academic",
+        "equipmentType":  "Microscopy \u0026 Cellular Image Analysis",
+        "accessType":  "Free open-source software",
+        "summary":  "Public-domain Java image processing platform widely used for fluorescence microscopy, histology, and quantitative imaging.",
+        "sourceName":  "NIH / ImageJ",
+        "externalUrl":  "https://imagej.net",
+        "tags":  [
+                     "Microscopy",
+                     "ImageAnalysis",
+                     "NIH",
+                     "Plugins"
+                 ]
+    },
+    {
+        "id":  "mitk-toolkit",
+        "title":  "MITK — Medical Imaging Interaction Toolkit",
+        "category":  "Open-Source Software \u0026 Modeling",
+        "role":  "R\u0026D",
+        "equipmentType":  "Medical Imaging \u0026 Image-Guided Therapy",
+        "accessType":  "Free open-source software",
+        "summary":  "C++ software framework combining ITK and VTK for building interactive medical imaging and surgical navigation applications.",
+        "sourceName":  "DKFZ German Cancer Research",
+        "externalUrl":  "https://mitk.org",
+        "tags":  [
+                     "C++",
+                     "VTK",
+                     "ITK",
+                     "SurgicalNavigation"
+                 ]
+    },
+    {
+        "id":  "kicad-eda",
+        "title":  "KiCad — Electronic Circuit \u0026 PCB Design Suite",
+        "category":  "Open-Source Software \u0026 Modeling",
+        "role":  "R\u0026D",
+        "equipmentType":  "Schematic Capture, SPICE \u0026 PCB Layout",
+        "accessType":  "Free open-source software",
+        "summary":  "Cross-platform electronics design automation suite with integrated SPICE simulation for medical sensor and PCB prototyping.",
+        "sourceName":  "KiCad Project",
+        "externalUrl":  "https://kicad.org",
+        "tags":  [
+                     "PCB",
+                     "CircuitDesign",
+                     "SPICE",
+                     "Hardware"
+                 ]
+    },
+    {
+        "id":  "itk-toolkit",
+        "title":  "ITK — Insight Segmentation \u0026 Registration Toolkit",
+        "category":  "Open-Source Software \u0026 Modeling",
+        "role":  "R\u0026D",
+        "equipmentType":  "Multi-Dimensional Medical Image Processing",
+        "accessType":  "Free open-source software",
+        "summary":  "NLM open-source cross-platform library providing advanced algorithms for medical image registration and segmentation.",
+        "sourceName":  "Kitware / NLM",
+        "externalUrl":  "https://itk.org",
+        "tags":  [
+                     "Registration",
+                     "Segmentation",
+                     "MedicalImaging",
+                     "C++"
+                 ]
+    },
+    {
+        "id":  "opensim-biomech",
+        "title":  "OpenSim — Musculoskeletal Modelling \u0026 Biomechanics",
+        "category":  "Open-Source Software \u0026 Modeling",
+        "role":  "R\u0026D",
+        "equipmentType":  "Neuromusculoskeletal Dynamics \u0026 Gait Analysis",
+        "accessType":  "Free research software",
+        "summary":  "Stanford open-source software system for building dynamic musculoskeletal models, gait simulations, and prosthetic design.",
+        "sourceName":  "Stanford / SimTK",
+        "externalUrl":  "https://stanford.edu",
+        "tags":  [
+                     "Biomechanics",
+                     "GaitAnalysis",
+                     "Prosthetics",
+                     "Modeling"
                  ]
     }
 ]

@@ -1,252 +1,281 @@
 'use client';
+
 import React, { useState, useMemo } from 'react';
 import Fuse from 'fuse.js';
 import {
-Search,
-ShieldAlert,
-BookOpen,
-Cpu,
-X,
-Wrench,
-Scale,
-GraduationCap,
-Briefcase,
-Users,
-Layers,
-FolderOpen,
-ExternalLink,
-ArrowLeft,
-  Building2
+  Search,
+  ShieldAlert,
+  BookOpen,
+  Cpu,
+  X,
+  Wrench,
+  Scale,
+  GraduationCap,
+  Briefcase,
+  Users,
+  Layers,
+  FolderOpen,
+  ExternalLink,
+  ArrowLeft,
+  Building2,
+  Terminal,
+  CheckCircle2,
+  Info
 } from 'lucide-react';
+
 const h = React.createElement;
+
 const DIRECTORY_CATEGORIES = [
-{ id: 'All', label: 'All Directory Resources', icon: Layers },
-{ id: 'Medical Equipment Directory', label: 'Medical Equipment', icon: Cpu },
+  { id: 'All', label: 'All Directory Resources', icon: Layers },
+  { id: 'Open-Source Software & Modeling', label: 'Open-Source Software', icon: Terminal },
+  { id: 'Medical Equipment Directory', label: 'Medical Equipment', icon: Cpu },
   { id: 'Manufacturer Portals', label: 'Manufacturer Portals', icon: Building2 },
-{ id: 'Engineering Knowledge', label: 'Engineering Knowledge', icon: Wrench },
-{ id: 'Healthcare Technology Management', label: 'HTM & Clinical Safety', icon: ShieldAlert },
-{ id: 'Regulations & Standards', label: 'Standards & Regulatory', icon: Scale },
-{ id: 'Education & Research', label: 'Education & Research', icon: GraduationCap },
-{ id: 'Career Opportunities', label: 'Careers & Credentials', icon: Briefcase },
-{ id: 'Professional Community', label: 'Global Societies', icon: Users }
+  { id: 'Engineering Knowledge', label: 'Engineering Knowledge', icon: Wrench },
+  { id: 'Healthcare Technology Management', label: 'HTM & Clinical Safety', icon: ShieldAlert },
+  { id: 'Regulations & Standards', label: 'Standards & Regulatory', icon: Scale },
+  { id: 'Education & Research', label: 'Education & Research', icon: GraduationCap },
+  { id: 'Career Opportunities', label: 'Careers & Credentials', icon: Briefcase },
+  { id: 'Professional Community', label: 'Global Societies', icon: Users }
 ];
+
 const DIRECTORY_ROLES = [
-{ id: 'All', label: 'All Roles' },
-{ id: 'Clinical/HTM', label: 'Clinical / HTM' },
-{ id: 'R&D', label: 'Device R&D' },
-{ id: 'Regulatory', label: 'Regulatory & QA' },
-{ id: 'Academic', label: 'Academic & Students' }
+  { id: 'All', label: 'All Roles' },
+  { id: 'Clinical/HTM', label: 'Clinical / HTM' },
+  { id: 'R&D', label: 'Device R&D' },
+  { id: 'Regulatory', label: 'Regulatory & QA' },
+  { id: 'Academic', label: 'Academic & Students' }
 ];
+
 export default function DirectoryView({ directoryItems = [], onBackHome }) {
-const [dirQuery, setDirQuery] = useState('');
-const [dirCategory, setDirCategory] = useState('All');
-const [dirRole, setDirRole] = useState('All');
-const dirCategoryCounts = useMemo(() => {
-const counts = { All: directoryItems.length };
-directoryItems.forEach((item) => {
-if (item.category) {
-counts[item.category] = (counts[item.category] || 0) + 1;
-}
-});
-return counts;
-}, [directoryItems]);
-const fuse = useMemo(() => {
-return new Fuse(directoryItems, {
-keys: ['title', 'summary', 'sourceName', 'category', 'tags', 'equipmentType'],
-threshold: 0.35,
-ignoreLocation: true
-});
-}, [directoryItems]);
-const filteredItems = useMemo(() => {
-let results = dirQuery.trim()
-? fuse.search(dirQuery).map((r) => r.item)
-: directoryItems;
-if (dirCategory !== 'All') {
-results = results.filter((item) => item.category === dirCategory);
-}
-if (dirRole !== 'All') {
-results = results.filter((item) => item.role === dirRole);
-}
-return results;
-}, [dirQuery, dirCategory, dirRole, directoryItems, fuse]);
-const resetFilters = () => {
-setDirQuery('');
-setDirCategory('All');
-setDirRole('All');
-};
-const activeDirCatLabel =
-(DIRECTORY_CATEGORIES.find((c) => c.id === dirCategory) || { label: 'All Directory Resources' })
-.label;
-return h(
-'div',
-{ className: 'flex-1 flex flex-col bg-[#F4F8FA]' },
-h(
-'section',
-{ className: 'bg-white border-b border-slate-200/90 py-6 sm:py-8' },
-h(
-'div',
-{
-className:
-'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4'
-},
-h(
-'div',
-null,
-h(
-'div',
-{
-className:
-'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E98B0] mb-1.5'
-},
-h(FolderOpen, { className: 'h-3.5 w-3.5' }),
-h('span', null, 'Curated Knowledge & Equipment Index')
-),
-h(
-'h1',
-{ className: 'text-2xl sm:text-3xl font-extrabold text-[#0B1E45] tracking-tight' },
-'Biomedical Technical Directory'
-)
-),
-h(
-'div',
-{ className: 'relative w-full lg:w-96 flex items-center' },
-h(Search, {
-className: 'absolute left-3.5 h-4 w-4 text-slate-400 pointer-events-none'
-}),
-h('input', {
-id: 'directory-search-input',
-type: 'text',
-value: dirQuery,
-onChange: (e) => setDirQuery(e.target.value),
-placeholder: 'Filter standards, manuals, DICOM, societies...',
-className:
-'w-full pl-10 pr-9 py-2.5 bg-[#F4F8FA] border border-slate-200 rounded-xl text-sm text-[#0B1E45] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E98B0] focus:bg-white transition'
-}),
-dirQuery
-? h(
-'button',
-{
-type: 'button',
-onClick: () => setDirQuery(''),
-'aria-label': 'Clear directory search',
-className: 'absolute right-3 p-1 text-slate-400 hover:text-[#0B1E45] cursor-pointer'
-},
-h(X, { className: 'h-4 w-4' })
-)
-: null
-)
-)
-),
-h(
-'div',
-{ className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8' },
-h(
-'div',
-{ className: 'grid grid-cols-1 lg:grid-cols-12 gap-7 items-start' },
-h(
-'aside',
-{ className: 'lg:col-span-3 space-y-5' },
-h(
-'div',
-{ className: 'bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs' },
-h(
-'h2',
-{
-className:
-'text-xs font-extrabold uppercase tracking-wider text-slate-400 px-2.5 mb-2.5'
-},
-'Directory Categories'
-),
-h(
-'div',
-{ className: 'space-y-1' },
-...DIRECTORY_CATEGORIES.map((cat) => {
-const isSelected = dirCategory === cat.id;
-const IconComp = cat.icon;
-const count = dirCategoryCounts[cat.id] || 0;
-return h(
-'button',
-{
-key: cat.id,
-type: 'button',
-onClick: () => setDirCategory(cat.id),
-className:
-'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer ' +
-(isSelected
-? 'bg-[#0B1E45] text-white shadow-xs'
-: 'text-[#0E3A47] hover:bg-[#F4F8FA]')
-},
-h(
-'span',
-{ className: 'flex items-center gap-2.5 truncate' },
-h(IconComp, {
-className:
-'h-4 w-4 shrink-0 ' + (isSelected ? 'text-[#4FD1E8]' : 'text-[#1E98B0]')
-}),
-h('span', { className: 'truncate' }, cat.label)
-),
-h(
-'span',
-{
-className:
-'px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ' +
-(isSelected
-? 'bg-[#1E98B0] text-white'
-: 'bg-[#E8F4F7] text-[#0E3A47]')
-},
-count
-)
-);
-})
-)
-),
-h(
-'div',
-{ className: 'bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs' },
-h(
-'h2',
-{
-className:
-'text-xs font-extrabold uppercase tracking-wider text-slate-400 px-2.5 mb-2.5'
-},
-'Target Audience'
-),
-h(
-'div',
-{ className: 'flex flex-wrap gap-1.5 px-1' },
-...DIRECTORY_ROLES.map((role) => {
-const isSelected = dirRole === role.id;
-return h(
-'button',
-{
-key: role.id,
-type: 'button',
-onClick: () => setDirRole(role.id),
-className:
-'px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ' +
-(isSelected
-? 'bg-[#1E98B0] text-white border-[#1E98B0]'
-: 'bg-[#F4F8FA] text-[#0B1E45] border-slate-200/80 hover:border-[#1E98B0]')
-},
-role.label
-);
-})
-)
-)
-),
-h(
-'div',
-{ className: 'lg:col-span-9' },
-h(
-'div',
-{
-className:
-'bg-white border border-slate-200/90 rounded-xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2'
-},
-h(
-'div',
-{ className: 'text-xs sm:text-sm text-slate-600' },
-h('span', { className: 'font-bold text-[#0B1E45]' }, activeDirCatLabel),
+  const [dirQuery, setDirQuery] = useState('');
+  const [dirCategory, setDirCategory] = useState('All');
+  const [dirRole, setDirRole] = useState('All');
+
+  const dirCategoryCounts = useMemo(() => {
+    const counts = { All: directoryItems.length };
+    directoryItems.forEach((item) => {
+      if (item.category) {
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      }
+    });
+    return counts;
+  }, [directoryItems]);
+
+  const fuse = useMemo(() => {
+    return new Fuse(directoryItems, {
+      keys: ['title', 'summary', 'sourceName', 'category', 'tags', 'equipmentType', 'accessType'],
+      threshold: 0.35,
+      ignoreLocation: true
+    });
+  }, [directoryItems]);
+
+  const filteredItems = useMemo(() => {
+    let results = dirQuery.trim()
+      ? fuse.search(dirQuery).map((r) => r.item)
+      : directoryItems;
+
+    if (dirCategory !== 'All') {
+      results = results.filter((item) => item.category === dirCategory);
+    }
+
+    if (dirRole !== 'All') {
+      results = results.filter((item) => item.role === dirRole);
+    }
+
+    return results;
+  }, [dirQuery, dirCategory, dirRole, directoryItems, fuse]);
+
+  const resetFilters = () => {
+    setDirQuery('');
+    setDirCategory('All');
+    setDirRole('All');
+  };
+
+  const activeDirCatLabel =
+    (DIRECTORY_CATEGORIES.find((c) => c.id === dirCategory) || { label: 'All Directory Resources' })
+      .label;
+
+  return h(
+    'div',
+    { className: 'flex-1 flex flex-col bg-[#F4F8FA]' },
+
+    h(
+      'section',
+      { className: 'bg-white border-b border-slate-200/90 py-6 sm:py-8' },
+      h(
+        'div',
+        {
+          className:
+            'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4'
+        },
+        h(
+          'div',
+          null,
+          h(
+            'div',
+            {
+              className:
+                'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E98B0] mb-1.5'
+            },
+            h(FolderOpen, { className: 'h-3.5 w-3.5' }),
+            h('span', null, 'Curated Open-Access & Verified Index')
+          ),
+          h(
+            'h1',
+            { className: 'text-2xl sm:text-3xl font-extrabold text-[#0B1E45] tracking-tight' },
+            'Biomedical Technical Directory'
+          ),
+          h(
+            'p',
+            { className: 'text-xs sm:text-sm text-slate-600 mt-1' },
+            'Every resource is labeled with its actual access condition—open-source, free library, controlled-access, or optional certificate.'
+          )
+        ),
+
+        h(
+          'div',
+          { className: 'relative w-full lg:w-96 flex items-center shrink-0' },
+          h(Search, {
+            className: 'absolute left-3.5 h-4 w-4 text-slate-400 pointer-events-none'
+          }),
+          h('input', {
+            id: 'directory-search-input',
+            type: 'text',
+            value: dirQuery,
+            onChange: (e) => setDirQuery(e.target.value),
+            placeholder: 'Filter 3D Slicer, PhysioNet, EWH, manuals, OEM...',
+            className:
+              'w-full pl-10 pr-9 py-2.5 bg-[#F4F8FA] border border-slate-200 rounded-xl text-sm text-[#0B1E45] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E98B0] focus:bg-white transition'
+          }),
+          dirQuery
+            ? h(
+                'button',
+                {
+                  type: 'button',
+                  onClick: () => setDirQuery(''),
+                  'aria-label': 'Clear directory search',
+                  className: 'absolute right-3 p-1 text-slate-400 hover:text-[#0B1E45] cursor-pointer'
+                },
+                h(X, { className: 'h-4 w-4' })
+              )
+            : null
+        )
+      )
+    ),
+
+    h(
+      'div',
+      { className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8' },
+      h(
+        'div',
+        { className: 'grid grid-cols-1 lg:grid-cols-12 gap-7 items-start' },
+
+        h(
+          'aside',
+          { className: 'lg:col-span-3 space-y-5' },
+          h(
+            'div',
+            { className: 'bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs' },
+            h(
+              'h2',
+              {
+                className:
+                  'text-xs font-extrabold uppercase tracking-wider text-slate-400 px-2.5 mb-2.5'
+              },
+              'Directory Categories'
+            ),
+            h(
+              'div',
+              { className: 'space-y-1' },
+              ...DIRECTORY_CATEGORIES.map((cat) => {
+                const isSelected = dirCategory === cat.id;
+                const IconComp = cat.icon;
+                const count = dirCategoryCounts[cat.id] || 0;
+                return h(
+                  'button',
+                  {
+                    key: cat.id,
+                    type: 'button',
+                    onClick: () => setDirCategory(cat.id),
+                    className:
+                      'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer ' +
+                      (isSelected
+                        ? 'bg-[#0B1E45] text-white shadow-xs'
+                        : 'text-[#0E3A47] hover:bg-[#F4F8FA]')
+                  },
+                  h(
+                    'span',
+                    { className: 'flex items-center gap-2.5 truncate' },
+                    h(IconComp, {
+                      className:
+                        'h-4 w-4 shrink-0 ' + (isSelected ? 'text-[#4FD1E8]' : 'text-[#1E98B0]')
+                    }),
+                    h('span', { className: 'truncate' }, cat.label)
+                  ),
+                  h(
+                    'span',
+                    {
+                      className:
+                        'px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ' +
+                        (isSelected
+                          ? 'bg-[#1E98B0] text-white'
+                          : 'bg-[#E8F4F7] text-[#0E3A47]')
+                    },
+                    count
+                  )
+                );
+              })
+            )
+          ),
+
+          h(
+            'div',
+            { className: 'bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs' },
+            h(
+              'h2',
+              {
+                className:
+                  'text-xs font-extrabold uppercase tracking-wider text-slate-400 px-2.5 mb-2.5'
+              },
+              'Target Audience'
+            ),
+            h(
+              'div',
+              { className: 'flex flex-wrap gap-1.5 px-1' },
+              ...DIRECTORY_ROLES.map((role) => {
+                const isSelected = dirRole === role.id;
+                return h(
+                  'button',
+                  {
+                    key: role.id,
+                    type: 'button',
+                    onClick: () => setDirRole(role.id),
+                    className:
+                      'px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ' +
+                      (isSelected
+                        ? 'bg-[#1E98B0] text-white border-[#1E98B0]'
+                        : 'bg-[#F4F8FA] text-[#0B1E45] border-slate-200/80 hover:border-[#1E98B0]')
+                  },
+                  role.label
+                );
+              })
+            )
+          )
+        ),
+
+        h(
+          'div',
+          { className: 'lg:col-span-9' },
+          h(
+            'div',
+            {
+              className:
+                'bg-white border border-slate-200/90 rounded-xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2'
+            },
+            h(
+              'div',
+              { className: 'text-xs sm:text-sm text-slate-600' },
+              h('span', { className: 'font-bold text-[#0B1E45]' }, activeDirCatLabel),
 ' • Showing ',
 h('span', { className: 'font-bold text-[#1E98B0]' }, filteredItems.length),
 ' verified entries'
@@ -294,6 +323,15 @@ className:
 ...filteredItems.map((item, idx) => {
 const catObj = DIRECTORY_CATEGORIES.find((c) => c.id === item.category);
 const RowIcon = catObj ? catObj.icon : BookOpen;
+const accessLabel = item.accessType || 'Free public portal';
+const isMixedAccess =
+accessLabel.toLowerCase().includes('controlled') ||
+accessLabel.toLowerCase().includes('cost') ||
+accessLabel.toLowerCase().includes('registered');
+const hrefUrl =
+item.externalUrl && item.externalUrl.startsWith('http')
+? item.externalUrl
+: 'https://' + item.externalUrl;
 return h(
 'article',
 {
@@ -316,6 +354,20 @@ className:
 h(RowIcon, { className: 'h-3.5 w-3.5 text-[#1E98B0]' }),
 item.sourceName
 ),
+h(
+'span',
+{
+className:
+'inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ' +
+(isMixedAccess
+? 'bg-amber-50 text-amber-800 border-amber-200'
+: 'bg-emerald-50 text-emerald-800 border-emerald-200')
+},
+isMixedAccess
+? h(Info, { className: 'h-3 w-3 shrink-0' })
+: h(CheckCircle2, { className: 'h-3 w-3 shrink-0' }),
+accessLabel
+),
 item.equipmentType
 ? h(
 'span',
@@ -336,7 +388,7 @@ className:
 h(
 'a',
 {
-href: item.externalUrl,
+href: hrefUrl,
 target: '_blank',
 rel: 'noopener noreferrer'
 },
@@ -372,7 +424,7 @@ h(
 h(
 'a',
 {
-href: item.externalUrl,
+href: hrefUrl,
 target: '_blank',
 rel: 'noopener noreferrer',
 className:

@@ -8,5 +8,5 @@
 * **Phase 2:** Modular architecture, Global Societies page (Global, MEA, India, China, Americas, Europe, APAC), live clock, and visitor counter.
 * **Phase 3:** Learning hub with 5 dedicated child views (Technical documents, Research Paper, Standards and safety, Engineering tools, Free Courses).
 * **Phase 4:** Free Engineering Software & Tools page covering 8 specialized biomedical domains.
-* **Phase 5 (Current):** Integrated Medical Equipment Resources under Learning (Technical Specs, Maintenance Guides, Demonstrations) and Manufacturer Portals under Directory.
+* **Phase 5 (Current):** Integrated Medical Equipment Resources under Learning, Manufacturer Portals under Directory, and expanded Directory to 34 verified resources with explicit Access Condition badges.
 * **Phase 6:** Projects, Innovation & Design hub covering 8 maker, R&D, and academic tracks.
