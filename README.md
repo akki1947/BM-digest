@@ -1,10 +1,11 @@
 # Biomedical Intel
 **One Platform. Global Knowledge. Exclusive Focus on Biomedical Engineering.**
 
-## Synopsis
-Biomedical Intel is a zero-cost global aggregator and professional ecosystem for Biomedical Engineers, Clinical Engineers, HTM specialists, Medical Device R&D engineers, Regulatory professionals, and Researchers.
+## Overview
+Independent zero-cost portal indexing medical device regulations, clinical engineering guides, open-access studies, and global societies.
 
-## Progress
-* **Phase 0:** Environment & Repository Setup
-* **Phase 1:** Kliniko-Themed Next.js MVP, Live OpenFDA/PubMed/CrossRef Aggregator, 18-Resource Technical Directory, Instant Search & Filtering
-* **Phase 2:** Expanded Regional BME Societies, Job Boards & Equipment Taxonomy
+## Milestones
+* **Phase 0:** Setup local repository and project files.
+* **Phase 1:** Built Kliniko-styled Next.js portal, OpenFDA/PubMed/CrossRef feeds, and 18-item directory.
+* **Phase 1.4:** Added dedicated Policy & Declaration page, 6-chip Home bar, two-column Directory sidebar, and Back to Home buttons.
+* **Phase 2:** Add regional societies, career boards, and equipment taxonomy.
