@@ -6,31 +6,64 @@
     "role": "Regulatory",
     "equipmentType": "Quality & Manufacturing Systems",
     "summary": "International standard specifying requirements for a quality management system where an organization demonstrates its ability to provide safe medical devices.",
-    "sourceName": "ISO Standards Portal",
+    "sourceName": "ISO Standards",
     "externalUrl": "https://iso.org",
-    "tags": ["ISO13485", "QMS", "Compliance", "Auditing", "Regulatory"]
+    "tags": ["ISO13485", "QMS", "Compliance", "Auditing"]
   },
   {
     "id": "iec-60601",
-    "title": "IEC 60601 Series - Medical Electrical Equipment Safety & Performance",
+    "title": "IEC 60601 Series - Medical Electrical Equipment Safety & EMC",
     "category": "Regulations & Standards",
     "role": "R&D",
     "equipmentType": "Electrical & Diagnostic Equipment",
-    "summary": "Benchmark technical standards for the safety, electromagnetic compatibility (EMC), and essential performance of medical electrical equipment.",
+    "summary": "Benchmark technical standards for electrical safety, electromagnetic compatibility (EMC), and essential performance of medical electrical equipment.",
     "sourceName": "IEC Webstore",
     "externalUrl": "https://iec.ch",
-    "tags": ["IEC60601", "ElectricalSafety", "EMC", "Testing", "Design"]
+    "tags": ["IEC60601", "ElectricalSafety", "EMC", "Testing"]
+  },
+  {
+    "id": "iso-14971",
+    "title": "ISO 14971:2019 - Application of Risk Management to Medical Devices",
+    "category": "Regulations & Standards",
+    "role": "Regulatory",
+    "equipmentType": "Risk Analysis & Design Controls",
+    "summary": "Global standard defining hazard identification, risk estimation, risk evaluation, and post-production risk control for medical devices.",
+    "sourceName": "ISO Standards",
+    "externalUrl": "https://iso.org",
+    "tags": ["ISO14971", "RiskManagement", "FMEA", "Safety"]
+  },
+  {
+    "id": "eu-mdr-portal",
+    "title": "European Union Medical Device Regulation (EU MDR 2017/745)",
+    "category": "Regulations & Standards",
+    "role": "Regulatory",
+    "equipmentType": "CE Marking & Post-Market Surveillance",
+    "summary": "Official European Commission guidance, MDCG documents, and EUDAMED regulatory requirements for medical devices marketed in Europe.",
+    "sourceName": "European Commission",
+    "externalUrl": "https://europa.eu",
+    "tags": ["EUMDR", "CEMarking", "MDCG", "Regulatory"]
   },
   {
     "id": "franks-hospital-workshop",
-    "title": "Frank's Hospital Workshop - Open Clinical Engineering & Service Guides",
+    "title": "Frank's Hospital Workshop - Service Manuals & Troubleshooting",
     "category": "Engineering Knowledge",
     "role": "Clinical/HTM",
-    "equipmentType": "Patient Monitors, Defibrillators, Infusion Pumps",
-    "summary": "Free open-access repository of medical equipment maintenance principles, circuit troubleshooting guides, and technical training notes for hospital biomedical technicians.",
-    "sourceName": "Frank's Hospital Workshop",
+    "equipmentType": "Monitors, Defibrillators, Infusion Pumps",
+    "summary": "Open-access repository of medical equipment maintenance principles, circuit troubleshooting guides, and technical training notes for hospital biomedical engineers.",
+    "sourceName": "Frank's Workshop",
     "externalUrl": "http://frankshospitalworkshop.com",
-    "tags": ["HTM", "Repair", "PreventiveMaintenance", "Troubleshooting"]
+    "tags": ["HTM", "Repair", "PreventiveMaintenance", "Manuals"]
+  },
+  {
+    "id": "ebme-knowledge",
+    "title": "EBME - Electronic & Biomedical Engineering Technical Articles",
+    "category": "Engineering Knowledge",
+    "role": "Clinical/HTM",
+    "equipmentType": "Clinical Instrumentation & Calibration",
+    "summary": "Practical clinical engineering tutorials covering electrical safety testing, ventilator mechanics, ECG signal processing, and hospital equipment management.",
+    "sourceName": "EBME Portal",
+    "externalUrl": "https://ebme.co.uk",
+    "tags": ["Calibration", "ElectricalSafety", "ClinicalEngineering"]
   },
   {
     "id": "openfda-maude",
@@ -41,7 +74,7 @@
     "summary": "Searchable federal database housing medical device adverse event reports, safety alerts, and Class I/II/III recall notices for hospital risk management.",
     "sourceName": "U.S. FDA Open Data",
     "externalUrl": "https://fda.gov",
-    "tags": ["MAUDE", "Recalls", "RiskManagement", "PatientSafety", "HTM"]
+    "tags": ["MAUDE", "Recalls", "RiskManagement", "HTM"]
   },
   {
     "id": "who-medical-devices",
@@ -50,41 +83,118 @@
     "role": "Clinical/HTM",
     "equipmentType": "Hospital Infrastructure & Essential Devices",
     "summary": "World Health Organization open-access guidelines on medical device procurement, lifecycle management, nomenclature, and maintenance planning.",
-    "sourceName": "World Health Organization",
+    "sourceName": "WHO Health Tech",
     "externalUrl": "https://who.int",
-    "tags": ["WHO", "Procurement", "Lifecycle", "GlobalHealth", "HTM"]
+    "tags": ["WHO", "Procurement", "Lifecycle", "HTM"]
+  },
+  {
+    "id": "ecri-alerts",
+    "title": "ECRI - Top Health Technology Hazards & Patient Safety Advisories",
+    "category": "Healthcare Technology Management",
+    "role": "Clinical/HTM",
+    "equipmentType": "Hospital Fleet & Cybersecurity",
+    "summary": "Independent healthcare technology safety research, medical device cybersecurity alerts, and hospital capital planning benchmarks.",
+    "sourceName": "ECRI Institute",
+    "externalUrl": "https://ecri.org",
+    "tags": ["Cybersecurity", "Hazards", "PatientSafety", "HTM"]
+  },
+  {
+    "id": "nih-3d-print",
+    "title": "NIH 3D - Open-Source Biomedical Models & Prosthetic Designs",
+    "category": "Medical Equipment Directory",
+    "role": "R&D",
+    "equipmentType": "Prosthetics, Labware & Anatomical Models",
+    "summary": "Peer-reviewed, downloadable STL/CAD files for open-source medical devices, assistive tools, laboratory fixtures, and anatomical models.",
+    "sourceName": "NIH 3D Exchange",
+    "externalUrl": "https://nih.gov",
+    "tags": ["CAD", "3DPrinting", "Prosthetics", "OpenHardware"]
+  },
+  {
+    "id": "open-imaging-dicom",
+    "title": "DICOM Standard & Open Medical Imaging Specifications",
+    "category": "Medical Equipment Directory",
+    "role": "R&D",
+    "equipmentType": "MRI, CT, Ultrasound & PACS Systems",
+    "summary": "Official Digital Imaging and Communications in Medicine (DICOM) standard documentation for diagnostic imaging interoperability and PACS integration.",
+    "sourceName": "DICOM Standard",
+    "externalUrl": "https://dicomstandard.org",
+    "tags": ["DICOM", "MRI", "CT", "PACS", "Imaging"]
+  },
+  {
+    "id": "physionet-signals",
+    "title": "PhysioNet - Open Physiological Signal & Biosensor Databases",
+    "category": "Medical Equipment Directory",
+    "role": "Academic",
+    "equipmentType": "ECG, EEG, PPG & Patient Monitoring",
+    "summary": "MIT Laboratory for Computational Physiology repository of clinical waveform databases (ECG, EEG, ICU vitals) and open-source signal analysis tools.",
+    "sourceName": "MIT PhysioNet",
+    "externalUrl": "https://physionet.org",
+    "tags": ["ECG", "EEG", "Biosignals", "Datasets", "Algorithms"]
   },
   {
     "id": "nih-pubmed-central",
-    "title": "PubMed Central (PMC) - Open-Access Biomedical Engineering Literature",
+    "title": "PubMed Central (PMC) - Open-Access Biomedical Literature",
     "category": "Education & Research",
     "role": "Academic",
     "equipmentType": "Biomaterials, Imaging, Biosensors, Biomechanics",
     "summary": "Free full-text archive of peer-reviewed biomedical and life sciences journal literature maintained by the U.S. National Library of Medicine.",
     "sourceName": "NIH / NLM",
     "externalUrl": "https://nih.gov",
-    "tags": ["Research", "OpenAccess", "Journals", "Papers", "Students"]
+    "tags": ["Research", "OpenAccess", "Journals", "Papers"]
   },
   {
-    "id": "aami-htm",
-    "title": "AAMI - Healthcare Technology Management & Sterilization Resources",
-    "category": "Professional Community",
+    "id": "mit-ocw-bme",
+    "title": "MIT OpenCourseWare - Biological & Biomedical Engineering",
+    "category": "Education & Research",
+    "role": "Academic",
+    "equipmentType": "Biomechanics, Instrumentation & Quantitative Physiology",
+    "summary": "Free university lecture notes, problem sets, and lab materials covering medical device design, physiological systems, and biomedical instrumentation.",
+    "sourceName": "MIT OCW",
+    "externalUrl": "https://mit.edu",
+    "tags": ["Courses", "FreeEducation", "Biomechanics", "Students"]
+  },
+  {
+    "id": "aami-cbet-careers",
+    "title": "AAMI CBET Certification & HTM Career Pathway Guide",
+    "category": "Career Opportunities",
     "role": "Clinical/HTM",
-    "equipmentType": "Clinical Engineering & Sterilization",
-    "summary": "Association for the Advancement of Medical Instrumentation resources covering HTM benchmarking, CBET certification paths, and medical device standards.",
-    "sourceName": "AAMI",
+    "equipmentType": "Certified Biomedical Equipment Technician (CBET)",
+    "summary": "Official certification eligibility, exam blueprints, and professional credentialing standards for clinical engineers and biomedical technicians.",
+    "sourceName": "AAMI Credentials",
     "externalUrl": "https://aami.org",
-    "tags": ["AAMI", "CBET", "Certification", "Community", "Standards"]
+    "tags": ["CBET", "Certification", "Careers", "HTM"]
+  },
+  {
+    "id": "bmes-career-center",
+    "title": "BMES - Biomedical Engineering Society Career & Industry Portal",
+    "category": "Career Opportunities",
+    "role": "R&D",
+    "equipmentType": "R&D, Clinical, Academic & MedTech Roles",
+    "summary": "Global biomedical engineering job listings, industry fellowships, graduate programs, and career development resources.",
+    "sourceName": "BMES Careers",
+    "externalUrl": "https://bmes.org",
+    "tags": ["Jobs", "Internships", "MedTech", "Careers"]
   },
   {
     "id": "ifmbe-global",
-    "title": "IFMBE - International Federation for Medical and Biological Engineering",
+    "title": "IFMBE - International Federation for Medical & Biological Engineering",
     "category": "Professional Community",
     "role": "Academic",
     "equipmentType": "Global BME Societies & Clinical Engineering Division",
-    "summary": "Global federation connecting national biomedical and clinical engineering societies, international conferences, and working groups worldwide.",
-    "sourceName": "IFMBE",
-    "externalUrl": "https://ifmbe.org",
-    "tags": ["IFMBE", "GlobalNetwork", "Conferences", "Societies", "Careers"]
-  }
+"summary": "Global federation connecting national biomedical and clinical engineering societies, international conferences, and working groups worldwide.",
+"sourceName": "IFMBE Global",
+"externalUrl": "ifmbe.org",
+"tags": ["IFMBE", "GlobalNetwork", "Conferences", "Societies"]
+},
+{
+"id": "ieee-embs",
+"title": "IEEE Engineering in Medicine and Biology Society (EMBS)",
+"category": "Professional Community",
+"role": "R&D",
+"equipmentType": "Global Chapters, Standards & Conferences",
+"summary": "World's largest international society of biomedical engineers offering technical committees, regional chapters, and global conferences.",
+"sourceName": "IEEE EMBS",
+"externalUrl": "embs.org",
+"tags": ["IEEE", "EMBS", "Community", "Conferences"]
+}
 ]
