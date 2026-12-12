@@ -4,9 +4,45 @@ import sources from '@/data/sources.json';
 const parser = new Parser({
   timeout: 8000,
   headers: {
-    'User-Agent': 'BiomedicalIntel-Aggregator/1.0'
+    'User-Agent': 'Mozilla/5.0 (compatible; BiomedicalIntel/1.0; +https://vercel.app)',
+    'Accept': 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8'
   }
 });
+
+async function fetchOpenFdaRecalls() {
+  try {
+    const res = await fetch(
+      'https://fda.gov',
+      { next: { revalidate: 21600 } }
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (data.results || []).map((item, idx) => {
+      const rawDate = item.event_date_initiated || '';
+      const isoDate =
+        rawDate.length === 8
+          ? rawDate.slice(0, 4) + '-' + rawDate.slice(4, 6) + '-' + rawDate.slice(6, 8) + 'T00:00:00.000Z'
+          : new Date().toISOString();
+
+      const desc = item.product_description || 'Medical Device Safety Notice';
+      const reason = item.reason_for_recall || 'See official FDA recall notice for clinical engineering guidance.';
+
+      return {
+        id: 'openfda-' + (item.res_event_number || idx),
+        title: (item.recalling_firm ? item.recalling_firm + ': ' : '') + desc.slice(0, 110),
+        link: 'https://fda.gov' + (item.res_event_number || ''),
+        pubDate: isoDate,
+        summary: reason.length > 175 ? reason.slice(0, 175) + '...' : reason,
+        sourceName: 'OpenFDA Device Recalls',
+        category: 'Regulations & Standards',
+        role: 'Clinical/HTM'
+      };
+    });
+  } catch (err) {
+    console.warn('[OpenFDA] Skipped: ' + err.message);
+    return [];
+  }
+}
 
 export async function getAggregatedFeed() {
   const feedPromises = sources.map(async (source) => {
@@ -38,8 +74,12 @@ export async function getAggregatedFeed() {
     }
   });
 
-  const results = await Promise.all(feedPromises);
-  const flatItems = results.flat();
+  const [rssResults, fdaRecalls] = await Promise.all([
+    Promise.all(feedPromises),
+    fetchOpenFdaRecalls()
+  ]);
+
+  const flatItems = [...rssResults.flat(), ...fdaRecalls];
 
   const seen = new Set();
   const uniqueItems = flatItems.filter((item) => {

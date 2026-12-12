@@ -24,9 +24,9 @@
     "role": "R&D"
   },
   {
-    "name": "MedTech Dive",
-    "url": "https://medtechdive.com",
-    "category": "Biomedical Engineering News",
-    "role": "Industry"
+    "name": "NIH News Releases",
+    "url": "https://nih.gov",
+    "category": "Education & Research",
+    "role": "Academic"
   }
 ]
