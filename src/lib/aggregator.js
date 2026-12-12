@@ -1,5 +1,5 @@
-// Expert Zero-Cost Biomedical Intelligence Aggregator
-// Includes 100% Dynamic Global 'Spotlight' Trending Stream (Nature BME + MIT Tech Review + HN Trending Tech)
+// Mobile-Optimized Zero-Cost Biomedical Intelligence Aggregator
+// Strips escaped HTML entities/tags, enforces 2024+ recency, and strictly classifies Startups & Discoveries
 
 let memoryCache = {
   items: null,
@@ -49,7 +49,6 @@ const BME_INCLUDE_KEYWORDS = [
   'vulnerability',
   'recall',
   'safety alert',
-  'health technology',
   'neurotech',
   'bionic',
   'brain-computer',
@@ -71,11 +70,32 @@ const NOISE_KEYWORDS = [
   'skin prick',
   'overactive bladder',
   'intravaginal',
-  'recipe',
-  'crypto',
-  'nft',
-  'celebrity'
+  'heated tobacco',
+  'iqos',
+  'covax'
 ];
+
+function stripAllHtml(raw) {
+  if (!raw) return '';
+  let text = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  text = text
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&#8217;/g, "'")
+    .replace(/&#8216;/g, "'")
+    .replace(/&#8220;/g, '"')
+    .replace(/&#8221;/g, '"')
+    .replace(/&#8211;/g, '-')
+    .replace(/&#8212;/g, ' - ')
+    .replace(/&nbsp;/g, ' ');
+  text = text.replace(/<[^>]*>?/gm, ' ');
+  text = text.replace(/View CSAF\s*Summary\s*/gi, '');
+  return text.replace(/\s+/g, ' ').trim();
+}
 
 function isStrictlyBiomedical(title, summary = '', trustedSource = false) {
   const blob = (title + ' ' + summary).toLowerCase();
@@ -93,11 +113,12 @@ function detectHighlightBadge(title, summary) {
   const blob = (title + ' ' + summary).toLowerCase();
   if (
     blob.includes('startup') ||
-    blob.includes('seed') ||
+    blob.includes('seed round') ||
     blob.includes('series a') ||
     blob.includes('series b') ||
-    blob.includes('funding') ||
+    blob.includes('series c') ||
     blob.includes('raises $') ||
+    blob.includes('venture funding') ||
     blob.includes('spinout')
   ) {
     return 'Startup';
@@ -108,7 +129,7 @@ function detectHighlightBadge(title, summary) {
     blob.includes('prototype') ||
     blob.includes('fda clears') ||
     blob.includes('de novo') ||
-    blob.includes('novel')
+    blob.includes('novel ')
   ) {
     return 'New Discovery';
   }
@@ -125,31 +146,11 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 3000) {
   }
 }
 
-function isValidPastOrCurrentDate(dateObj) {
+function isRecentValidDate(dateObj) {
   if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) return false;
   const year = dateObj.getFullYear();
   const maxAllowed = Date.now() + 7 * 24 * 60 * 60 * 1000;
-  return year >= 2020 && dateObj.getTime() <= maxAllowed;
-}
-
-function decodeXmlEntities(str) {
-  return str
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/<[^>]*>?/gm, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8216;/g, "'")
-    .replace(/&#8220;/g, '"')
-    .replace(/&#8221;/g, '"')
-    .replace(/&#8211;/g, '-')
-    .replace(/&#8212;/g, ' - ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return year >= 2024 && dateObj.getTime() <= maxAllowed;
 }
 
 function parseRssItems(xmlText, sourceName, category, trustedSource, idPrefix, limit = 6) {
@@ -163,23 +164,21 @@ function parseRssItems(xmlText, sourceName, category, trustedSource, idPrefix, l
     const descMatch = block.match(/<description\b[^>]*>([\s\S]*?)<\/description>/i);
     const dateMatch = block.match(/<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i);
 
-    const title = titleMatch ? decodeXmlEntities(titleMatch[1]) : '';
-    const link = linkMatch ? decodeXmlEntities(linkMatch[1]) : '';
-    const summary = descMatch ? decodeXmlEntities(descMatch[1]) : '';
+    const title = titleMatch ? stripAllHtml(titleMatch[1]) : '';
+    const link = linkMatch ? stripAllHtml(linkMatch[1]) : '';
+    const summary = descMatch ? stripAllHtml(descMatch[1]) : '';
 
     if (!title || !link || !link.startsWith('http')) continue;
     if (!isStrictlyBiomedical(title, summary, trustedSource)) continue;
 
     const parsedDate = dateMatch ? new Date(dateMatch[1].trim()) : new Date();
-    const isoDate = isValidPastOrCurrentDate(parsedDate)
-      ? parsedDate.toISOString()
-      : new Date().toISOString();
+    if (!isRecentValidDate(parsedDate)) continue;
 
     results.push({
       id: idPrefix + '-' + i,
       title: title,
       link: link,
-      pubDate: isoDate,
+      pubDate: parsedDate.toISOString(),
       summary:
         summary.length > 165
           ? summary.slice(0, 165) + '...'
@@ -200,7 +199,7 @@ async function fetchRssSource(rssUrl, sourceName, category, trustedSource, idPre
     const res = await fetchWithTimeout(
       rssUrl,
       {
-        headers: { 'User-Agent': 'BiomedicalIntel/1.0 (+https://vercel.app)' },
+        headers: { 'User-Agent': 'BiomedicalIntel/1.0 (+https://biomedicalintel.vercel.app)' },
         next: { revalidate: 21600 }
       },
       3200
@@ -217,7 +216,7 @@ async function fetchTrendingTechSpotlight() {
   try {
     const endpoint =
       'https://' +
-      'https://algolia.com>35&hitsPerPage=15';
+      'https://algolia.com>25&hitsPerPage=15';
     const res = await fetchWithTimeout(endpoint, { next: { revalidate: 21600 } }, 2800);
     if (!res.ok) return [];
     const data = await res.json();
@@ -228,14 +227,14 @@ async function fetchTrendingTechSpotlight() {
       .slice(0, 5)
       .map((h, idx) => ({
         id: 'hn-spot-' + (h.objectID || idx),
-        title: h.title.trim(),
+        title: stripAllHtml(h.title),
         link: h.url,
         pubDate: h.created_at ? new Date(h.created_at).toISOString() : new Date().toISOString(),
         summary:
-          'Global trending MedTech & engineering discussion (' +
-          (h.points || 50) +
+          'Trending global MedTech & engineering discussion (' +
+          (h.points || 30) +
           ' upvotes, ' +
-          (h.num_comments || 10) +
+          (h.num_comments || 8) +
           ' comments).',
         sourceName: 'Global Tech Trending',
         category: 'Spotlight',
@@ -276,19 +275,13 @@ async function fetchOpenFdaRecalls() {
               Number(rawDate.slice(6, 8))
             )
           : new Date();
-      const isoDate = isValidPastOrCurrentDate(parsed)
-        ? parsed.toISOString()
-        : new Date().toISOString();
+      if (!isRecentValidDate(parsed)) continue;
 
-      const desc = (item.product_description || 'Medical Device Safety Notice')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const reason = (
+      const desc = stripAllHtml(item.product_description || 'Medical Device Safety Notice');
+      const reason = stripAllHtml(
         item.reason_for_recall ||
-        'Review official FDA recall notice for clinical engineering risk management.'
-      )
-        .replace(/\s+/g, ' ')
-        .trim();
+          'Review official FDA recall notice for clinical engineering risk management.'
+      );
 
       results.push({
         id: 'openfda-' + (eventNum || results.length),
@@ -299,7 +292,7 @@ async function fetchOpenFdaRecalls() {
           'https://' +
           'www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=' +
           eventNum,
-        pubDate: isoDate,
+        pubDate: parsed.toISOString(),
         summary: reason.length > 160 ? reason.slice(0, 160) + '...' : reason,
         sourceName: 'US FDA Recalls',
         category: 'Safety & Recalls',
@@ -344,15 +337,13 @@ return ids
 .slice(0, 10)
 .map((art, idx) => {
 const parsed = art.pubdate ? new Date(art.pubdate) : new Date();
-const isoDate = isValidPastOrCurrentDate(parsed)
-? parsed.toISOString()
-: new Date().toISOString();
+const isoDate = isRecentValidDate(parsed) ? parsed.toISOString() : new Date().toISOString();
 const firstAuthor =
 art.authors && art.authors[0] ? 'By ' + art.authors[0].name + ' et al. ' : '';
 const source = art.source ? 'Published in ' + art.source + '.' : '';
 return {
 id: 'pubmed-learn-' + art.uid + '-' + idx,
-title: (art.title || 'PubMed Biomedical Research').replace(/.$/, ''),
+title: stripAllHtml(art.title || 'PubMed Biomedical Research').replace(/.$/, ''),
 link: 'https://' + 'pubmed.ncbi.nlm.nih.gov/' + art.uid + '/',
 pubDate: isoDate,
 summary: (firstAuthor + source).trim() || 'Open-access biomedical engineering research.',
@@ -378,7 +369,7 @@ return list
 .slice(0, 8)
 .map((r, idx) => ({
 id: 'epmc-learn-' + (r.id || idx),
-title: r.title.replace(/.$/, ''),
+title: stripAllHtml(r.title).replace(/.$/, ''),
 link: r.doi
 ? 'https://' + 'doi.org/' + r.doi
 : 'https://' + 'europepmc.org/article/MED/' + (r.pmid || ''),

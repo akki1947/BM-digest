@@ -51,7 +51,7 @@ const FEED_CHIPS = [
   { id: 'safety', label: 'Safety & Recalls', type: 'category', value: 'Safety & Recalls', icon: ShieldAlert }
 ];
 export default function HomeView({ items = [], headerQuery = '', onClearHeaderQuery, onBackHome }) {
-const [activeChipId, setActiveChipId] = useState(null);
+const [activeChipId, setActiveChipId] = useState('spotlight');
 const homeNewsItems = useMemo(
 () => items.filter((item) => item.category !== 'Research'),
 [items]
@@ -79,7 +79,7 @@ results = results.filter((item) => item.category === activeChip.value);
 return results;
 }, [headerQuery, activeChip, homeNewsItems, fuse]);
 const resetFilters = () => {
-setActiveChipId(null);
+setActiveChipId('spotlight');
 if (onClearHeaderQuery) onClearHeaderQuery();
 };
 return h(
@@ -120,7 +120,7 @@ h('span', { className: 'text-[#4FD1E8]' }, 'Intelligence')
 ),
 h(
 'div',
-{ className: 'mt-5 flex flex-wrap items-center gap-2' },
+{ className: 'mt-5 flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap no-scrollbar' },
 ...FEED_CHIPS.map((chip) => {
 const isSelected = activeChipId === chip.id;
 const IconComp = chip.icon;
@@ -129,9 +129,9 @@ return h(
 {
 key: chip.id,
 type: 'button',
-onClick: () => setActiveChipId((prev) => (prev === chip.id ? null : chip.id)),
+onClick: () => setActiveChipId((prev) => (prev === chip.id ? 'spotlight' : chip.id)),
 className:
-'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ' +
+'inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ' +
 (isSelected
 ? 'bg-[#4FD1E8] text-[#0B1E45] border-[#4FD1E8] shadow-sm'
 : 'bg-[#0B1E45]/75 text-white border-white/20 hover:border-[#4FD1E8] hover:bg-[#0B1E45]')
@@ -163,7 +163,7 @@ h('span', { className: 'font-bold text-[#0B1E45]' }, filteredItems.length),
 activeChip ? ' in ' + activeChip.label : '',
 headerQuery.trim() ? ' matching "' + headerQuery.trim() + '"' : ''
 ),
-headerQuery.trim() || activeChipId
+headerQuery.trim() || activeChipId !== 'spotlight'
 ? h(
 'button',
 {
