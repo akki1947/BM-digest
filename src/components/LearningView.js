@@ -66,6 +66,19 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
   const [activeChild, setActiveChild] = useState(null);
   const [subTagFilter, setSubTagFilter] = useState('All');
 
+  const allLearningItems = useMemo(() => {
+    const mappedLive = liveResearch.map((r) => ({
+      id: r.id,
+      category: 'Research Paper',
+      title: r.title,
+      source: r.sourceName || 'NIH PubMed',
+      summary: r.summary,
+      url: r.link,
+      tag: 'Live Research Study'
+    }));
+    return [...items, ...mappedLive];
+  }, [items, liveResearch]);
+
   const selectedMeta = useMemo(
     () => SUBCATEGORIES.find((c) => c.id === activeChild) || null,
     [activeChild]
@@ -76,14 +89,14 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
     const base = allLearningItems.filter((i) => i.category === activeChild);
     if (subTagFilter === 'All') return base;
     return base.filter((i) => i.tag === subTagFilter);
-  }, [activeChild, subTagFilter, items]);
+  }, [activeChild, subTagFilter, allLearningItems]);
 
   const childTags = useMemo(() => {
     if (!activeChild) return [];
     const base = allLearningItems.filter((i) => i.category === activeChild);
     const unique = Array.from(new Set(base.map((i) => i.tag).filter(Boolean)));
     return unique.length > 1 ? ['All', ...unique] : [];
-  }, [activeChild, items]);
+  }, [activeChild, allLearningItems]);
 
   const renderFooterChip = () =>
     h(
@@ -260,22 +273,23 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
               )
             );
           })
-),
-renderFooterChip()
-)
-);
-}
-return h(
-'div',
-{ className: 'flex-1 flex flex-col bg-[#F4F8FA]' },
-h(
-'section',
-{ className: 'bg-white border-b border-slate-200/90 py-8 sm:py-10' },
-h(
-'div',
-{ className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' },
-h(
-'div',
+        ),
+        renderFooterChip()
+      )
+    );
+  }
+
+  return h(
+    'div',
+    { className: 'flex-1 flex flex-col bg-[#F4F8FA]' },
+    h(
+      'section',
+      { className: 'bg-white border-b border-slate-200/90 py-8 sm:py-10' },
+      h(
+        'div',
+        { className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' },
+        h(
+          'div',
 {
 className:
 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8F4F7] text-[#0E3A47] text-xs font-bold uppercase tracking-wider mb-3'

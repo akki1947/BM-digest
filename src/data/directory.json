@@ -519,5 +519,88 @@
                      "GCC",
                      "ClinicalEngineering"
                  ]
+    },
+    {
+        "id":  "reg-mhra-uk",
+        "title":  "UK MHRA - Medical Device Safety Alerts \u0026 Field Safety Notices",
+        "category":  "Regulations \u0026 Standards",
+        "role":  "Regulatory",
+        "equipmentType":  "UKCA / MHRA Safety Roundups \u0026 Recalls",
+        "accessType":  "Free public regulatory portal",
+        "summary":  "Official UK Medicines and Healthcare products Regulatory Agency safety roundups, device alerts, and field safety notices.",
+        "sourceName":  "MHRA (UK)",
+        "externalUrl":  "www.gov.uk",
+        "tags":  [
+                     "MHRA",
+                     "UKCA",
+                     "SafetyAlerts",
+                     "FSN"
+                 ]
+    },
+    {
+        "id":  "reg-health-canada",
+        "title":  "Health Canada - Medical Device Recalls \u0026 Safety Alerts",
+        "category":  "Regulations \u0026 Standards",
+        "role":  "Regulatory",
+        "equipmentType":  "Class I-IV Medical Device Advisories",
+        "accessType":  "Free public regulatory portal",
+        "summary":  "Official Health Canada database and RSS feed for medical device safety alerts, license suspensions, and recall notices.",
+        "sourceName":  "Health Canada",
+        "externalUrl":  "canada.ca",
+        "tags":  [
+                     "HealthCanada",
+                     "Recalls",
+                     "MedicalDevices"
+                 ]
+    },
+    {
+        "id":  "reg-tga-au",
+        "title":  "TGA Australia - Medical Device Safety \u0026 ARTG Alerts",
+        "category":  "Regulations \u0026 Standards",
+        "role":  "Regulatory",
+        "equipmentType":  "Therapeutic Goods Administration Alerts",
+        "accessType":  "Free public regulatory portal",
+        "summary":  "Australian Government Therapeutic Goods Administration safety advisories, hazard alerts, and medical device regulatory updates.",
+        "sourceName":  "TGA Australia",
+        "externalUrl":  "tga.gov.au",
+        "tags":  [
+                     "TGA",
+                     "Australia",
+                     "ARTG",
+                     "SafetyAlerts"
+                 ]
+    },
+    {
+        "id":  "reg-cisa-ics",
+        "title":  "CISA - ICS-Medical Device Cybersecurity Advisories",
+        "category":  "Healthcare Technology Management",
+        "role":  "Clinical/HTM",
+        "equipmentType":  "Connected Hospital Equipment Vulnerabilities",
+        "accessType":  "Free federal cybersecurity advisories",
+        "summary":  "U.S. Cybersecurity and Infrastructure Security Agency vulnerability advisories for networked patient monitors, infusion pumps, and PACS.",
+        "sourceName":  "U.S. CISA",
+        "externalUrl":  "cisa.gov",
+        "tags":  [
+                     "Cybersecurity",
+                     "CISA",
+                     "HospitalNetwork",
+                     "HTM"
+                 ]
+    },
+    {
+        "id":  "res-plos-one",
+        "title":  "PLOS ONE \u0026 PLOS Computational Biology - Open Research",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic",
+        "equipmentType":  "Open-Access Biomedical \u0026 Modeling Journals",
+        "accessType":  "Free open-access (CC-BY) articles",
+        "summary":  "Peer-reviewed open-access journals publishing biomedical engineering, computational physiology, and open labware studies.",
+        "sourceName":  "PLOS Journals",
+        "externalUrl":  "plos.org",
+        "tags":  [
+                     "PLOS",
+                     "OpenAccess",
+                     "ComputationalBiology"
+                 ]
     }
 ]

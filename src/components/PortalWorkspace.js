@@ -1,4 +1,5 @@
 'use client';
+
 import React, { useState } from 'react';
 import { Search, X, Plus, Leaf, Menu } from 'lucide-react';
 import HomeView from './HomeView';
@@ -6,70 +7,83 @@ import DirectoryView from './DirectoryView';
 import SoftwareView from './SoftwareView';
 import LearningView from './LearningView';
 import ProjectsView from './ProjectsView';
+import HiringView from './HiringView';
 import GlobalSocietiesView from './GlobalSocietiesView';
 import PolicyView from './PolicyView';
 import GlobalClock from './GlobalClock';
+
 const h = React.createElement;
+
 const NAV_ITEMS = [
-{ id: 'home', label: 'Home' },
-{ id: 'directory', label: 'Directory' },
-{ id: 'software', label: 'Software' },
-{ id: 'learning', label: 'Learning' },
-{ id: 'projects', label: 'Projects' },
-{ id: 'societies', label: 'Societies' },
-{ id: 'policy', label: 'Policy' }
+  { id: 'home', label: 'Home' },
+  { id: 'directory', label: 'Directory' },
+  { id: 'software', label: 'Software' },
+  { id: 'learning', label: 'Learning' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'hiring', label: 'Hiring' },
+  { id: 'societies', label: 'Societies' },
+  { id: 'policy', label: 'Policy' }
 ];
+
 export default function PortalWorkspace({
-initialNews = [],
-directoryItems = [],
-softwareItems = [],
-projectsItems = [],
-societies = [],
-learningItems = []
+  initialNews = [],
+  directoryItems = [],
+  softwareItems = [],
+  projectsItems = [],
+  societies = [],
+  learningItems = []
 }) {
-const [activeNav, setActiveNav] = useState('home');
-const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-const [headerSearchOpen, setHeaderSearchOpen] = useState(false);
-const [headerQuery, setHeaderQuery] = useState('');
-const handleNavSelect = (navKey) => {
-setMobileMenuOpen(false);
-setActiveNav(navKey);
-window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-const handleSearchFocus = () => {
-if (activeNav === 'home') {
-setHeaderSearchOpen((prev) => !prev);
-setTimeout(() => {
-const el = document.getElementById('header-home-search');
-if (el) el.focus();
-}, 50);
-return;
-}
-if (activeNav === 'policy' || activeNav === 'learning') {
-handleNavSelect('home');
-setHeaderSearchOpen(true);
-return;
-}
-const inputId =
-activeNav === 'projects'
-? 'projects-search-input'
-: activeNav === 'software'
-? 'software-search-input'
-: activeNav === 'societies'
-? 'societies-search-input'
-: 'directory-search-input';
-const input = document.getElementById(inputId);
-if (input) {
-input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-input.focus();
-}
-};
-return h(
-'div',
-{ className: 'flex-1 flex flex-col' },
-h(
-'header',
-{
+  const [activeNav, setActiveNav] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [headerSearchOpen, setHeaderSearchOpen] = useState(false);
+  const [headerQuery, setHeaderQuery] = useState('');
+
+  const handleNavSelect = (navKey) => {
+    setMobileMenuOpen(false);
+    setActiveNav(navKey);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSearchFocus = () => {
+    if (activeNav === 'home') {
+      setHeaderSearchOpen((prev) => !prev);
+      setTimeout(() => {
+        const el = document.getElementById('header-home-search');
+        if (el) el.focus();
+      }, 50);
+      return;
+    }
+
+    if (activeNav === 'policy' || activeNav === 'learning') {
+      handleNavSelect('home');
+      setHeaderSearchOpen(true);
+      return;
+    }
+
+    const inputId =
+      activeNav === 'hiring'
+        ? 'hiring-search-input'
+        : activeNav === 'projects'
+        ? 'projects-search-input'
+        : activeNav === 'software'
+        ? 'software-search-input'
+        : activeNav === 'societies'
+        ? 'societies-search-input'
+        : 'directory-search-input';
+    const input = document.getElementById(inputId);
+    if (input) {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      input.focus();
+    }
+  };
+
+  return h(
+    'div',
+    { className: 'flex-1 flex flex-col' },
+
+    h(
+      'header',
+      {
 className: 'sticky top-0 z-30 kliniko-gradient text-white shadow-md border-b border-white/10'
 },
 h(
@@ -127,7 +141,7 @@ key: nav.id,
 type: 'button',
 onClick: () => handleNavSelect(nav.id),
 className:
-'relative px-2.5 lg:px-3.5 flex items-center whitespace-nowrap transition-all duration-300 ease-out cursor-pointer ' +
+'relative px-2 lg:px-3 flex items-center whitespace-nowrap transition-all duration-300 ease-out cursor-pointer ' +
 (isActive
 ? 'bg-[#0B1E45] text-white'
 : 'text-white/85 hover:text-white hover:bg-white/10')
@@ -171,7 +185,6 @@ mobileMenuOpen ? h(X, { className: 'h-5 w-5' }) : h(Menu, { className: 'h-5 w-5'
 )
 )
 ),
-// Expandable Header Search Bar when Search Icon is Clicked on Home
 headerSearchOpen && activeNav === 'home'
 ? h(
 'div',
@@ -187,7 +200,7 @@ id: 'header-home-search',
 type: 'text',
 value: headerQuery,
 onChange: (e) => setHeaderQuery(e.target.value),
-placeholder: 'Filter live FDA recalls, PubMed research, journals, and Zenodo datasets...',
+placeholder: 'Filter live Spotlight, MedTech news, startups, discoveries & recalls...',
 className:
 'w-full pl-10 pr-10 py-2 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-[#4FD1E8]'
 }),
@@ -246,11 +259,16 @@ onBackHome: () => handleNavSelect('home')
 : activeNav === 'learning'
 ? h(LearningView, {
 items: learningItems,
+liveResearch: initialNews.filter((n) => n.category === 'Research'),
 onBackHome: () => handleNavSelect('home')
 })
 : activeNav === 'projects'
 ? h(ProjectsView, {
 items: projectsItems,
+onBackHome: () => handleNavSelect('home')
+})
+: activeNav === 'hiring'
+? h(HiringView, {
 onBackHome: () => handleNavSelect('home')
 })
 : activeNav === 'societies'
