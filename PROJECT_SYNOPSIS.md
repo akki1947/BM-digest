@@ -28,3 +28,7 @@
 * Refactored feed aggregation into modular units: src/lib/feeds/helpers.js, src/lib/feeds/sources.js, and src/lib/aggregator.js.
 * Replaced datacenter-blocked RSS feeds with cloud-safe open REST APIs (OpenAlex Works, OpenAlex Discoveries, NIH RePORTER SBIR/STTR MedTech Startups, NIH PubMed E-Utilities, U.S. FDA OpenFDA Recalls) plus zero-regex IEEE Spectrum BME RSS parsing.
 * Populated all 6 Home categories (12-item 4-pillar Spotlight, News, Startups, Discoveries, AI & Robotics, Safety & Recalls) with sports/noise exclusions and color-coded Spotlight pillar badges.
+
+## 5. Minor Polish & Phase 9 Tools Release (2026-12-13 12:53 GST)
+* Unified 'Biomedical Intel' wordmark across header and footer; expanded OpenAlex Works & Discoveries streams to populate all 12 Spotlight items.
+* Built Phase 9 Tools & Utilities workbench (src/components/ToolsView.js): 9 interactive calculators (IEC 60601 leakage, medical gas duration, infusion flow/drop-rate, biosignal ADC sensitivity, battery backup runtime, RC filter cutoff, ultrasound axial resolution, HTM EM risk priority, and Biohazard Autoclave F0 sterilization), 4 copy-ready clinical & biohazard decontamination templates, and 7 quick reference tables (including UAE/WHO/OSHA biohazard waste & BSL-1 to BSL-4 segregation).

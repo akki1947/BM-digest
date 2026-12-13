@@ -7,6 +7,7 @@ import DirectoryView from './DirectoryView';
 import SoftwareView from './SoftwareView';
 import LearningView from './LearningView';
 import ProjectsView from './ProjectsView';
+import ToolsView from './ToolsView';
 import HiringView from './HiringView';
 import GlobalSocietiesView from './GlobalSocietiesView';
 import PolicyView from './PolicyView';
@@ -21,6 +22,7 @@ const NAV_ITEMS = [
   { id: 'software', label: 'Software' },
   { id: 'learning', label: 'Learning' },
   { id: 'projects', label: 'Projects' },
+  { id: 'tools', label: 'Tools' },
   { id: 'hiring', label: 'Hiring' },
   { id: 'societies', label: 'Societies' },
   { id: 'policy', label: 'Policy' }
@@ -123,8 +125,7 @@ export default function PortalWorkspace({
               'div',
               { className: 'text-lg sm:text-xl font-extrabold tracking-tight leading-none' },
               h('span', { className: 'text-white' }, 'Biomedical '),
-              h('span', { className: 'text-[#1E98B0]' }, 'In'),
-              h('span', { className: 'text-white' }, 'tel')
+              h('span', { className: 'text-[#4FD1E8]' }, 'Intel')
             ),
             h(
               'p',
@@ -275,6 +276,10 @@ export default function PortalWorkspace({
       : activeNav === 'projects'
       ? h(ProjectsView, {
           items: projectsItems,
+          onBackHome: () => handleNavSelect('home')
+        })
+      : activeNav === 'tools'
+      ? h(ToolsView, {
           onBackHome: () => handleNavSelect('home')
         })
       : activeNav === 'hiring'

@@ -16,7 +16,7 @@ export async function fetchOpenAlexWorks() {
     const oaHost = ['api', 'openalex', 'org'].join('.');
     const url = new URL('/works', 'https://' + oaHost);
     url.searchParams.set('search', 'biomedical engineering medical device surgical robot wearable');
-    url.searchParams.set('filter', 'from_publication_date:' + minDate + ',is_oa:true');
+    url.searchParams.set('filter', 'from_publication_date:' + minDate + '');
     url.searchParams.set('sort', 'publication_date:desc');
     url.searchParams.set('per-page', '35');
     url.searchParams.set('mailto', 'admin@biomedicalintel.org');
@@ -77,7 +77,7 @@ export async function fetchOpenAlexDiscoveries() {
     const oaHost = ['api', 'openalex', 'org'].join('.');
     const url = new URL('/works', 'https://' + oaHost);
     url.searchParams.set('search', 'prototype breakthrough biosensor artificial organ implantable');
-    url.searchParams.set('filter', 'from_publication_date:' + minDate + ',is_oa:true');
+    url.searchParams.set('filter', 'from_publication_date:' + minDate + '');
     url.searchParams.set('sort', 'publication_date:desc');
     url.searchParams.set('per-page', '18');
     url.searchParams.set('mailto', 'admin@biomedicalintel.org');

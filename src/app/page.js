@@ -55,8 +55,7 @@ h(
 'span',
 { className: 'text-lg font-extrabold tracking-tight' },
 h('span', { className: 'text-white' }, 'Biomedical '),
-h('span', { className: 'text-[#1E98B0]' }, 'In'),
-h('span', { className: 'text-white' }, 'tel')
+h('span', { className: 'text-[#4FD1E8]' }, 'Intel')
 )
 ),
 h(
