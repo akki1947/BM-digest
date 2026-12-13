@@ -10,4 +10,5 @@
 * **Phase 4:** Engineering Software & Tools page across 8 domains.
 * **Phase 5:** Medical Equipment Resources under Learning and Manufacturer Portals under Directory.
 * **Phase 6:** Projects, Innovation & Design page across 8 tracks.
-* **Phase 7:** Single-line dynamic news feed (Spotlight, News, Startups, Discoveries, AI & Robotics, Safety & Recalls), live 3D DNA + ECG/SpO2 telemetry visual, mobile-optimized header/clock, crisp PNG favicons, 1200x630 OpenGraph card, 180s ISR + CDN-cached /api/feed + PWA offline resilience + client SWR sync, and Hiring page shell.
+* **Phase 7:** Modular multi-source cloud-safe feed engine (src/lib/feeds/helpers.js, sources.js, aggregator.js) powering 12-item 4-pillar Spotlight, News, Startups, Discoveries, AI & Robotics, and Safety & Recalls with 180s ISR, CDN-cached /api/feed, PWA offline resilience, client SWR sync, crisp PNG favicons, and 1200x630 OpenGraph preview card.
+* **Phase 8 (In Progress):** Dedicated Hiring page shell ready for live career feed configuration.

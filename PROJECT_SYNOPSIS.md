@@ -23,3 +23,8 @@
 * Verified 4-source low-footprint aggregator (Google News Biomedical RSS, IEEE Spectrum BME RSS, NIH PubMed E-Utilities API, U.S. FDA OpenFDA Recalls API) with single-flight coalescing and 90-day freshness filtering.
 * Deployed stateless CDN-cached /api/feed endpoint (s-maxage=300, stale-while-revalidate=900), 180s ISR, PWA service worker (public/sw.js), and post-mount localStorage SWR sync.
 * Added crisp dynamic PNG favicons (src/app/icon.js, apple-icon.js) and 1200x630 social preview cards (opengraph-image.js, twitter-image.js).
+
+## 4. Modular Feed Engine & Cloud Release (2026-12-13 11:47 GST)
+* Refactored feed aggregation into modular units: src/lib/feeds/helpers.js, src/lib/feeds/sources.js, and src/lib/aggregator.js.
+* Replaced datacenter-blocked RSS feeds with cloud-safe open REST APIs (OpenAlex Works, OpenAlex Discoveries, NIH RePORTER SBIR/STTR MedTech Startups, NIH PubMed E-Utilities, U.S. FDA OpenFDA Recalls) plus zero-regex IEEE Spectrum BME RSS parsing.
+* Populated all 6 Home categories (12-item 4-pillar Spotlight, News, Startups, Discoveries, AI & Robotics, Safety & Recalls) with sports/noise exclusions and color-coded Spotlight pillar badges.

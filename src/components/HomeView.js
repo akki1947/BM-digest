@@ -276,25 +276,26 @@ h(
 className:
 'flex items-center justify-between lg:justify-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100'
 },
+item.highlightBadge
+? h(
+'span',
+{
+className:
+'inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-md ' +
+(item.highlightBadge === 'Startup'
+? 'bg-purple-50 text-purple-700 border border-purple-200/70'
+: item.highlightBadge === 'Research Spotlight'
+? 'bg-emerald-50 text-emerald-800 border border-emerald-200/70'
+: item.highlightBadge === 'Project Showcase'
+? 'bg-indigo-50 text-[#4B56D2] border border-indigo-200/70'
+: item.highlightBadge === 'Emerging Technology'
+? 'bg-cyan-50 text-[#0E3A47] border border-cyan-200/70'
+: 'bg-sky-50 text-sky-700 border border-sky-200/70')
+},
 item.highlightBadge === 'Startup'
-? h(
-'span',
-{
-className:
-'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/70'
-},
-h(Rocket, { className: 'h-3 w-3' }),
-'Startup'
-)
-: item.highlightBadge === 'Discovery'
-? h(
-'span',
-{
-className:
-'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/70'
-},
-h(Sparkles, { className: 'h-3 w-3' }),
-'Discovery'
+? h(Rocket, { className: 'h-3 w-3' })
+: h(Sparkles, { className: 'h-3 w-3' }),
+item.highlightBadge
 )
 : null,
 h(
