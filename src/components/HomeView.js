@@ -31,7 +31,9 @@ label: 'Safety & Recalls',
 icon: ShieldAlert,
 badgeBg: 'bg-amber-50 text-amber-800 border border-amber-200/80'
 },
-'AI, Robotics & Digital': {
+'Startups': { label: 'Startup', icon: Rocket, badgeBg: 'bg-purple-50 text-purple-700' },
+  'Discoveries': { label: 'Discovery', icon: Sparkles, badgeBg: 'bg-sky-50 text-sky-700' },
+  'AI, Robotics & Digital': {
 label: 'AI & Robotics',
 icon: Bot,
 badgeBg: 'bg-indigo-50 text-[#4B56D2]'
@@ -45,7 +47,7 @@ badgeBg: 'bg-emerald-50 text-emerald-800'
 const FEED_CHIPS = [
   { id: 'spotlight', label: 'Spotlight', type: 'category', value: 'Spotlight', icon: Flame },
   { id: 'news', label: 'News', type: 'category', value: 'MedTech & Devices', icon: Activity },
-  { id: 'startups', label: 'Startups', type: 'highlight', value: 'Startup', icon: Rocket },
+  { id: 'startups', label: 'Startups', type: 'category', value: 'Startups', icon: Rocket },
   { id: 'discoveries', label: 'Discoveries', type: 'highlight', value: 'Discovery', icon: Sparkles },
   { id: 'ai', label: 'AI & Robotics', type: 'category', value: 'AI, Robotics & Digital', icon: Bot },
   { id: 'safety', label: 'Safety & Recalls', type: 'category', value: 'Safety & Recalls', icon: ShieldAlert }

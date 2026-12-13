@@ -1,0 +1,25 @@
+# Biomedical Intel - Project Synopsis & Architecture Log
+
+**Live URL:** https://vercel.app
+**Repository:** https://github.com
+
+## 1. Core Architecture & Zero-Cost Protocol
+* **Framework:** Next.js 15 App Router with React.createElement architecture, Tailwind CSS (Kliniko palette), and Fuse.js search.
+* **ISR & CDN Edge Caching:** Homepage pre-renders live headlines on frame 1 via ISR (revalidate = 180s). Stateless /api/feed endpoint serves CDN-cached responses (s-maxage=300, stale-while-revalidate=900) with single-flight coalescing.
+* **PWA & Client SWR:** Standalone installable PWA (public/manifest.json, public/sw.js, public/icon.svg) with Network-First + Offline Cache fallback for /api/* and post-mount localStorage SWR persistence.
+* **Zero Paid APIs & Zero Database:** 100% stateless aggregation + curated static JSON datasets in src/data/.
+
+## 2. Active Portal Modules
+* **Home:** Default landing view displaying Spotlight (12 top-ranked stories across Featured Innovation, Research Spotlight, Emerging Technology, Project Showcase), News, Startups, Discoveries, AI & Robotics, and Safety & Recalls.
+* **Directory:** Categorized biomedical equipment, manufacturer portals, standards, HTM safety, open datasets, and careers.
+* **Software:** 24 open-source/free engineering software tools across 8 domains.
+* **Learning:** 6 specialized learning tracks including live NIH PubMed & Europe PMC research papers and Medical Equipment Resources.
+* Projects: 24 open-hardware, 3D printing, robotics, and design builds across 8 tracks.
+* Hiring: Dedicated biomedical & clinical engineering career workspace ready for live feed integration.
+* Societies: Regional & international biomedical engineering societies plus global conferences.
+* Policy: Editorial transparency, attribution, and copyright declaration.
+
+## 3. Latest Build & Release Log (2026-12-13 11:18 GST)
+* Verified 4-source low-footprint aggregator (Google News Biomedical RSS, IEEE Spectrum BME RSS, NIH PubMed E-Utilities API, U.S. FDA OpenFDA Recalls API) with single-flight coalescing and 90-day freshness filtering.
+* Deployed stateless CDN-cached /api/feed endpoint (s-maxage=300, stale-while-revalidate=900), 180s ISR, PWA service worker (public/sw.js), and post-mount localStorage SWR sync.
+* Added crisp dynamic PNG favicons (src/app/icon.js, apple-icon.js) and 1200x630 social preview cards (opengraph-image.js, twitter-image.js).

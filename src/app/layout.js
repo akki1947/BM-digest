@@ -1,30 +1,51 @@
 import React from 'react';
-import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
 const h = React.createElement;
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  display: 'swap'
-});
-
 export const metadata = {
-  title: 'Biomedical Intel | Global Biomedical Engineering Intelligence & Directory',
+  metadataBase: new URL('https://vercel.app'),
+  manifest: '/manifest.json',
+  title: {
+    default: 'Biomedical Intel | Global Biomedical Engineering Intelligence & Directory',
+    template: '%s | Biomedical Intel'
+  },
   description:
-    'Independent international biomedical engineering aggregator, clinical engineering knowledge directory, medical device regulations, and open-access research hub.'
-};
-
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1
+    'One Platform. Global Knowledge. Exclusive Focus on Biomedical Engineering — live MedTech news, clinical engineering manuals, open-source software, datasets, and global societies.',
+  keywords: [
+    'Biomedical Engineering',
+    'Clinical Engineering',
+    'Healthcare Technology Management',
+    'MedTech News',
+    'Medical Device Standards',
+    'Open Source Biomedical Software',
+    'Biomedical Datasets'
+  ],
+  openGraph: {
+    title: 'Biomedical Intel | Global Biomedical Engineering Intelligence',
+    description:
+      'One Platform. Global Knowledge. Live MedTech news, safety alerts, clinical engineering manuals, free software, datasets, and global societies.',
+    url: 'https://vercel.app',
+    siteName: 'Biomedical Intel',
+    locale: 'en_US',
+    type: 'website'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Biomedical Intel | Global Biomedical Engineering Intelligence',
+    description:
+      'One Platform. Global Knowledge. Exclusive Focus on Biomedical Engineering.'
+  }
 };
 
 export default function RootLayout({ children }) {
   return h(
     'html',
-    { lang: 'en', className: jakarta.className },
-    h('body', { className: 'antialiased bg-[#F4F8FA] text-[#0B1E45]' }, children)
-  );
+    { lang: 'en' },
+    h(
+      'body',
+{ className: 'bg-[#F4F8FA] text-[#0B1E45] antialiased selection:bg-[#1E98B0] selection:text-white' },
+children
+)
+);
 }

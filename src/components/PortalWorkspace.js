@@ -11,6 +11,7 @@ import HiringView from './HiringView';
 import GlobalSocietiesView from './GlobalSocietiesView';
 import PolicyView from './PolicyView';
 import GlobalClock from './GlobalClock';
+import PwaSwrBridge from './PwaSwrBridge';
 
 const h = React.createElement;
 
@@ -34,6 +35,7 @@ export default function PortalWorkspace({
   learningItems = []
 }) {
   const [activeNav, setActiveNav] = useState('home');
+  const [liveNews, setLiveNews] = useState(initialNews);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [headerSearchOpen, setHeaderSearchOpen] = useState(false);
   const [headerQuery, setHeaderQuery] = useState('');
@@ -80,6 +82,7 @@ export default function PortalWorkspace({
   return h(
     'div',
     { className: 'flex-1 flex flex-col' },
+    h(PwaSwrBridge, { initialItems: initialNews, onFeedUpdate: setLiveNews }),
 
     h(
       'header',
@@ -266,7 +269,7 @@ export default function PortalWorkspace({
       : activeNav === 'learning'
       ? h(LearningView, {
           items: learningItems,
-          liveResearch: initialNews.filter((n) => n.category === 'Research'),
+          liveResearch: liveNews.filter((n) => n.category === 'Research'),
           onBackHome: () => handleNavSelect('home')
         })
       : activeNav === 'projects'
@@ -288,7 +291,7 @@ onBackHome: () => handleNavSelect('home')
 onBackHome: () => handleNavSelect('home')
 })
 : h(HomeView, {
-items: initialNews,
+items: liveNews,
 headerQuery: headerQuery,
 onClearHeaderQuery: () => setHeaderQuery(''),
 onBackHome: () => {

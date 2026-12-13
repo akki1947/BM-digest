@@ -1,0 +1,5 @@
+=== Verified Endpoint Check (2026-12-13 11:14:26) ===
+[OK] GoogleNewsRSS -> HTTP 200 (125803 bytes)
+[OK] IEEESpectrumBME -> HTTP 200 (316793 bytes)
+[FAIL] EuropePMCAPI -> The operation has timed out.
+[OK] OpenFDARecalls -> HTTP 200 (77865 bytes)

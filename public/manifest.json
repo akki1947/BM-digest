@@ -1,0 +1,28 @@
+{
+  "name": "Biomedical Intel | Global Biomedical Engineering Intelligence",
+  "short_name": "Biomedical Intel",
+  "description": "One Platform. Global Knowledge. Exclusive Focus on Biomedical Engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1E45",
+  "theme_color": "#0B1E45",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

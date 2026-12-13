@@ -9,7 +9,7 @@ import PortalWorkspace from '@/components/PortalWorkspace';
 import VisitorCounter from '@/components/VisitorCounter';
 import { Plus, Leaf, ShieldCheck } from 'lucide-react';
 const h = React.createElement;
-export const revalidate = 21600;
+export const revalidate = 180;
 export default async function HomePage() {
 const initialNews = await getAggregatedFeed();
 return h(
