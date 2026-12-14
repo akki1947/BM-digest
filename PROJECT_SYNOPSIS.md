@@ -38,3 +38,7 @@
 * Renamed Discovery/Discoveries to Invention/Inventions and removed duplicate card badges.
 * Expanded Safety & Recalls with US FDA OpenFDA, Health Canada Medical Device Recalls, and CISA ICS-Medical Cybersecurity advisories.
 * Audited and repaired all broken and root-domain URLs across Directory, Software, Learning, Projects, Societies, StartupHubView, and VisitorCounter.
+
+## 7. Interactive Engagement Hub & Phase 8 Strict Biomedical Hiring Release (2026-12-14 22:17 GST)
+* Added Interactive EngagementHub (src/components/EngagementHub.js) to HomeView: Persona Quick-Launch Tracks, Live ECG & Biosignal Oscilloscope Lab, and Daily BME & CBET Engineering Quiz.
+* Built Phase 8 Biomedical Engineering Hiring & Fellowships Hub (src/lib/feeds/jobs.js, src/app/api/jobs/route.js, src/components/HiringView.js) with strict job-title filtering (Biomedical Engineer, Biomedical Technician / BMET, Clinical Engineer, Regulatory/QA, NIH Training Fellowships) and UAE/GCC + global OEM career portals.

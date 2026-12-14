@@ -296,6 +296,7 @@ onBackHome: () => handleNavSelect('home')
 onBackHome: () => handleNavSelect('home')
 })
 : h(HomeView, {
+          onSelectNav: handleNavSelect,
 items: liveNews,
 headerQuery: headerQuery,
 onClearHeaderQuery: () => setHeaderQuery(''),

@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import Fuse from 'fuse.js';
 import EchoTelemetryCard from './EchoTelemetryCard';
 import StartupHubView from './StartupHubView';
+import { PersonaQuickBar, InteractiveRightRail } from './EngagementHub';
 import {
 Flame,
 Activity,
@@ -53,7 +54,7 @@ const FEED_CHIPS = [
   { id: 'ai', label: 'AI & Robotics', type: 'category', value: 'AI, Robotics & Digital', icon: Bot },
   { id: 'safety', label: 'Safety & Recalls', type: 'category', value: 'Safety & Recalls', icon: ShieldAlert }
 ];
-export default function HomeView({ items = [], headerQuery = '', onClearHeaderQuery, onBackHome }) {
+export default function HomeView({ items = [], headerQuery = '', onClearHeaderQuery, onBackHome, onSelectNav }) {
 const [activeChipId, setActiveChipId] = useState('spotlight');
 const homeNewsItems = useMemo(
 () => items.filter((item) => item.category !== 'Research'),
@@ -154,6 +155,7 @@ h(EchoTelemetryCard)
 h(
 'div',
 { className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8' },
+h(PersonaQuickBar, { onSelectNav: onSelectNav, onSelectChip: setActiveChipId }),
 h(
 'div',
 { className: 'flex items-center justify-between mb-5' },
@@ -203,7 +205,10 @@ className:
 )
 : h(
 'div',
-{ className: 'flex flex-col gap-3' },
+{ className: 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start' },
+h(
+'div',
+{ className: 'lg:col-span-8 flex flex-col gap-3' },
 ...filteredItems.map((item, idx) => {
 const meta = STREAM_META[item.category] || {
 label: 'Biomedical News',
@@ -224,13 +229,13 @@ className:
 }),
 h(
 'div',
-{ className: 'flex items-center gap-2.5 shrink-0 lg:w-64' },
+{ className: 'flex items-center gap-2.5 shrink-0 lg:w-60' },
 h(
 'span',
 {
 title: item.sourceName,
 className:
-'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#E8F4F7] text-[#0E3A47] truncate max-w-[170px]'
+'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#E8F4F7] text-[#0E3A47] truncate max-w-[160px]'
 },
 h(CardIcon, { className: 'h-3.5 w-3.5 shrink-0 text-[#1E98B0]' }),
 h('span', { className: 'truncate' }, item.sourceName)
@@ -277,7 +282,7 @@ h(
 'div',
 {
 className:
-'flex items-center justify-between lg:justify-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100'
+'flex items-center justify-between lg:justify-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100'
 },
 item.highlightBadge
 ? h(
@@ -301,7 +306,16 @@ item.highlightBadge === 'Startup'
 item.highlightBadge
 )
 : null,
-item.highlightBadge !== meta.label ? h('span', { className: 'text-[11px] font-semibold px-2.5 py-0.5 rounded-md ' + meta.badgeBg }, meta.label) : null,
+item.highlightBadge !== meta.label
+? h(
+'span',
+{
+className:
+'text-[11px] font-semibold px-2.5 py-0.5 rounded-md ' + meta.badgeBg
+},
+meta.label
+)
+: null,
 h(
 'a',
 {
@@ -317,6 +331,14 @@ h(ArrowUpRight, { className: 'h-4 w-4' })
 )
 );
 })
+),
+h(
+'div',
+{ className: 'lg:col-span-4' },
+h(InteractiveRightRail, {
+onOpenTools: () => onSelectNav && onSelectNav('tools')
+})
+)
 ),
 h(
 'div',

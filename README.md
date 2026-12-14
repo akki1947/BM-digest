@@ -10,6 +10,6 @@
 * **Phase 4:** Engineering Software & Tools page across 8 domains.
 * **Phase 5:** Medical Equipment Resources under Learning and Manufacturer Portals under Directory.
 * **Phase 6:** Projects, Innovation & Design page across 8 tracks.
-* **Phase 7:** Modular multi-source cloud-safe feed engine (12-item 4-pillar Spotlight, News, Global Biomedical Startups Hub, Inventions, AI & Robotics, and Multi-Agency Safety & Recalls) with 180s ISR, CDN-cached /api/feed, PWA offline resilience, client SWR sync, unified Biomedical Intel wordmark, crisp PNG favicons, 1200x630 OpenGraph preview card, and verified portal deep-links.
-* **Phase 8 (In Progress):** Dedicated Hiring page shell ready for live career feed configuration.
+* **Phase 7:** Modular multi-source cloud-safe feed engine, interactive EngagementHub (Persona Quick-Launch Bar, Live Biosignal & ECG Oscilloscope Lab, Daily BME & CBET Quiz), Global Biomedical Startups Hub, Inventions, AI & Robotics, and Multi-Agency Safety & Recalls.
+* **Phase 8:** Live Biomedical & Clinical Engineering Hiring Hub (/api/jobs, src/lib/feeds/jobs.js, HiringView.js) with strict role-title filtering for Biomedical Engineer, BMET, Clinical Engineer, Regulatory/QA, and funded NIH BME Fellowships plus UAE/GCC & global OEM career portals.
 * **Phase 9:** Interactive Biomedical Tools & Utilities workbench (9 BME/HTM & Biohazard Sterilization calculators, 4 clinical & decontamination templates, and 7 quick reference tables).
