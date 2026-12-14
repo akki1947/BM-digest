@@ -109,7 +109,7 @@ export function PersonaQuickBar({ onSelectNav, onSelectChip }) {
       desc: 'Service manuals, manufacturer portals & IFMBE/IEEE chapters',
       icon: Globe,
       accent: 'from-[#0E3A47] to-[#4B56D2]',
-      action: () => onSelectNav && onSelectNav('directory')
+      action: () => onSelectNav && onSelectNav('learning')
     }
   ];
 

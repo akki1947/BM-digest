@@ -1,155 +1,281 @@
 [
     {
         "id":  "td-1",
-        "category":  "Technical documents",
-        "title":  "Frank\u0027s Clinical Service Notes",
+        "url":  "http://www.frankshospitalworkshop.com/equipment.html",
         "source":  "Frank\u0027s Workshop",
-        "summary":  "Practical troubleshooting notes for monitors, defibrillators, and infusion pumps.",
-        "url":  "http://frankshospitalworkshop.com",
-        "tag":  "Service Guides"
+        "summary":  "Practical troubleshooting guides, schematics, and service notes for patient monitors, defibrillators, and infusion pumps.",
+        "tag":  "Service Manuals",
+        "category":  "Technical documents",
+        "title":  "Frank\u0027s Hospital Workshop - Clinical Service Notes"
     },
     {
         "id":  "td-2",
-        "category":  "Technical documents",
-        "title":  "WHO Medical Equipment Compendium",
+        "url":  "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
         "source":  "World Health Organization",
-        "summary":  "Technical specifications and lifecycle maintenance guides for hospital devices.",
-        "url":  "https://who.int",
-        "tag":  "Specifications"
+        "summary":  "Benchmark performance parameters, power ratings, and lifecycle maintenance guides for hospital medical devices.",
+        "tag":  "Specifications",
+        "category":  "Technical documents",
+        "title":  "WHO Medical Equipment Technical Specifications"
+    },
+    {
+        "id":  "td-3",
+        "url":  "https://www.ifixit.com/Device/Medical_Device",
+        "source":  "iFixit Medical",
+        "summary":  "Community-verified disassembly, battery replacement, and repair manuals for clinical equipment.",
+        "tag":  "Repair Guides",
+        "category":  "Technical documents",
+        "title":  "iFixit Medical Device Repair \u0026 Teardown Guides"
+    },
+    {
+        "id":  "td-4",
+        "url":  "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm",
+        "source":  "U.S. FDA CDRH",
+        "summary":  "Searchable post-market medical device malfunction and clinical incident engineering reports.",
+        "tag":  "Failure Analysis",
+        "category":  "Technical documents",
+        "title":  "FDA MAUDE Adverse Event \u0026 Device Failure Reports"
     },
     {
         "id":  "rp-1",
-        "category":  "Research Paper",
-        "title":  "PubMed Central Biomedical Archive",
+        "url":  "https://pmc.ncbi.nlm.nih.gov/search/?term=biomedical+engineering",
         "source":  "NIH / NLM",
-        "summary":  "Open-access peer-reviewed papers on biosensors, biomechanics, and imaging.",
-        "url":  "",
-        "tag":  "Open Access"
+        "summary":  "Free full-text peer-reviewed research papers on biosensors, biomechanics, neural engineering, and medical imaging.",
+        "tag":  "Open Access",
+        "category":  "Research Paper",
+        "title":  "PubMed Central (PMC) Full-Text Biomedical Archive"
     },
     {
         "id":  "rp-2",
+        "url":  "https://europepmc.org/search?query=biomedical+engineering",
+        "source":  "EMBL-EBI",
+        "summary":  "Open-access biomedical literature, preprints, and grant-linked medical technology research.",
+        "tag":  "Open Access",
         "category":  "Research Paper",
-        "title":  "IEEE Xplore Biomedical Open Papers",
+        "title":  "Europe PMC Life Sciences \u0026 Bioengineering Literature"
+    },
+    {
+        "id":  "rp-3",
+        "url":  "https://www.embs.org/publications/",
         "source":  "IEEE EMBS",
-        "summary":  "Engineering research articles covering neural engineering and medical instrumentation.",
-        "url":  "https://embs.org",
-        "tag":  "IEEE Journals"
+        "summary":  "Peer-reviewed engineering articles covering biomedical signal processing, robotics, and clinical instrumentation.",
+        "tag":  "IEEE Journals",
+        "category":  "Research Paper",
+        "title":  "IEEE EMBS Publications \u0026 Biomedical Engineering Reviews"
+    },
+    {
+        "id":  "rp-4",
+        "url":  "https://doaj.org/search/journals?ref=homepage-box\u0026source=%7B%22query%22%3A%7B%22query_string%22%3A%7B%22query%22%3A%22biomedical%20engineering%22%7D%7D%7D",
+        "source":  "DOAJ",
+        "summary":  "Indexed peer-reviewed open-access biomedical engineering and medical physics journals worldwide.",
+        "tag":  "Journal Index",
+        "category":  "Research Paper",
+        "title":  "Directory of Open Access Journals (DOAJ) - Biomedical Engineering"
     },
     {
         "id":  "ss-1",
-        "category":  "Standards and safety",
-        "title":  "IEC 60601 Electrical Safety Framework",
+        "url":  "https://www.iec.ch/healthcare",
         "source":  "IEC Standards",
-        "summary":  "Core safety and electromagnetic compatibility requirements for medical electrical devices.",
-        "url":  "https://iec.ch",
-        "tag":  "IEC 60601"
+        "summary":  "Core electrical safety, leakage current, and electromagnetic compatibility (EMC) standards for medical devices.",
+        "tag":  "IEC 60601",
+        "category":  "Standards and safety",
+        "title":  "IEC 60601 Medical Electrical Equipment Safety Standards"
     },
     {
         "id":  "ss-2",
-        "category":  "Standards and safety",
-        "title":  "ISO 13485 \u0026 ISO 14971 Quality Risk Guides",
-        "source":  "ISO Portal",
-        "summary":  "Quality management and risk control standards for medical device design and auditing.",
         "url":  "https://www.iso.org/committee/54892.html",
-        "tag":  "ISO 13485"
+        "source":  "ISO Standards",
+        "summary":  "International quality management systems (ISO 13485) and clinical risk management (ISO 14971) for MedTech.",
+        "tag":  "ISO 13485",
+        "category":  "Standards and safety",
+        "title":  "ISO/TC 210 Quality Management \u0026 ISO 13485 / 14971"
+    },
+    {
+        "id":  "ss-3",
+        "url":  "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/medical-device-databases",
+        "source":  "U.S. FDA",
+        "summary":  "Official 510(k), PMA, De Novo, UDI database, and medical device recall guidance.",
+        "tag":  "FDA Regulatory",
+        "category":  "Standards and safety",
+        "title":  "U.S. FDA CDRH Medical Device Databases \u0026 510(k) Portal"
+    },
+    {
+        "id":  "ss-4",
+        "url":  "https://health.ec.europa.eu/medical-devices-sector/new-regulations_en",
+        "source":  "European Commission",
+        "summary":  "CE marking classification rules, EUDAMED compliance, and clinical evaluation frameworks.",
+        "tag":  "EU MDR",
+        "category":  "Standards and safety",
+        "title":  "European Union Medical Device Regulation (EU MDR 2017/745)"
+    },
+    {
+        "id":  "ss-5",
+        "url":  "https://www.ecri.org/device-evaluation",
+        "source":  "ECRI Institute",
+        "summary":  "Independent medical device safety evaluations, hazard alerts, and hospital technology management guidance.",
+        "tag":  "HTM Safety",
+        "category":  "Standards and safety",
+        "title":  "ECRI Health Device Safety \u0026 HTM Advisories"
+    },
+    {
+        "id":  "ss-6",
+        "url":  "https://mohap.gov.ae/en/w/medical-products-and-pharmaceutical-industries",
+        "source":  "UAE Ministry of Health",
+        "summary":  "Regulatory classification and market authorization guidelines for medical devices in the UAE.",
+        "tag":  "UAE Regulatory",
+        "category":  "Standards and safety",
+        "title":  "UAE MOHAP Medical Device \u0026 Pharmaceutical Registration"
+    },
+    {
+        "id":  "ds-1",
+        "url":  "https://physionet.org/about/database/",
+        "source":  "MIT PhysioNet",
+        "summary":  "Open-access ECG, EEG, ICU MIMIC-IV clinical telemetry, and arrhythmia benchmark datasets.",
+        "tag":  "Waveforms \u0026 ICU",
+        "category":  "Biomedical Datasets",
+        "title":  "PhysioNet Clinical \u0026 Physiological Waveform Databases"
+    },
+    {
+        "id":  "ds-2",
+        "url":  "https://www.cancerimagingarchive.net/browse-collections/",
+        "source":  "NCI / NIH",
+        "summary":  "De-identified DICOM CT, MRI, and PET medical imaging collections for radiomics and AI validation.",
+        "tag":  "DICOM Imaging",
+        "category":  "Biomedical Datasets",
+        "title":  "The Cancer Imaging Archive (TCIA) Collections"
+    },
+    {
+        "id":  "ds-3",
+        "url":  "https://openneuro.org/public/datasets",
+        "source":  "Stanford / OpenNeuro",
+        "summary":  "Standardized BIDS-compliant MRI, fMRI, EEG, and iEEG brain datasets for neural engineering.",
+        "tag":  "Neuroimaging",
+        "category":  "Biomedical Datasets",
+        "title":  "OpenNeuro BIDS Neuroimaging \u0026 EEG/MEG Archive"
+    },
+    {
+        "id":  "ds-4",
+        "url":  "https://portal.brain-map.org/explore/toolkit",
+        "source":  "Allen Institute",
+        "summary":  "Open multimodal neuroanatomy, electrophysiology, and single-cell transcriptomic datasets.",
+        "tag":  "Neuroscience",
+        "category":  "Biomedical Datasets",
+        "title":  "Allen Brain Atlas \u0026 Human Cell Map"
     },
     {
         "id":  "et-1",
-        "category":  "Engineering tools",
-        "title":  "PhysioNet Signal \u0026 ECG Analysis Toolkit",
+        "url":  "https://physionet.org/content/wfdb-python/",
         "source":  "MIT PhysioNet",
-        "summary":  "Open-source waveform datasets and software utilities for physiological signal processing.",
-        "url":  "https://physionet.org",
-        "tag":  "Biosignals"
+        "summary":  "Python and MATLAB libraries for reading, filtering, and annotating physiological signals.",
+        "tag":  "Biosignals",
+        "category":  "Engineering tools",
+        "title":  "WFDB PhysioNet Signal \u0026 ECG Analysis Toolkit"
+    },
+    {
+        "id":  "et-2",
+        "url":  "https://slicer.readthedocs.io/en/latest/",
+        "source":  "3D Slicer Community",
+        "summary":  "Open-source platform for DICOM segmentation, 3D anatomical reconstruction, and surgical navigation.",
+        "tag":  "Medical Imaging",
+        "category":  "Engineering tools",
+        "title":  "3D Slicer Medical Image Computing Platform"
+    },
+    {
+        "id":  "et-3",
+        "url":  "https://simtk-confluence.stanford.edu/display/OpenSim/Documentation",
+        "source":  "Stanford SimTK",
+        "summary":  "Free software for simulating human movement, joint loads, and prosthetic/exoskeleton dynamics.",
+        "tag":  "Biomechanics",
+        "category":  "Engineering tools",
+        "title":  "OpenSim Musculoskeletal \u0026 Biomechanics Modeling"
+    },
+    {
+        "id":  "et-4",
+        "url":  "https://www.flukebiomedical.com/resources/application-notes",
+        "source":  "Fluke Biomedical",
+        "summary":  "Calibration workflows for defibrillator analyzers, ventilator testers, and IEC 60601/62353 safety testers.",
+        "tag":  "Calibration \u0026 QA",
+        "category":  "Engineering tools",
+        "title":  "Fluke Biomedical QA \u0026 Electrical Safety Application Notes"
     },
     {
         "id":  "fc-1",
-        "category":  "Free Courses",
-        "title":  "MIT OpenCourseWare - Biological \u0026 Biomedical Engineering",
+        "url":  "https://ocw.mit.edu/search/?d=Biological%20Engineering",
         "source":  "MIT OCW",
-        "summary":  "Complete university lecture notes, labs, and problem sets on quantitative physiology, biomechanics, and medical device design.",
-        "url":  "https://mit.edu",
-        "tag":  "University Lectures"
+        "summary":  "Complete university lecture notes, labs, and problem sets on quantitative physiology and medical device design.",
+        "tag":  "University Lectures",
+        "category":  "Free Courses",
+        "title":  "MIT OpenCourseWare - Biological \u0026 Biomedical Engineering"
     },
     {
         "id":  "fc-2",
-        "category":  "Free Courses",
-        "title":  "FDA CDRH Learn - Medical Device Regulatory Training",
+        "url":  "https://www.fda.gov/training-and-continuing-education/cdrh-learn",
         "source":  "U.S. FDA",
-        "summary":  "Free video modules and slide decks covering 510(k) submissions, PMA, QMSR/ISO 13485 compliance, and post-market surveillance.",
-        "url":  "https://www.fda.gov/medical-devices",
-        "tag":  "Regulatory Training"
+        "summary":  "Free video modules and slide decks covering 510(k), PMA, QMSR/ISO 13485 compliance, and post-market surveillance.",
+        "tag":  "Regulatory Training",
+        "category":  "Free Courses",
+        "title":  "FDA CDRH Learn - Medical Device Regulatory Training"
     },
     {
         "id":  "fc-3",
-        "category":  "Free Courses",
-        "title":  "OpenWHO - Biomedical Equipment \u0026 Clinical Engineering",
+        "url":  "https://openwho.org/courses",
         "source":  "World Health Organization",
-        "summary":  "Free self-paced WHO courses on hospital oxygen systems, biomedical equipment management, and infection prevention.",
-        "url":  "https://openwho.org",
-        "tag":  "WHO Certification"
+        "summary":  "Free self-paced WHO courses on hospital oxygen systems, biomedical equipment management, and safety.",
+        "tag":  "WHO Certification",
+        "category":  "Free Courses",
+        "title":  "OpenWHO - Biomedical Equipment \u0026 Clinical Engineering"
     },
     {
         "id":  "fc-4",
-        "category":  "Free Courses",
-        "title":  "NPTEL - Biomedical Signal Processing \u0026 Instrumentation",
+        "url":  "https://nptel.ac.in/courses",
         "source":  "IIT / NPTEL",
-        "summary":  "Free semester-length engineering video courses on medical imaging, bioinstrumentation, and physiological signal analysis.",
-        "url":  "https://nptel.ac.in",
-        "tag":  "Bioinstrumentation"
+        "summary":  "Free semester-length engineering video courses on medical imaging, bioinstrumentation, and physiological signals.",
+        "tag":  "Bioinstrumentation",
+        "category":  "Free Courses",
+        "title":  "NPTEL - Biomedical Signal Processing \u0026 Instrumentation"
     },
     {
-        "id":  "mer-specs-1",
+        "id":  "mer-1",
+        "url":  "https://www.siemens-healthineers.com/support-documentation",
+        "source":  "Siemens Healthineers",
+        "summary":  "Official operator manuals, DICOM conformance statements, and technical documentation for imaging \u0026 lab systems.",
+        "tag":  "OEM Portal",
         "category":  "Medical Equipment Resources",
-        "title":  "WHO Priority Medical Device Specifications",
-        "source":  "World Health Organization",
-        "summary":  "Benchmark performance parameters, power ratings, and procurement specs.",
-        "url":  "https://who.int",
-        "tag":  "Technical Specs"
+        "title":  "Siemens Healthineers Document Library \u0026 Technical Manuals"
     },
     {
-        "id":  "mer-specs-2",
+        "id":  "mer-2",
+        "url":  "https://www.gehealthcare.com/support/manuals",
+        "source":  "GE HealthCare",
+        "summary":  "Technical manuals, disinfectant compatibility guides, and product security portals for ultrasound, CT, MRI \u0026 ICU.",
+        "tag":  "OEM Portal",
         "category":  "Medical Equipment Resources",
-        "title":  "FDA 510(k) Device Technical Summaries",
-        "source":  "U.S. FDA CDRH",
-        "summary":  "Substantial equivalence summaries detailing device testing and specifications.",
-        "url":  "https://www.fda.gov/medical-devices",
-        "tag":  "Technical Specs"
+        "title":  "GE HealthCare Customer Documentation \u0026 Manuals Portal"
     },
     {
-        "id":  "mer-maint-1",
+        "id":  "mer-3",
+        "url":  "https://www.philips.ae/healthcare/resources/support-documentation",
+        "source":  "Philips HealthTech",
+        "summary":  "Instructions for use (IFU), service notices, and patient monitoring / imaging technical documentation.",
+        "tag":  "OEM Portal",
         "category":  "Medical Equipment Resources",
-        "title":  "WHO Medical Equipment Maintenance Guide",
-        "source":  "World Health Organization",
-        "summary":  "Framework for preventive maintenance schedules, calibration, and safety checks.",
-        "url":  "https://who.int",
-        "tag":  "Maintenance Guides"
+        "title":  "Philips Healthcare Clinical \u0026 Technical Documentation Library"
     },
     {
-        "id":  "mer-maint-2",
+        "id":  "mer-4",
+        "url":  null,
+        "source":  "Medtronic",
+        "summary":  "Official implant, pacemaker, ventilator, and surgical system technical manuals and MRI safety guidelines.",
+        "tag":  "OEM Portal",
         "category":  "Medical Equipment Resources",
-        "title":  "IEC 62353 Recurrent Electrical Safety Guide",
-        "source":  "EBME Clinical Engineering",
-        "summary":  "Earth leakage, touch current, and insulation testing after equipment repair.",
-        "url":  "https://ebme.co.uk",
-        "tag":  "Maintenance Guides"
+        "title":  "Medtronic Manuals \u0026 Technical Product Library"
     },
     {
-        "id":  "mer-demo-1",
+        "id":  "mer-5",
+        "url":  "https://www.ebme.co.uk/articles/clinical-engineering",
+        "source":  "EBME UK",
+        "summary":  "Preventive maintenance checklists, IEC 62353 testing procedures, and biomedical equipment articles.",
+        "tag":  "Maintenance Guides",
         "category":  "Medical Equipment Resources",
-        "title":  "OpenWHO Biomedical Equipment Demonstrations",
-        "source":  "World Health Organization",
-        "summary":  "Video demonstrations covering clinical setup, flow calibration, and alarm checks.",
-        "url":  "https://openwho.org",
-        "tag":  "Demonstrations"
-    },
-    {
-        "id":  "mer-demo-2",
-        "category":  "Medical Equipment Resources",
-        "title":  "Fluke Biomedical Analyzer Demonstrations",
-        "source":  "Fluke Biomedical",
-        "summary":  "Application notes and demos for testing defibrillators, ventilators, and monitors.",
-        "url":  "https://flukebiomedical.com",
-        "tag":  "Demonstrations"
+        "title":  "EBME Clinical Engineering \u0026 Recurrent Safety Guides"
     }
 ]

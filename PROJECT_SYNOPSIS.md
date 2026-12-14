@@ -47,3 +47,7 @@
 * Fixed Critical Hiring leakage by removing datacenter-blocked RSS searches and enforcing strict biomedical/BMET/clinical role title validation in src/lib/feeds/jobs.js.
 * Expanded OpenAlex Works & Discoveries window to 180 days so all 12 Spotlight items and Inventions populate reliably on Vercel.
 * Removed redundant 'Global Spotlight' badge on Spotlight cards, added Direct Role-Specific Job Channels across all Hiring tracks, replaced ASCII arrows with crisp icons, and installed genuine organic visitor tracking in src/components/VisitorCounter.js.
+
+## 9. Editorial Feed Redesign & Unified 7-Track Learning Hub Release (2026-12-15 01:36 GST)
+* Redesigned HomeView.js into un-truncated 2-tier editorial cards with 5 focused category pills (Spotlight, News, Startups, Inventions, AI & Robotics).
+* Consolidated Directory into Learning & Engineering Resources (7 tracks, 31 verified sub-page deep-links including Philips Healthcare UAE, Siemens Healthineers, GE HealthCare, Medtronic, PhysioNet, TCIA, and OpenNeuro) and streamlined top navigation to 8 core tabs.

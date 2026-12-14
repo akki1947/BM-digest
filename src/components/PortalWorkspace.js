@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Search, X, Plus, Leaf, Menu } from 'lucide-react';
 import HomeView from './HomeView';
-import DirectoryView from './DirectoryView';
 import SoftwareView from './SoftwareView';
 import LearningView from './LearningView';
 import ProjectsView from './ProjectsView';
@@ -18,7 +17,6 @@ const h = React.createElement;
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
-  { id: 'directory', label: 'Directory' },
   { id: 'software', label: 'Software' },
   { id: 'learning', label: 'Learning' },
   { id: 'projects', label: 'Projects' },
@@ -257,12 +255,7 @@ export default function PortalWorkspace({
         : null
     ),
 
-    activeNav === 'directory'
-      ? h(DirectoryView, {
-          directoryItems: directoryItems,
-          onBackHome: () => handleNavSelect('home')
-        })
-      : activeNav === 'software'
+    activeNav === 'software'
       ? h(SoftwareView, {
           items: softwareItems,
           onBackHome: () => handleNavSelect('home')
