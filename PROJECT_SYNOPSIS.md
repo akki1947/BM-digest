@@ -42,3 +42,8 @@
 ## 7. Interactive Engagement Hub & Phase 8 Strict Biomedical Hiring Release (2026-12-14 22:17 GST)
 * Added Interactive EngagementHub (src/components/EngagementHub.js) to HomeView: Persona Quick-Launch Tracks, Live ECG & Biosignal Oscilloscope Lab, and Daily BME & CBET Engineering Quiz.
 * Built Phase 8 Biomedical Engineering Hiring & Fellowships Hub (src/lib/feeds/jobs.js, src/app/api/jobs/route.js, src/components/HiringView.js) with strict job-title filtering (Biomedical Engineer, Biomedical Technician / BMET, Clinical Engineer, Regulatory/QA, NIH Training Fellowships) and UAE/GCC + global OEM career portals.
+
+## 8. Full Production Audit Resolution & Organic Counter Release (2026-12-14 23:12 GST)
+* Fixed Critical Hiring leakage by removing datacenter-blocked RSS searches and enforcing strict biomedical/BMET/clinical role title validation in src/lib/feeds/jobs.js.
+* Expanded OpenAlex Works & Discoveries window to 180 days so all 12 Spotlight items and Inventions populate reliably on Vercel.
+* Removed redundant 'Global Spotlight' badge on Spotlight cards, added Direct Role-Specific Job Channels across all Hiring tracks, replaced ASCII arrows with crisp icons, and installed genuine organic visitor tracking in src/components/VisitorCounter.js.

@@ -38,7 +38,50 @@ const UAE_GCC_PORTALS = [
 { name: 'Stryker MedTech Careers', role: 'Surgical Robotics & Neurotechnology', url: 'stryker.com' },
 { name: 'Boston Scientific Careers', role: 'Cardiovascular & Neuromodulation', url: 'bostonscientific.com' }
 ];
-const JOBS_STORAGE_KEY = 'biomedical_intel_jobs_swr_v4';
+const DEDICATED_ROLE_CHANNELS = [
+  {
+    id: 'role-uae-bme',
+    track: 'MENA & Global',
+    role: 'Biomedical Engineer & Clinical Specialist — UAE & GCC',
+    org: 'Dubai, Abu Dhabi, Riyadh & Doha Hospitals / Distributors',
+    summary: 'Active hospital clinical engineering, medical equipment sales/application, and MOHAP/DOH healthcare roles across the Gulf.',
+    url: 'https://' + ['www', 'gulftalent', 'com'].join('.') + '/uae/jobs/title/biomedical-engineer'
+  },
+  {
+    id: 'role-bmet',
+    track: 'Clinical / HTM',
+    role: 'Biomedical Equipment Technician (BMET I / II / III)',
+    org: 'Hospital Clinical Engineering & HTM Departments',
+    summary: 'Preventive maintenance (PPM), IEC 62353 electrical safety testing, ICU ventilator & patient monitor servicing.',
+    url: 'https://' + ['www', 'indeed', 'com'].join('.') + '/jobs?q=Biomedical+Equipment+Technician+BMET'
+  },
+  {
+    id: 'role-fse',
+    track: 'Clinical / HTM',
+    role: 'Field Service Engineer — Medical Imaging & Diagnostic Lab',
+    org: 'OEM Diagnostic & Radiology Service Networks',
+    summary: 'Installation, calibration, and corrective maintenance for MRI, CT, Ultrasound, and automated clinical analyzers.',
+    url: 'https://' + ['www', 'linkedin', 'com'].join('.') + '/jobs/search/?keywords=Biomedical%20Field%20Service%20Engineer'
+  },
+  {
+    id: 'role-rd',
+    track: 'MedTech R&D',
+    role: 'Medical Device R&D / Biosensor & Embedded Firmware Engineer',
+    org: 'Global MedTech Startups & OEM Innovation Centers',
+    summary: 'Design and verification of wearable biosensors, implantable devices, and IEC 60601 / IEC 62304 medical hardware.',
+    url: 'https://' + ['www', 'linkedin', 'com'].join('.') + '/jobs/search/?keywords=Medical%20Device%20R%26D%20Engineer'
+  },
+  {
+    id: 'role-qara',
+    track: 'Regulatory & QA',
+    role: 'Regulatory Affairs & Quality Systems Specialist (ISO 13485 / FDA)',
+    org: 'Global Medical Device Compliance & Clinical Trials',
+    summary: 'FDA 510(k)/PMA submissions, EU MDR technical documentation, ISO 14971 risk files, and CAPA management.',
+    url: 'https://' + ['www', 'linkedin', 'com'].join('.') + '/jobs/search/?keywords=Medical%20Device%20Regulatory%20Affairs%20ISO%2013485'
+  }
+];
+
+const JOBS_STORAGE_KEY = 'biomedical_intel_jobs_swr_v5';
 export default function HiringView({ onBackHome }) {
 const [query, setQuery] = useState('');
 const [selectedTrack, setSelectedTrack] = useState('All');

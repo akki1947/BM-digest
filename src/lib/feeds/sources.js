@@ -12,7 +12,7 @@ import {
 export async function fetchOpenAlexWorks() {
   const started = Date.now();
   try {
-    const minDate = new Date(Date.now() - NINETY_DAYS_MS).toISOString().slice(0, 10);
+    const minDate = new Date(Date.now() - FALLBACK_WINDOW_MS).toISOString().slice(0, 10);
     const oaHost = ['api', 'openalex', 'org'].join('.');
     const url = new URL('/works', 'https://' + oaHost);
     url.searchParams.set('search', 'biomedical engineering medical device surgical robot wearable');
@@ -41,7 +41,7 @@ export async function fetchOpenAlexWorks() {
       if (!isStrictlyBiomedical(rawTitle, sourceName, false)) continue;
 
       const parsedDate = w.publication_date ? new Date(w.publication_date) : new Date();
-      if (!isFreshDate(parsedDate, NINETY_DAYS_MS)) continue;
+      if (!isFreshDate(parsedDate, FALLBACK_WINDOW_MS)) continue;
 
       const classified = classifyNewsCategory(rawTitle, sourceName);
       results.push({
@@ -73,7 +73,7 @@ export async function fetchOpenAlexWorks() {
 export async function fetchOpenAlexDiscoveries() {
   const started = Date.now();
   try {
-    const minDate = new Date(Date.now() - NINETY_DAYS_MS).toISOString().slice(0, 10);
+    const minDate = new Date(Date.now() - FALLBACK_WINDOW_MS).toISOString().slice(0, 10);
     const oaHost = ['api', 'openalex', 'org'].join('.');
     const url = new URL('/works', 'https://' + oaHost);
     url.searchParams.set('search', 'prototype breakthrough biosensor artificial organ implantable');

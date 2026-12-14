@@ -8,21 +8,22 @@ let jobsCache = {
 let inFlightJobs = null;
 const JOBS_TTL_MS = 10 * 60 * 1000;
 
-const EXCLUSIVE_BME_ROLES = [
-  'biomedical engineer',
-  'biomedical technician',
-  'biomedical equipment',
-  'bmet',
+// Every live job title MUST contain at least one strict biomedical/clinical/MedTech term
+const STRICT_BIOMEDICAL_TITLE_TERMS = [
+  'biomedical',
   'clinical engineer',
-  'medical device engineer',
+  'bmet',
+  'medical device',
   'medtech',
   'biosensor',
-  'ultrasound engineer',
-  'mri engineer',
-  'imaging engineer',
+  'ultrasound',
+  'mri',
+  'radiology',
   'prosthetic',
   'implant',
   'pacemaker',
+  'defibrillator',
+  'ventilator',
   'surgical robot',
   'regulatory affairs',
   'iso 13485',
@@ -31,69 +32,70 @@ const EXCLUSIVE_BME_ROLES = [
   'tissue engineer',
   'bioinformatic',
   'biostatistic',
-  'clinical research',
   'clinical trial',
+  'clinical research',
   'biotech',
-  'field service engineer',
   'medical equipment',
-  'validation engineer',
-  'quality engineer',
-  'fellowship'
+  'healthcare technology',
+  'health tech',
+  'healthtech',
+  'hospital engineer'
 ];
 
-const ROLE_NOUNS = [
-  'engineer',
-  'technician',
-  'specialist',
-  'scientist',
-  'analyst',
-  'manager',
-  'director',
-  'coordinator',
-  'architect',
-  'developer',
-  'fellowship',
-  'intern',
-  'lead',
-  'officer'
+const NON_BME_TITLE_BLOCKLIST = [
+  'sales',
+  'account executive',
+  'marketing',
+  'recruiter',
+  'customer support',
+  'customer success',
+  'copywriter',
+  'seo',
+  'accountant',
+  'bookkeeper',
+  'registered nurse',
+  'staff nurse',
+  'pharmacist',
+  'dentist',
+  'therapist',
+  'social worker'
 ];
 
-const BLOCKED_NEWS_SOURCES = [
-  'medical device network',
-  'business news',
-  'reuters',
-  'bloomberg',
-  'forbes',
-  'techcrunch',
-  'stat news',
-  'fierce',
-  'medtech dive',
-  'massdevice',
-  'nature',
-  'science'
-];
-
-function isGenuineBiomedicalJob(title, company = '', source = '') {
+function isVerifiedBiomedicalJob(title, company = '') {
   const t = title.toLowerCase();
   const c = company.toLowerCase();
-  const s = source.toLowerCase();
 
-  for (const news of BLOCKED_NEWS_SOURCES) {
-    if (c.includes(news) || s.includes(news)) return false;
+  for (const bad of NON_BME_TITLE_BLOCKLIST) {
+    if (t.includes(bad)) return false;
   }
 
-  let hasRoleNoun = false;
-  for (const noun of ROLE_NOUNS) {
-    if (t.includes(noun)) {
-      hasRoleNoun = true;
-      break;
+  for (const term of STRICT_BIOMEDICAL_TITLE_TERMS) {
+    if (t.includes(term)) return true;
+  }
+
+  const pureMedTechFirms = [
+    'medtronic',
+    'siemens healthineers',
+    'ge healthcare',
+    'philips',
+    'stryker',
+    'boston scientific',
+    'abbott',
+    'baxter',
+    'edwards lifesciences',
+    'intuitive surgical',
+    'zimmer biomet',
+    'draeger',
+    'mindray',
+    'roche diagnostics',
+    'illumina'
+  ];
+  for (const firm of pureMedTechFirms) {
+    if (c.includes(firm) && (t.includes('engineer') || t.includes('technician') || t.includes('scientist') || t.includes('specialist'))) {
+      return true;
     }
   }
-  if (!hasRoleNoun) return false;
 
-  for (const role of EXCLUSIVE_BME_ROLES) {
-    if (t.includes(role)) return true;
-  }
   return false;
 }
 
@@ -125,9 +127,9 @@ function classifyJobTrack(title, location = '', desc = '') {
   }
   if (
     blob.includes('regulatory') ||
-    blob.includes('quality') ||
     blob.includes('iso 13485') ||
     blob.includes('iec 60601') ||
+    blob.includes('quality') ||
     blob.includes('compliance') ||
     blob.includes('validation')
   ) {
@@ -147,87 +149,12 @@ function classifyJobTrack(title, location = '', desc = '') {
   return 'MedTech R&D';
 }
 
-function extractXmlTag(block, tagName) {
-  const openIdx = block.indexOf('<' + tagName);
-  if (openIdx === -1) return '';
-  const gtIdx = block.indexOf('>', openIdx);
-  if (gtIdx === -1) return '';
-  const closeIdx = block.indexOf('</' + tagName + '>', gtIdx);
-  if (closeIdx === -1) return '';
-  return block.slice(gtIdx + 1, closeIdx);
-}
-
-// Source 1: ATS & LinkedIn / GulfTalent / Bayt Job Board Search (Strictly Job Portals Only)
-async function fetchAtsAndRegionalJobBoards() {
-  try {
-    const gnHost = ['news', 'google', 'com'].join('.');
-    const query =
-      '("Biomedical Engineer" OR "Biomedical Technician" OR "BMET" OR "Clinical Engineer" OR "Medical Equipment Technician" OR "Medical Device Engineer") (site:https://linkedin.com OR site:gulftalent.com OR site:bayt.com OR site:naukrigulf.com OR site:indeed.com OR site:greenhouse.io OR site:lever.co) when:30d';
-
-    const gnUrl = new URL('/rss/search', 'https://' + gnHost);
-    gnUrl.searchParams.set('q', query);
-    gnUrl.searchParams.set('hl', 'en-US');
-    gnUrl.searchParams.set('gl', 'AE');
-    gnUrl.searchParams.set('ceid', 'AE:en');
-
-    const res = await fetchWithTimeout(
-      gnUrl.toString(),
-      {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-          Accept: 'application/rss+xml, application/xml, text/xml'
-        },
-        next: { revalidate: 600 }
-      },
-      5500
-    );
-    if (!res.ok) return new Array();
-    const xml = await res.text();
-    const blocks = xml.split('<item');
-    const results = new Array();
-
-    for (let i = 1; i < blocks.length; i++) {
-      const b = blocks.at(i) || '';
-      let rawTitle = stripAllHtml(extractXmlTag(b, 'title'));
-      const link = stripAllHtml(extractXmlTag(b, 'link'));
-      let boardName = stripAllHtml(extractXmlTag(b, 'source')) || 'Job Board';
-      const rawDate = stripAllHtml(extractXmlTag(b, 'pubDate'));
-
-      const dashIdx = rawTitle.lastIndexOf(' - ');
-      if (dashIdx > 10) {
-        if (!boardName) boardName = rawTitle.slice(dashIdx + 3).trim();
-        rawTitle = rawTitle.slice(0, dashIdx).trim();
-      }
-      if (!rawTitle || !link || !isGenuineBiomedicalJob(rawTitle, boardName, boardName)) continue;
-
-      const dt = rawDate ? new Date(rawDate) : new Date();
-      const isMena = (rawTitle + ' ' + boardName).toLowerCase().match(/uae|dubai|abu dhabi|saudi|riyadh|qatar|gulf|bayt/);
-
-      results.push({
-        id: 'ats-bme-' + i,
-        title: rawTitle,
-        company: boardName,
-        location: isMena ? 'UAE / GCC Region' : 'Global / Hybrid',
-        track: isMena ? 'MENA & Global' : classifyJobTrack(rawTitle, '', boardName),
-        sourceTag: boardName,
-        pubDate: isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString(),
-        link: link,
-        summary: 'Active biomedical & clinical engineering job listing posted on ' + boardName + '.'
-      });
-      if (results.length >= 12) break;
-    }
-    return results;
-  } catch {
-    return new Array();
-  }
-}
-
-// Source 2: Jobicy Global MedTech & Clinical Engineering API
+// Source 1: Jobicy Global MedTech & Healthcare Engineering API (Strict Title Gate)
 async function fetchJobicyBiomedicalRoles() {
   try {
     const jobicyHost = ['jobicy', 'com'].join('.');
     const url = new URL('/api/v2/remote-jobs', 'https://' + jobicyHost);
-    url.searchParams.set('count', '30');
+    url.searchParams.set('count', '40');
     url.searchParams.set('tag', 'medical');
 
     const res = await fetchWithTimeout(url.toString(), { next: { revalidate: 600 } }, 5500);
@@ -242,7 +169,7 @@ async function fetchJobicyBiomedicalRoles() {
       const company = stripAllHtml(j.companyName || 'MedTech Organization');
       const loc = stripAllHtml(j.jobGeo || 'Global Remote');
       const rawDesc = stripAllHtml(j.jobExcerpt || j.jobDescription || '');
-      if (!title || !j.url || !isGenuineBiomedicalJob(title, company, 'Jobicy')) continue;
+      if (!title || !j.url || !isVerifiedBiomedicalJob(title, company)) continue;
 
       results.push({
         id: 'jobicy-bme-' + (j.id || i),
@@ -253,9 +180,9 @@ async function fetchJobicyBiomedicalRoles() {
         sourceTag: 'Jobicy MedTech',
         pubDate: j.pubDate || new Date().toISOString(),
         link: j.url,
-        summary: rawDesc.length > 155 ? rawDesc.slice(0, 155) + '...' : rawDesc || 'Verified biomedical & MedTech engineering position.'
+        summary: rawDesc.length > 155 ? rawDesc.slice(0, 155) + '...' : rawDesc || 'Verified biomedical & MedTech engineering role.'
       });
-      if (results.length >= 8) break;
+      if (results.length >= 10) break;
     }
     return results;
   } catch {
@@ -263,7 +190,7 @@ async function fetchJobicyBiomedicalRoles() {
   }
 }
 
-// Source 3: RemoteOK HealthTech & Biotech Engineering Board
+// Source 2: RemoteOK HealthTech & Biotech Board (Strict Title Gate)
 async function fetchRemoteOkBiomedicalRoles() {
   try {
     const rokHost = ['remoteok', 'com'].join('.');
@@ -285,7 +212,7 @@ async function fetchRemoteOkBiomedicalRoles() {
       const company = stripAllHtml(j.company || 'HealthTech Employer');
       const loc = stripAllHtml(j.location || 'Global Remote');
       const rawDesc = stripAllHtml(j.description || '');
-      if (!j.url || !isGenuineBiomedicalJob(title, company, 'RemoteOK')) continue;
+      if (!j.url || !isVerifiedBiomedicalJob(title, company)) continue;
 
       results.push({
         id: 'rok-bme-' + (j.id || i),
@@ -298,7 +225,7 @@ async function fetchRemoteOkBiomedicalRoles() {
         link: j.url,
         summary: rawDesc.length > 155 ? rawDesc.slice(0, 155) + '...' : 'Biomedical device, biotech & clinical software engineering role.'
       });
-      if (results.length >= 8) break;
+      if (results.length >= 10) break;
     }
     return results;
   } catch {
@@ -306,80 +233,86 @@ async function fetchRemoteOkBiomedicalRoles() {
   }
 }
 
-// Source 4: Arbeitnow European & Global Biomedical / Clinical Tech Board
+// Source 3: Arbeitnow Global Engineering Board (Strict Title Gate)
 async function fetchArbeitnowBiomedicalRoles() {
   try {
-const arbHost = ['www', 'arbeitnow', 'com'].join('.');
-const url = new URL('/api/job-board-api', 'https://' + arbHost);
-const res = await fetchWithTimeout(url.toString(), { next: { revalidate: 600 } }, 5500);
-if (!res.ok) return new Array();
-const data = await res.json();
-const jobs = data.data || new Array();
-const results = new Array();
-for (let i = 0; i < jobs.length; i++) {
-const j = jobs.at(i);
-const title = stripAllHtml(j.title || '');
-const company = stripAllHtml(j.company_name || 'MedTech Employer');
-const loc = stripAllHtml(j.location || 'Europe / Global');
-const rawDesc = stripAllHtml(j.description || '');
-if (!title || !j.url || !isGenuineBiomedicalJob(title, company, 'Arbeitnow')) continue;
-const createdTs = j.created_at ? new Date(j.created_at * 1000).toISOString() : new Date().toISOString();
-results.push({
-id: 'arb-bme-' + (j.slug || i),
-title: title,
-company: company,
-location: j.remote ? loc + ' (Remote)' : loc,
-track: classifyJobTrack(title, loc, rawDesc),
-sourceTag: 'Arbeitnow MedTech',
-pubDate: createdTs,
-link: j.url,
-summary: rawDesc.length > 155 ? rawDesc.slice(0, 155) + '...' : rawDesc || 'Biomedical engineering & clinical device opportunity.'
-});
-if (results.length >= 8) break;
+    const arbHost = ['www', 'arbeitnow', 'com'].join('.');
+    const url = new URL('/api/job-board-api', 'https://' + arbHost);
+    const res = await fetchWithTimeout(url.toString(), { next: { revalidate: 600 } }, 5500);
+    if (!res.ok) return new Array();
+    const data = await res.json();
+    const jobs = data.data || new Array();
+    const results = new Array();
+
+    for (let i = 0; i < jobs.length; i++) {
+      const j = jobs.at(i);
+      const title = stripAllHtml(j.title || '');
+      const company = stripAllHtml(j.company_name || 'MedTech Employer');
+      const loc = stripAllHtml(j.location || 'Europe / Global');
+      const rawDesc = stripAllHtml(j.description || '');
+      if (!title || !j.url || !isVerifiedBiomedicalJob(title, company)) continue;
+
+      const createdTs = j.created_at ? new Date(j.created_at * 1000).toISOString() : new Date().toISOString();
+      results.push({
+        id: 'arb-bme-' + (j.slug || i),
+        title: title,
+        company: company,
+        location: j.remote ? loc + ' (Remote)' : loc,
+        track: classifyJobTrack(title, loc, rawDesc),
+        sourceTag: 'Arbeitnow MedTech',
+        pubDate: createdTs,
+        link: j.url,
+        summary: rawDesc.length > 155 ? rawDesc.slice(0, 155) + '...' : rawDesc || 'Biomedical engineering & clinical device opportunity.'
+      });
+      if (results.length >= 10) break;
+    }
+    return results;
+  } catch {
+    return new Array();
+  }
 }
-return results;
-} catch {
-return new Array();
-}
-}
-// Source 5: NIH RePORTER Biomedical Engineering Fellowships (F31 / F32 / T32 / K99)
+
+// Source 4: NIH RePORTER Funded Biomedical Engineering Fellowships (F31 / F32 / T32 / K99)
 async function fetchNihBmeFellowships() {
-try {
-const nihRepHost = ['api', 'reporter', 'nih', 'gov'].join('.');
-const nihPortalHost = ['reporter', 'nih', 'gov'].join('.');
-const url = new URL('/v2/projects/search', 'https://' + nihRepHost);
-const currentYear = new Date().getFullYear();
-const body = {
-criteria: {
-fiscal_years: new Array(currentYear, currentYear - 1),
-activity_codes: new Array('F31', 'F32', 'T32', 'K99'),
-advanced_text_search: {
-operator: 'or',
-search_field: 'projecttitle',
-search_text: 'biomedical engineering biosensor neural imaging surgical robotics biomaterials'
-}
-},
-offset: 0,
-limit: 6,
-sort_field: 'project_start_date',
-sort_order: 'desc'
-};
-const res = await fetchWithTimeout(
-url.toString(),
-{
-method: 'POST',
-headers: { 'Content-Type': 'application/json', 'User-Agent': 'BiomedicalIntel/1.0' },
-body: JSON.stringify(body),
-next: { revalidate: 600 }
-},
-5500
-);
-if (!res.ok) return new Array();
-const data = await res.json();
-const projects = data.results || new Array();
-const results = new Array();
-for (let i = 0; i < projects.length; i++) {
-const p = projects.at(i);
+  try {
+    const nihRepHost = ['api', 'reporter', 'nih', 'gov'].join('.');
+    const nihPortalHost = ['reporter', 'nih', 'gov'].join('.');
+    const url = new URL('/v2/projects/search', 'https://' + nihRepHost);
+    const currentYear = new Date().getFullYear();
+
+    const body = {
+      criteria: {
+        fiscal_years: new Array(currentYear, currentYear - 1),
+        activity_codes: new Array('F31', 'F32', 'T32', 'K99'),
+        advanced_text_search: {
+          operator: 'or',
+          search_field: 'projecttitle',
+          search_text: 'biomedical engineering biosensor neural imaging surgical robotics biomaterials'
+        }
+      },
+      offset: 0,
+      limit: 8,
+      sort_field: 'project_start_date',
+      sort_order: 'desc'
+    };
+
+    const res = await fetchWithTimeout(
+      url.toString(),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'BiomedicalIntel/1.0' },
+        body: JSON.stringify(body),
+        next: { revalidate: 600 }
+      },
+      5500
+    );
+    if (!res.ok) return new Array();
+    const data = await res.json();
+    const projects = data.results || new Array();
+    const results = new Array();
+
+    for (let i = 0; i < projects.length; i++) {
+      const p = projects.at(i);
 const title = stripAllHtml(p.project_title || '');
 const org = p.organization && p.organization.org_name ? stripAllHtml(p.organization.org_name) : 'Research University';
 const city = p.organization && p.organization.org_city ? p.organization.org_city : 'USA / Global';
@@ -413,14 +346,13 @@ return await inFlightJobs;
 }
 inFlightJobs = (async () => {
 try {
-const [atsJobs, jobicyJobs, remoteOkJobs, arbeitnowJobs, fellowships] = await Promise.all([
-fetchAtsAndRegionalJobBoards(),
+const [jobicyJobs, remoteOkJobs, arbeitnowJobs, fellowships] = await Promise.all([
 fetchJobicyBiomedicalRoles(),
 fetchRemoteOkBiomedicalRoles(),
 fetchArbeitnowBiomedicalRoles(),
 fetchNihBmeFellowships()
 ]);
-const streams = new Array(atsJobs, jobicyJobs, remoteOkJobs, arbeitnowJobs, fellowships);
+const streams = new Array(jobicyJobs, remoteOkJobs, arbeitnowJobs, fellowships);
 const mixed = new Array();
 const seen = new Set();
 const maxLen = Math.max(...streams.map((s) => s.length), 0);

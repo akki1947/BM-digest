@@ -306,7 +306,7 @@ item.highlightBadge === 'Startup'
 item.highlightBadge
 )
 : null,
-item.highlightBadge !== meta.label
+item.highlightBadge !== meta.label && !(item.category === 'Spotlight' && item.highlightBadge)
 ? h(
 'span',
 {

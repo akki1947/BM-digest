@@ -261,7 +261,7 @@ onClick: onOpenTools,
 className:
 'mt-3 w-full py-2 rounded-xl bg-[#E8F4F7] hover:bg-[#1E98B0] text-[#0E3A47] hover:text-white text-xs font-bold transition-colors cursor-pointer'
 },
-'Open Full 9-Calculator Workbench ->'
+h('span', { className: 'inline-flex items-center justify-center gap-1.5' }, 'Open Full 9-Calculator Workbench', h(ArrowRight, { className: 'h-3.5 w-3.5' }))
 )
 : null
 ),
