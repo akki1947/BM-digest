@@ -23,7 +23,7 @@
         "title":  "PubMed Central Biomedical Archive",
         "source":  "NIH / NLM",
         "summary":  "Open-access peer-reviewed papers on biosensors, biomechanics, and imaging.",
-        "url":  "https://nih.gov",
+        "url":  "",
         "tag":  "Open Access"
     },
     {
@@ -50,7 +50,7 @@
         "title":  "ISO 13485 \u0026 ISO 14971 Quality Risk Guides",
         "source":  "ISO Portal",
         "summary":  "Quality management and risk control standards for medical device design and auditing.",
-        "url":  "https://iso.org",
+        "url":  "https://www.iso.org/committee/54892.html",
         "tag":  "ISO 13485"
     },
     {
@@ -77,7 +77,7 @@
         "title":  "FDA CDRH Learn - Medical Device Regulatory Training",
         "source":  "U.S. FDA",
         "summary":  "Free video modules and slide decks covering 510(k) submissions, PMA, QMSR/ISO 13485 compliance, and post-market surveillance.",
-        "url":  "https://fda.gov",
+        "url":  "https://www.fda.gov/medical-devices",
         "tag":  "Regulatory Training"
     },
     {
@@ -113,7 +113,7 @@
         "title":  "FDA 510(k) Device Technical Summaries",
         "source":  "U.S. FDA CDRH",
         "summary":  "Substantial equivalence summaries detailing device testing and specifications.",
-        "url":  "https://fda.gov",
+        "url":  "https://www.fda.gov/medical-devices",
         "tag":  "Technical Specs"
     },
     {

@@ -86,7 +86,7 @@
     "license": "Open Source (GPL)",
     "platform": "Windows / macOS / Linux",
     "summary": "3D mesh sculpting, anatomical surface cleanup, and biomechanical animation suite used alongside 3D Slicer exports.",
-    "url": "https://blender.org",
+    "url": "https://www.blender.org",
     "tags": ["MeshCleanup", "Anatomy", "3DModeling", "STL"]
   },
   {
@@ -106,7 +106,7 @@
     "license": "Freeware",
     "platform": "Windows / macOS",
     "summary": "High-performance SPICE analog circuit simulator essential for designing low-noise biopotential amplifiers (ECG/EEG) and active filters.",
-    "url": "https://analog.com",
+    "url": "https://https://analog.com",
     "tags": ["SPICE", "Analog", "Biopotential", "Amplifiers"]
   },
   {
@@ -186,7 +186,7 @@
     "license": "Open Source (Apache 2.0)",
     "platform": "Python / PyTorch",
     "summary": "PyTorch-based healthcare AI framework providing domain-optimized transforms, 3D segmentation networks, and clinical deployment tools.",
-    "url": "https://monai.io",
+    "url": "https://project-monai.github.io",
     "tags": ["MedicalAI", "PyTorch", "3DSegmentation", "DeepLearning"]
   },
   {

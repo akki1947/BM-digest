@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import Fuse from 'fuse.js';
 import EchoTelemetryCard from './EchoTelemetryCard';
+import StartupHubView from './StartupHubView';
 import {
 Flame,
 Activity,
@@ -32,7 +33,7 @@ icon: ShieldAlert,
 badgeBg: 'bg-amber-50 text-amber-800 border border-amber-200/80'
 },
 'Startups': { label: 'Startup', icon: Rocket, badgeBg: 'bg-purple-50 text-purple-700' },
-  'Discoveries': { label: 'Discovery', icon: Sparkles, badgeBg: 'bg-sky-50 text-sky-700' },
+  'Discoveries': { label: 'Invention', icon: Sparkles, badgeBg: 'bg-sky-50 text-sky-700' },
   'AI, Robotics & Digital': {
 label: 'AI & Robotics',
 icon: Bot,
@@ -48,7 +49,7 @@ const FEED_CHIPS = [
   { id: 'spotlight', label: 'Spotlight', type: 'category', value: 'Spotlight', icon: Flame },
   { id: 'news', label: 'News', type: 'category', value: 'MedTech & Devices', icon: Activity },
   { id: 'startups', label: 'Startups', type: 'category', value: 'Startups', icon: Rocket },
-  { id: 'discoveries', label: 'Discoveries', type: 'highlight', value: 'Discovery', icon: Sparkles },
+  { id: 'discoveries', label: 'Inventions', type: 'highlight', value: 'Invention', icon: Sparkles },
   { id: 'ai', label: 'AI & Robotics', type: 'category', value: 'AI, Robotics & Digital', icon: Bot },
   { id: 'safety', label: 'Safety & Recalls', type: 'category', value: 'Safety & Recalls', icon: ShieldAlert }
 ];
@@ -177,7 +178,9 @@ className: 'text-xs font-semibold text-[#1E98B0] hover:underline cursor-pointer'
 )
 : null
 ),
-filteredItems.length === 0
+activeChipId === 'startups'
+? h(StartupHubView, { items: filteredItems })
+: filteredItems.length === 0
 ? h(
 'div',
 { className: 'bg-white border border-slate-200 rounded-xl p-12 text-center' },
@@ -298,14 +301,7 @@ item.highlightBadge === 'Startup'
 item.highlightBadge
 )
 : null,
-h(
-'span',
-{
-className:
-'text-[11px] font-semibold px-2.5 py-0.5 rounded-md ' + meta.badgeBg
-},
-meta.label
-),
+item.highlightBadge !== meta.label ? h('span', { className: 'text-[11px] font-semibold px-2.5 py-0.5 rounded-md ' + meta.badgeBg }, meta.label) : null,
 h(
 'a',
 {

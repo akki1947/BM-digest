@@ -135,7 +135,7 @@ export function classifyNewsCategory(title, summary) {
     blob.includes('novel') ||
     blob.includes('implantable')
   ) {
-    return { category: 'Discoveries', badge: 'Discovery' };
+    return { category: 'Discoveries', badge: 'Invention' };
   }
   return { category: 'MedTech & Devices', badge: null };
 }

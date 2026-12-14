@@ -7,7 +7,7 @@
         "equipmentType":  "Quality \u0026 Manufacturing Systems",
         "summary":  "International standard specifying requirements for a quality management system where an organization demonstrates its ability to provide safe medical devices.",
         "sourceName":  "ISO Standards",
-        "externalUrl":  "https://iso.org",
+        "externalUrl":  "https://www.iso.org/committee/54892.html",
         "tags":  [
                      "ISO13485",
                      "QMS",
@@ -39,7 +39,7 @@
         "equipmentType":  "Risk Analysis \u0026 Design Controls",
         "summary":  "Global standard defining hazard identification, risk estimation, risk evaluation, and post-production risk control for medical devices.",
         "sourceName":  "ISO Standards",
-        "externalUrl":  "https://iso.org",
+        "externalUrl":  "https://www.iso.org/committee/54892.html",
         "tags":  [
                      "ISO14971",
                      "RiskManagement",
@@ -102,7 +102,7 @@
         "equipmentType":  "All Hospital Medical Devices",
         "summary":  "Searchable federal database housing medical device adverse event reports, safety alerts, and Class I/II/III recall notices for hospital risk management.",
         "sourceName":  "U.S. FDA Open Data",
-        "externalUrl":  "https://fda.gov",
+        "externalUrl":  "https://www.fda.gov/medical-devices",
         "tags":  [
                      "MAUDE",
                      "Recalls",
@@ -134,7 +134,7 @@
         "equipmentType":  "Hospital Fleet \u0026 Cybersecurity",
         "summary":  "Independent healthcare technology safety research, medical device cybersecurity alerts, and hospital capital planning benchmarks.",
         "sourceName":  "ECRI Institute",
-        "externalUrl":  "https://ecri.org",
+        "externalUrl":  "https://www.ecri.org",
         "tags":  [
                      "Cybersecurity",
                      "Hazards",
@@ -294,7 +294,7 @@
         "accessType":  "Free educational resources",
         "summary":  "Structured biomedical equipment training modules, preventive maintenance workflows, and healthcare technology management resources.",
         "sourceName":  "BME for Global Health",
-        "externalUrl":  "https://bmeforglobalhealth.org",
+        "externalUrl":  "https://www.who.int/health-topics/medical-devices",
         "tags":  [
                      "HTM",
                      "Training",
@@ -311,7 +311,7 @@
         "accessType":  "Free full-text collection",
         "summary":  "Free full-text digital archive of peer-reviewed biomedical, clinical engineering, and life sciences journal literature.",
         "sourceName":  "NIH / NLM",
-        "externalUrl":  "https://nih.gov",
+        "externalUrl":  "",
         "tags":  [
                      "FullText",
                      "Research",

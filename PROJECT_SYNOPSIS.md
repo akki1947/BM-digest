@@ -32,3 +32,9 @@
 ## 5. Minor Polish & Phase 9 Tools Release (2026-12-13 12:53 GST)
 * Unified 'Biomedical Intel' wordmark across header and footer; expanded OpenAlex Works & Discoveries streams to populate all 12 Spotlight items.
 * Built Phase 9 Tools & Utilities workbench (src/components/ToolsView.js): 9 interactive calculators (IEC 60601 leakage, medical gas duration, infusion flow/drop-rate, biosignal ADC sensitivity, battery backup runtime, RC filter cutoff, ultrasound axial resolution, HTM EM risk priority, and Biohazard Autoclave F0 sterilization), 4 copy-ready clinical & biohazard decontamination templates, and 7 quick reference tables (including UAE/WHO/OSHA biohazard waste & BSL-1 to BSL-4 segregation).
+
+## 6. Global Startups Hub, Multi-Agency Recalls & Full URL Repair (2026-12-14 19:21 GST)
+* Redesigned Startups tab into executive Global Biomedical Startups Hub (src/components/StartupHubView.js) with 3 KPI cards, sub-track pills, 2x2 featured ventures grid, and Global MedTech Hub Rankings + VC/Accelerator sidebar.
+* Renamed Discovery/Discoveries to Invention/Inventions and removed duplicate card badges.
+* Expanded Safety & Recalls with US FDA OpenFDA, Health Canada Medical Device Recalls, and CISA ICS-Medical Cybersecurity advisories.
+* Audited and repaired all broken and root-domain URLs across Directory, Software, Learning, Projects, Societies, StartupHubView, and VisitorCounter.

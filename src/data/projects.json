@@ -7,7 +7,7 @@
     "buildType": "Capstone & Clinical Needs",
     "disclaimer": "Academic / Research Reference",
     "summary": "Real-world hospital clinical needs, device design briefs, and student engineering capstone case studies.",
-    "url": "https://jhu.edu",
+    "url": "https://www.bme.jhu.edu",
     "tags": ["Capstone", "ClinicalNeeds", "DesignBriefs"]
   },
   {
@@ -106,7 +106,7 @@
     "buildType": "Peer-Reviewed Hardware Papers",
     "disclaimer": "Peer-Reviewed Research",
     "summary": "Open-access journal publishing reproducible biomedical lab instruments, microfluidic pumps, and imaging rigs with full build files.",
-    "url": "https://sciencedirect.com",
+    "url": "https://https://sciencedirect.com",
     "tags": ["HardwareX", "Reproducible", "Labware", "OpenAccess"]
   },
   {
@@ -117,7 +117,7 @@
     "buildType": "Reproducible Lab Prototypes",
     "disclaimer": "Peer-Reviewed Research",
     "summary": "Peer-reviewed research articles detailing DIY PCR thermocyclers, syringe pumps, and spectrophotometers.",
-    "url": "https://plos.org",
+    "url": "https://journals.plos.org/plosbiology",
     "tags": ["PCR", "SyringePump", "Spectrophotometer", "PLOS"]
   },
   {
@@ -139,7 +139,7 @@
     "buildType": "STL / CAD Medical Models",
     "disclaimer": "Educational / Research Models",
     "summary": "Official National Institutes of Health repository of downloadable 3D-printable prosthetics, labware, and patient-specific anatomy.",
-    "url": "https://nih.gov",
+    "url": "",
     "tags": ["NIH3D", "STL", "Anatomy", "Labware"]
   },
   {

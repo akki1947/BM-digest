@@ -1,7 +1,7 @@
 [
   {
     "name": "FDA Medical Device Safety",
-    "url": "https://fda.gov",
+    "url": "https://www.fda.gov/medical-devices",
     "category": "Regulations & Standards",
     "role": "Regulatory"
   },
@@ -13,7 +13,7 @@
   },
   {
     "name": "PubMed - Biomedical Engineering",
-    "url": "https://nih.gov",
+    "url": "",
     "category": "Education & Research",
     "role": "Academic"
   },
@@ -25,7 +25,7 @@
   },
   {
     "name": "NIH News Releases",
-    "url": "https://nih.gov",
+    "url": "",
     "category": "Education & Research",
     "role": "Academic"
   }

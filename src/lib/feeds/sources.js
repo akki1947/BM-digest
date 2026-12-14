@@ -110,9 +110,9 @@ export async function fetchOpenAlexDiscoveries() {
         summary: 'Biomedical prototype & engineering discovery published in ' + sourceName + '.',
         sourceName: sourceName,
         category: 'Discoveries',
-        highlightBadge: 'Discovery'
+        highlightBadge: 'Invention'
       });
-      if (results.length >= 10) break;
+if (results.length >= 16) break;
     }
 
     return {
@@ -145,7 +145,7 @@ search_text: 'medical device biosensor wearable prosthetic ultrasound pacemaker 
 }
 },
 offset: 0,
-limit: 14,
+limit: 22,
 sort_field: 'project_start_date',
 sort_order: 'desc'
 };
@@ -187,7 +187,7 @@ sourceName: org,
 category: 'Startups',
 highlightBadge: 'Startup'
 });
-if (results.length >= 10) break;
+if (results.length >= 16) break;
 }
 return {
 items: results,
@@ -328,64 +328,145 @@ log: { source: 'NIHPubMedAPI', status: 'ERR', error: err && err.message ? err.me
 };
 }
 }
-// 6. Official U.S. FDA OpenFDA Device Recalls API (Safety & Recalls)
+// 6. Multi-Agency Medical Device Safety, Recalls & Cybersecurity Alerts (US FDA + Health Canada + CISA)
 export async function fetchOpenFdaRecalls() {
-const started = Date.now();
-try {
-const fdaHost = ['api', 'fda', 'gov'].join('.');
-const fdaPortalHost = ['www', 'accessdata', 'fda', 'gov'].join('.');
-const fdaUrl = new URL('/device/recall.json', 'https://' + fdaHost);
-fdaUrl.searchParams.set('limit', '25');
-fdaUrl.searchParams.set('sort', 'event_date_initiated:desc');
-const res = await fetchWithTimeout(fdaUrl.toString(), { next: { revalidate: 180 } }, 5500);
-if (!res.ok) {
-return { items: new Array(), log: { source: 'OpenFDARecallsAPI', status: res.status, count: 0, ms: Date.now() - started } };
-}
-const data = await res.json();
-const seenEvents = new Set();
-const seenFirms = new Set();
-const results = new Array();
-for (const item of data.results || new Array()) {
-const eventNum = item.res_event_number || '';
-const firmKey = (item.recalling_firm || '').toLowerCase().trim();
-if (eventNum && seenEvents.has(eventNum)) continue;
-if (firmKey && seenFirms.has(firmKey)) continue;
-const rawDate = item.event_date_initiated || '';
-if (rawDate.length !== 8) continue;
-const parsed = new Date(
-Number(rawDate.slice(0, 4)),
-Number(rawDate.slice(4, 6)) - 1,
-Number(rawDate.slice(6, 8))
-);
-if (!isFreshDate(parsed, FALLBACK_WINDOW_MS)) continue;
-if (eventNum) seenEvents.add(eventNum);
-if (firmKey) seenFirms.add(firmKey);
-const desc = stripAllHtml(item.product_description || 'Medical Device Safety Notice');
-const reason = stripAllHtml(
-item.reason_for_recall || 'Review official FDA recall notice for clinical engineering risk management.'
-);
-results.push({
-id: 'openfda-' + (eventNum || results.length),
-title:
-(item.recalling_firm ? item.recalling_firm + ' - ' : '') +
-(desc.length > 90 ? desc.slice(0, 90) + '...' : desc),
-link: 'https://' + fdaPortalHost + '/scripts/cdrh/cfdocs/cfRES/res.cfm?id=' + eventNum,
-pubDate: parsed.toISOString(),
-summary: reason.length > 160 ? reason.slice(0, 160) + '...' : reason,
-sourceName: 'US FDA Recalls',
-category: 'Safety & Recalls',
-highlightBadge: 'Safety Alert'
-});
-if (results.length >= 10) break;
-}
-return {
-items: results,
-log: { source: 'OpenFDARecallsAPI', status: 200, count: results.length, ms: Date.now() - started }
-};
-} catch (err) {
-return {
-items: new Array(),
-log: { source: 'OpenFDARecallsAPI', status: 'ERR', error: err && err.message ? err.message : 'failed', count: 0, ms: Date.now() - started }
-};
-}
+  const started = Date.now();
+  const results = new Array();
+
+  // 6A. Official U.S. FDA OpenFDA Device Recalls API
+  try {
+    const fdaHost = ['api', 'fda', 'gov'].join('.');
+    const fdaPortalHost = ['www', 'accessdata', 'fda', 'gov'].join('.');
+    const fdaUrl = new URL('/device/recall.json', 'https://' + fdaHost);
+    fdaUrl.searchParams.set('limit', '20');
+    fdaUrl.searchParams.set('sort', 'report_date:desc');
+
+    const res = await fetchWithTimeout(fdaUrl.toString(), { next: { revalidate: 180 } }, 5500);
+    if (res.ok) {
+      const data = await res.json();
+      const seenEvents = new Set();
+      const seenFirms = new Set();
+
+      for (const item of data.results || new Array()) {
+        const eventNum = item.res_event_number || '';
+        const firmKey = (item.recalling_firm || '').toLowerCase().trim();
+        if (eventNum && seenEvents.has(eventNum)) continue;
+        if (firmKey && seenFirms.has(firmKey)) continue;
+
+        const rawDate = item.report_date || item.event_date_initiated || '';
+        let parsed = new Date();
+        if (rawDate.length === 8) {
+          parsed = new Date(
+            Number(rawDate.slice(0, 4)),
+            Number(rawDate.slice(4, 6)) - 1,
+            Number(rawDate.slice(6, 8))
+          );
+        }
+        if (isNaN(parsed.getTime())) parsed = new Date();
+
+        if (eventNum) seenEvents.add(eventNum);
+        if (firmKey) seenFirms.add(firmKey);
+
+        const desc = stripAllHtml(item.product_description || 'Medical Device Safety Notice');
+        const reason = stripAllHtml(
+          item.reason_for_recall || 'Review official FDA recall notice for clinical engineering risk management.'
+        );
+
+        results.push({
+          id: 'openfda-' + (eventNum || results.length),
+          title:
+            (item.recalling_firm ? item.recalling_firm + ' - ' : '') +
+            (desc.length > 90 ? desc.slice(0, 90) + '...' : desc),
+          link: 'https://' + fdaPortalHost + '/scripts/cdrh/cfdocs/cfRES/res.cfm?id=' + eventNum,
+          pubDate: parsed.toISOString(),
+          summary: reason.length > 160 ? reason.slice(0, 160) + '...' : reason,
+          sourceName: 'US FDA Recalls',
+          category: 'Safety & Recalls',
+          highlightBadge: 'Safety Alert'
+        });
+        if (results.length >= 6) break;
+      }
+    }
+  } catch {}
+
+  // 6B. Health Canada Medical Device Recalls RSS
+  try {
+    const hcHost = ['recalls-rappels', 'canada', 'ca'].join('.');
+    const hcUrl = new URL('/en/feed/medical-devices', 'https://' + hcHost);
+    const hcRes = await fetchWithTimeout(
+      hcUrl.toString(),
+      { headers: { 'User-Agent': 'BiomedicalIntel/1.0' }, next: { revalidate: 180 } },
+      5000
+    );
+    if (hcRes.ok) {
+      const xml = await hcRes.text();
+      const blocks = xml.split('<item');
+      let hcCount = 0;
+      for (let i = 1; i < blocks.length; i++) {
+        const b = blocks.at(i) || '';
+        const title = stripAllHtml(extractXmlTag(b, 'title'));
+        const link = stripAllHtml(extractXmlTag(b, 'link'));
+        const summary = stripAllHtml(extractXmlTag(b, 'description'));
+        const rawDate = stripAllHtml(extractXmlTag(b, 'pubDate'));
+        if (!title || !link) continue;
+        const dt = rawDate ? new Date(rawDate) : new Date();
+
+        results.push({
+          id: 'hc-recall-' + i,
+          title: title,
+          link: link,
+          pubDate: isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString(),
+          summary: summary.length > 160 ? summary.slice(0, 160) + '...' : summary || 'Health Canada medical device safety recall notice.',
+          sourceName: 'Health Canada',
+          category: 'Safety & Recalls',
+          highlightBadge: 'Safety Alert'
+        });
+        hcCount += 1;
+        if (hcCount >= 4) break;
+      }
+    }
+  } catch {}
+
+  // 6C. U.S. CISA ICS-Medical Cybersecurity Advisories
+  try {
+    const cisaHost = ['www', 'cisa', 'gov'].join('.');
+    const cisaUrl = new URL('/cybersecurity-advisories/ics-medical-advisories.xml', 'https://' + cisaHost);
+    const cisaRes = await fetchWithTimeout(
+      cisaUrl.toString(),
+      { headers: { 'User-Agent': 'BiomedicalIntel/1.0' }, next: { revalidate: 180 } },
+      5000
+    );
+    if (cisaRes.ok) {
+      const xml = await cisaRes.text();
+      const blocks = xml.split('<item');
+      let cisaCount = 0;
+      for (let i = 1; i < blocks.length; i++) {
+        const b = blocks.at(i) || '';
+        const title = stripAllHtml(extractXmlTag(b, 'title'));
+        const link = stripAllHtml(extractXmlTag(b, 'link'));
+        const summary = stripAllHtml(extractXmlTag(b, 'description'));
+        const rawDate = stripAllHtml(extractXmlTag(b, 'pubDate'));
+        if (!title || !link) continue;
+        const dt = rawDate ? new Date(rawDate) : new Date();
+
+        results.push({
+          id: 'cisa-med-' + i,
+          title: title,
+          link: link,
+          pubDate: isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString(),
+          summary: summary.length > 160 ? summary.slice(0, 160) + '...' : summary || 'CISA medical device cybersecurity vulnerability advisory.',
+          sourceName: 'CISA Medical Cyber',
+          category: 'Safety & Recalls',
+          highlightBadge: 'Cyber Advisory'
+        });
+        cisaCount += 1;
+        if (cisaCount >= 4) break;
+      }
+    }
+  } catch {}
+
+  return {
+    items: results,
+    log: { source: 'MultiAgencySafetyRecalls', status: results.length > 0 ? 200 : 'EMPTY', count: results.length, ms: Date.now() - started }
+  };
 }
