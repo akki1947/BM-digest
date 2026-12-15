@@ -51,3 +51,8 @@
 ## 9. Editorial Feed Redesign & Unified 7-Track Learning Hub Release (2026-12-15 01:36 GST)
 * Redesigned HomeView.js into un-truncated 2-tier editorial cards with 5 focused category pills (Spotlight, News, Startups, Inventions, AI & Robotics).
 * Consolidated Directory into Learning & Engineering Resources (7 tracks, 31 verified sub-page deep-links including Philips Healthcare UAE, Siemens Healthineers, GE HealthCare, Medtronic, PhysioNet, TCIA, and OpenNeuro) and streamlined top navigation to 8 core tabs.
+
+## 10. Corporate Role Hierarchy & India / Middle East Hiring Expansion (2026-12-15 19:47 GST)
+* Redefined HiringView.js role chips from Junior to Executive (Intern / Graduate, Technician / BMET, Biomedical / Clinical Eng, Field Service & Apps, R&D & Product Eng, QA / RA & Clinical, Manager / Lead, Director / Executive) with keyword sorting and organization type filters.
+* Removed on-page keyword pill declarations, enforced a strict 60-day maximum job age, eliminated non-BME and research-grant leakage, and prioritized Intern/Graduate classification before Manager/Lead.
+* Expanded job boards and hospital/OEM career portals with dedicated India (Naukri, LinkedIn India, Foundit, Apollo, Manipal, Fortis) and Middle East (Bayt, Naukrigulf, GulfTalent, LinkedIn MENA, KFSHRC, Hamad Medical Corp) plus UK and APAC coverage.

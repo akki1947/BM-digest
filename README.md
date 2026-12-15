@@ -10,5 +10,5 @@
 * **Phase 4:** Engineering Software & Tools page across 8 domains.
 * **Phase 6:** Projects, Innovation & Design page across 8 tracks.
 * **Phase 7:** Modular multi-source cloud-safe feed engine, interactive EngagementHub (Persona Quick-Launch Tracks, Live Biosignal & ECG Oscilloscope Lab, Daily BME & CBET Quiz), 2-tier un-truncated editorial feed cards across 5 focused pillars (Spotlight, News, Startups, Inventions, AI & Robotics), and Global Biomedical Startups Hub.
-* **Phase 8:** Zero-leakage Biomedical & Clinical Engineering Hiring Hub (/api/jobs, src/lib/feeds/jobs.js, HiringView.js) with strict job-title filtering, Direct Role-Specific Job Channels (UAE/GCC, BMET, Field Service, R&D, Regulatory/QA), funded NIH BME Fellowships, and UAE/GCC & global OEM career portals.
+* **Phase 8:** Strict 60-day Biomedical & Clinical Engineering Hiring Hub (/api/jobs, src/lib/feeds/jobs.js, HiringView.js) with Junior-to-Executive corporate role chips, anti-leakage title filtering, organization type filters, keyword sorting, and global job sources weighted toward India and the Middle East (UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain).
 * **Phase 9:** Interactive Biomedical Tools & Utilities workbench (9 BME/HTM & Biohazard Sterilization calculators, 4 clinical & decontamination templates, and 7 quick reference tables).
