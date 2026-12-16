@@ -20,7 +20,7 @@
         "summary":  "Browser-based radiology viewer connecting directly to DICOMweb PACS archives such as Orthanc and DCM4CHEE.",
         "id":  "sw-ohif",
         "workflow":  "Zero-footprint DICOMweb viewing, MPR, lesion annotation",
-        "url":  "https://ohif.org/",
+        "url":  "https://docs.ohif.org/platform/viewer/",
         "name":  "OHIF Medical Imaging Viewer",
         "platforms":  [
                           "Web",
@@ -112,7 +112,7 @@
         "summary":  "Finite element solver and pre/post-processor tailored specifically for biological soft tissues, biphasic cartilage, and implants.",
         "id":  "sw-febio",
         "workflow":  "Nonlinear soft-tissue FEA, implant contact mechanics",
-        "url":  "https://febio.org/",
+        "url":  "https://febio.org/knowledgebase/",
         "name":  "FEBio Studio",
         "platforms":  [
                           "Windows",

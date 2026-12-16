@@ -1,266 +1,380 @@
 [
-  {
-    "id": "prj-fyp-1",
-    "category": "Final-year projects",
-    "title": "Johns Hopkins CBID - Biomedical Engineering Design Projects",
-    "source": "Johns Hopkins CBID",
-    "buildType": "Capstone & Clinical Needs",
-    "disclaimer": "Academic / Research Reference",
-    "summary": "Real-world hospital clinical needs, device design briefs, and student engineering capstone case studies.",
-    "url": "https://www.bme.jhu.edu",
-    "tags": ["Capstone", "ClinicalNeeds", "DesignBriefs"]
-  },
-  {
-    "id": "prj-fyp-2",
-    "category": "Final-year projects",
-    "title": "IEEE EMBS Student Design Competition Archive",
-    "source": "IEEE EMBS",
-    "buildType": "Global Student Prototypes",
-    "disclaimer": "Academic / Research Reference",
-    "summary": "Award-winning undergraduate and graduate biomedical hardware, wearable sensor, and diagnostic project concepts.",
-    "url": "https://embs.org",
-    "tags": ["Competition", "Wearables", "StudentProjects"]
-  },
-  {
-    "id": "prj-fyp-3",
-    "category": "Final-year projects",
-    "title": "MIT OCW - Medical Device Design Capstone Projects",
-    "source": "MIT OpenCourseWare",
-    "buildType": "Mechanical & Instrumentation Capstone",
-    "disclaimer": "Academic / Research Reference",
-    "summary": "Complete semester project specifications, risk matrices, and functional prototype evaluations from MIT 2.75.",
-    "url": "https://mit.edu",
-    "tags": ["MIT", "Capstone", "DeviceDesign"]
-  },
-  {
-    "id": "prj-oss-1",
-    "category": "Open-source biomedical projects",
-    "title": "OSHWA - Certified Open-Source Medical Hardware Directory",
-    "source": "Open Source Hardware Assoc.",
-    "buildType": "OSHWA Certified Hardware",
-    "disclaimer": "Open Hardware (Non-Clinical)",
-    "summary": "Registry of officially certified open-source medical instruments with published BOMs, CAD files, and firmware.",
-    "url": "https://oshwa.org",
-    "tags": ["OSHWA", "OpenHardware", "BOM", "Schematics"]
-  },
-  {
-    "id": "prj-oss-2",
-    "category": "Open-source biomedical projects",
-    "title": "Open Source Medical Supplies (OSMS) - Device Library",
-    "source": "OSMS Global Network",
-    "buildType": "Community-Validated Medical Gear",
-    "disclaimer": "Open Hardware (Non-Clinical)",
-    "summary": "Peer-reviewed open-source designs for diagnostic tools, respiratory accessories, and protective clinical equipment.",
-    "url": "https://opensourcemedicalsupplies.org",
-    "tags": ["OSMS", "CommunityHardware", "Diagnostics"]
-  },
-  {
-    "id": "prj-oss-3",
-    "category": "Open-source biomedical projects",
-    "title": "OpenFlexure - 3D-Printed Laboratory & Clinical Microscope",
-    "source": "University of Bath / OpenFlexure",
-    "buildType": "Optics, Mechanics & Raspberry Pi",
-    "disclaimer": "Research Prototype",
-    "summary": "High-precision sub-micron automated microscope built from 3D-printed flexure mechanics and open Python control software.",
-    "url": "https://openflexure.org",
-    "tags": ["Microscope", "Optics", "RaspberryPi", "OpenHardware"]
-  },
-  {
-    "id": "prj-pro-1",
-    "category": "Medical device prototypes",
-    "title": "MIT E-Vent - Emergency Ventilator Prototype Documentation",
-    "source": "MIT E-Vent Team",
-    "buildType": "Electro-Mechanical Life Support",
-    "disclaimer": "Research / Emergency Reference",
-    "summary": "Full engineering test data, tidal volume sensor curves, and mechanical actuation blueprints for an automated BVM ventilator.",
-    "url": "https://mit.edu",
-    "tags": ["Ventilator", "Pneumatics", "ControlLoop", "Prototype"]
-  },
-  {
-    "id": "prj-pro-2",
-    "category": "Medical device prototypes",
-    "title": "GliaX - Open-Source Stethoscope, Pulse Oximeter & Otoscope",
-    "source": "Glia Free Medical Hardware",
-    "buildType": "Low-Cost Diagnostic Prototypes",
-    "disclaimer": "Open Hardware Prototype",
-    "summary": "Validated acoustic stethoscope, pulse oximeter, and otoscope prototypes engineered for low-resource clinical environments.",
-    "url": "https://glia.org",
-    "tags": ["Stethoscope", "PulseOximeter", "LowResource"]
-  },
-  {
-    "id": "prj-pro-3",
-    "category": "Medical device prototypes",
-    "title": "OpenVentilator & RespiraWorks - ICU Ventilator Prototype",
-    "source": "RespiraWorks",
-    "buildType": "Embedded Firmware & Flow Control",
-    "disclaimer": "Open Hardware Prototype",
-    "summary": "Open-source pressure- and volume-controlled ventilator prototype featuring STM32 firmware and custom flow sensors.",
-    "url": "https://github.com",
-    "tags": ["STM32", "FlowSensors", "ICU", "Embedded"]
-  },
-  {
-    "id": "prj-res-1",
-    "category": "Research project examples",
-    "title": "HardwareX - Open-Source Scientific & Biomedical Hardware",
-    "source": "Elsevier Open Access",
-    "buildType": "Peer-Reviewed Hardware Papers",
-    "disclaimer": "Peer-Reviewed Research",
-    "summary": "Open-access journal publishing reproducible biomedical lab instruments, microfluidic pumps, and imaging rigs with full build files.",
-    "url": "https://sciencedirect.com",
-    "tags": ["HardwareX", "Reproducible", "Labware", "OpenAccess"]
-  },
-  {
-    "id": "prj-res-2",
-    "category": "Research project examples",
-    "title": "PLOS ONE - Open-Source Labware & Bioinstrumentation Collection",
-    "source": "PLOS ONE",
-    "buildType": "Reproducible Lab Prototypes",
-    "disclaimer": "Peer-Reviewed Research",
-    "summary": "Peer-reviewed research articles detailing DIY PCR thermocyclers, syringe pumps, and spectrophotometers.",
-    "url": "https://journals.plos.org/plosbiology",
-    "tags": ["PCR", "SyringePump", "Spectrophotometer", "PLOS"]
-  },
-  {
-    "id": "prj-res-3",
-    "category": "Research project examples",
-    "title": "eLife - Tools and Resources in Biomedical Engineering",
-    "source": "eLife Sciences",
-    "buildType": "Translational Engineering Builds",
-    "disclaimer": "Peer-Reviewed Research",
-    "summary": "Open-access engineering papers presenting novel neural probes, imaging phantoms, and physiological monitoring rigs.",
-    "url": "https://elifesciences.org",
-    "tags": ["NeuralProbes", "ImagingPhantoms", "OpenScience"]
-  },
-  {
-    "id": "prj-3dp-1",
-    "category": "3D printing",
-    "title": "NIH 3D - Peer-Reviewed Biomedical & Anatomical STL Library",
-    "source": "NIH / NIAID",
-    "buildType": "STL / CAD Medical Models",
-    "disclaimer": "Educational / Research Models",
-    "summary": "Official National Institutes of Health repository of downloadable 3D-printable prosthetics, labware, and patient-specific anatomy.",
-    "url": "",
-    "tags": ["NIH3D", "STL", "Anatomy", "Labware"]
-  },
-  {
-    "id": "prj-3dp-2",
-    "category": "3D printing",
-    "title": "e-NABLE - Open-Source 3D-Printed Upper-Limb Prosthetics",
-    "source": "Enabling The Future",
-    "buildType": "Assistive Prosthetic Devices",
-    "disclaimer": "Assistive Open Design",
-    "summary": "Global open-source engineering designs and parametric sizing guides for 3D-printed mechanical hands and arms.",
-    "url": "https://enablingthefuture.org",
-    "tags": ["Prosthetics", "AssistiveTech", "3DPrinting", "Parametric"]
-  },
-  {
-    "id": "prj-3dp-3",
-    "category": "3D printing",
-    "title": "Open-Source Syringe Pump & Microfluidic 3D Print Library",
-    "source": "Pearce Research Group / Appropedia",
-    "buildType": "Open Lab Automation Hardware",
-    "disclaimer": "Research Hardware",
-    "summary": "Parametric OpenSCAD and STL files for precision programmable syringe pumps and tissue-culture holders.",
-    "url": "https://appropedia.org",
-    "tags": ["SyringePump", "Microfluidics", "OpenSCAD", "LabAutomation"]
-  },
-  {
-    "id": "prj-elc-1",
-    "category": "Electronics projects",
-    "title": "OpenBCI - Open-Source EEG, EMG & ECG Biosensing Hardware",
-    "source": "OpenBCI",
-    "buildType": "Biopotential Amplifier Boards",
-    "disclaimer": "Research / Educational Hardware",
-    "summary": "Open hardware schematics, ADS1299 analog front-end designs, and firmware for multi-channel brain and muscle signal acquisition.",
-    "url": "https://openbci.com",
-    "tags": ["EEG", "EMG", "ADS1299", "Biopotential"]
-  },
-  {
-    "id": "prj-elc-2",
-    "category": "Electronics projects",
-    "title": "Backyard Brains - DIY Electrophysiology & Bio-Amplifier Builds",
-    "source": "Backyard Brains",
-    "buildType": "Educational Bio-Instrumentation",
-    "disclaimer": "Educational Hardware",
-    "summary": "Open schematics and step-by-step circuit builds for EMG muscle controllers, ECG heart monitors, and neuron action potential recorders.",
-    "url": "https://backyardbrains.com",
-    "tags": ["Electrophysiology", "EMG", "ECG", "Circuits"]
-  },
-  {
-    "id": "prj-elc-3",
-"category": "Electronics projects",
-"title": "Analog Devices - Biomedical Front-End Reference Circuits",
-"source": "Analog Devices",
-"buildType": "Validated Analog Reference Designs",
-"disclaimer": "Engineering Reference Design",
-"summary": "Complete bill-of-materials, PCB layouts, and noise calculations for pulse oximetry, bio-impedance, and ECG signal chains.",
-"url": "analog.com",
-"tags": ["BioImpedance", "SpO2", "ReferenceDesign", "PCB"]
-},
-{
-"id": "prj-rob-1",
-"category": "Robotics",
-"title": "dVRK - da Vinci Research Kit (Surgical Robotics Platform)",
-"source": "Johns Hopkins / WPI / Intuitive",
-"buildType": "Teleoperated Surgical Robotics",
-"disclaimer": "Academic Research Platform",
-"summary": "Open-source controllers, ROS packages, and kinematics libraries enabling university labs to develop autonomous surgical tasks.",
-"url": "github.com",
-"tags": ["SurgicalRobotics", "ROS", "Kinematics", "Teleoperation"]
-},
-{
-"id": "prj-rob-2",
-"category": "Robotics",
-"title": "OpenExo - Open-Source Rehabilitation Exoskeleton Framework",
-"source": "Northern Arizona University",
-"buildType": "Wearable Assistive Robotics",
-"disclaimer": "Research Prototype",
-"summary": "Modular open-source mechanical actuators, torque controllers, and embedded firmware for ankle and knee rehabilitation exoskeletons.",
-"url": "openexo.org",
-"tags": ["Exoskeleton", "Rehabilitation", "WearableRobotics", "Biomechatronics"]
-},
-{
-"id": "prj-rob-3",
-"category": "Robotics",
-"title": "CHAI3D - Open-Source Haptics & Surgical Simulation Engine",
-"source": "Stanford / CHAI3D",
-"buildType": "Force-Feedback & Medical Haptics",
-"disclaimer": "Research Software & Hardware",
-"summary": "Multi-platform C++ framework for real-time haptic rendering, tissue deformation modeling, and robotic surgical training.",
-"url": "chai3d.org",
-"tags": ["Haptics", "SurgicalSimulation", "ForceFeedback", "C++"]
-},
-{
-"id": "prj-des-1",
-"category": "Design resources",
-"title": "U.S. FDA - Design Control Guidance for Medical Device Manufacturers",
-"source": "U.S. FDA CDRH",
-"buildType": "Design History File (DHF) & V&V",
-"disclaimer": "Regulatory Design Guide",
-"summary": "Official waterfall design control framework covering user needs, design inputs/outputs, verification, validation, and design transfer.",
-"url": "fda.gov",
-"tags": ["DesignControls", "DHF", "Verification", "Validation"]
-},
-{
-"id": "prj-des-2",
-"category": "Design resources",
-"title": "Stanford Mussallem Center for Biodesign - Innovation Process",
-"source": "Stanford Biodesign",
-"buildType": "Needs-Driven MedTech Biodesign",
-"disclaimer": "Educational Framework",
-"summary": "Structured methodology for clinical needs finding, concept screening, IP strategy, and medical device prototyping.",
-"url": "stanford.edu",
-"tags": ["Biodesign", "NeedsFinding", "MedTechInnovation", "Prototyping"]
-},
-{
-"id": "prj-des-3",
-"category": "Design resources",
-"title": "MatWeb - Medical-Grade Polymers & Biomaterials Property Index",
-"source": "MatWeb Material Data",
-"buildType": "Biocompatible Materials Selection",
-"disclaimer": "Engineering Material Reference",
-"summary": "Searchable datasheets for USP Class VI polymers, medical-grade titanium, PEEK, silicone elastomers, and sterilization compatibility.",
-"url": "matweb.com",
-"tags": ["Biomaterials", "USPClassVI", "PEEK", "Titanium"]
-}
+    {
+        "id":  "prj-fyp-1",
+        "category":  "Final-year projects",
+        "title":  "Johns Hopkins CBID - Biomedical Engineering Design Projects",
+        "source":  "Johns Hopkins CBID",
+        "buildType":  "Capstone \u0026 Clinical Needs",
+        "disclaimer":  "Academic / Research Reference",
+        "summary":  "Real-world hospital clinical needs, device design briefs, and student engineering capstone case studies.",
+        "url":  "https://cbid.bme.jhu.edu/projects/",
+        "tags":  [
+                     "Capstone",
+                     "ClinicalNeeds",
+                     "DesignBriefs"
+                 ]
+    },
+    {
+        "id":  "prj-fyp-2",
+        "category":  "Final-year projects",
+        "title":  "IEEE EMBS Student Design Competition Archive",
+        "source":  "IEEE EMBS",
+        "buildType":  "Global Student Prototypes",
+        "disclaimer":  "Academic / Research Reference",
+        "summary":  "Award-winning undergraduate and graduate biomedical hardware, wearable sensor, and diagnostic project concepts.",
+        "url":  "https://www.embs.org/students/student-design-competition/",
+        "tags":  [
+                     "Competition",
+                     "Wearables",
+                     "StudentProjects"
+                 ]
+    },
+    {
+        "id":  "prj-fyp-3",
+        "category":  "Final-year projects",
+        "title":  "MIT OCW - Medical Device Design Capstone Projects",
+        "source":  "MIT OpenCourseWare",
+        "buildType":  "Mechanical \u0026 Instrumentation Capstone",
+        "disclaimer":  "Academic / Research Reference",
+        "summary":  "Complete semester project specifications, risk matrices, and functional prototype evaluations from MIT 2.75.",
+        "url":  "https://ocw.mit.edu/courses/2-75-medical-device-design-fall-2014/",
+        "tags":  [
+                     "MIT",
+                     "Capstone",
+                     "DeviceDesign"
+                 ]
+    },
+    {
+        "id":  "prj-oss-1",
+        "category":  "Open-source biomedical projects",
+        "title":  "OSHWA - Certified Open-Source Medical Hardware Directory",
+        "source":  "Open Source Hardware Assoc.",
+        "buildType":  "OSHWA Certified Hardware",
+        "disclaimer":  "Open Hardware (Non-Clinical)",
+        "summary":  "Registry of officially certified open-source medical instruments with published BOMs, CAD files, and firmware.",
+        "url":  "https://certification.oshwa.org/list.html",
+        "tags":  [
+                     "OSHWA",
+                     "OpenHardware",
+                     "BOM",
+                     "Schematics"
+                 ]
+    },
+    {
+        "id":  "prj-oss-2",
+        "category":  "Open-source biomedical projects",
+        "title":  "Open Source Medical Supplies (OSMS) - Device Library",
+        "source":  "OSMS Global Network",
+        "buildType":  "Community-Validated Medical Gear",
+        "disclaimer":  "Open Hardware (Non-Clinical)",
+        "summary":  "Peer-reviewed open-source designs for diagnostic tools, respiratory accessories, and protective clinical equipment.",
+        "url":  "https://opensourcemedicalsupplies.org/designs/",
+        "tags":  [
+                     "OSMS",
+                     "CommunityHardware",
+                     "Diagnostics"
+                 ]
+    },
+    {
+        "id":  "prj-oss-3",
+        "category":  "Open-source biomedical projects",
+        "title":  "OpenFlexure - 3D-Printed Laboratory \u0026 Clinical Microscope",
+        "source":  "University of Bath / OpenFlexure",
+        "buildType":  "Optics, Mechanics \u0026 Raspberry Pi",
+        "disclaimer":  "Research Prototype",
+        "summary":  "High-precision sub-micron automated microscope built from 3D-printed flexure mechanics and open Python control software.",
+        "url":  "https://openflexure.org/projects/microscope/",
+        "tags":  [
+                     "Microscope",
+                     "Optics",
+                     "RaspberryPi",
+                     "OpenHardware"
+                 ]
+    },
+    {
+        "id":  "prj-pro-1",
+        "category":  "Medical device prototypes",
+        "title":  "MIT E-Vent - Emergency Ventilator Prototype Documentation",
+        "source":  "MIT E-Vent Team",
+        "buildType":  "Electro-Mechanical Life Support",
+        "disclaimer":  "Research / Emergency Reference",
+        "summary":  "Full engineering test data, tidal volume sensor curves, and mechanical actuation blueprints for an automated BVM ventilator.",
+        "url":  "https://emergency-vent.mit.edu/design/",
+        "tags":  [
+                     "Ventilator",
+                     "Pneumatics",
+                     "ControlLoop",
+                     "Prototype"
+                 ]
+    },
+    {
+        "id":  "prj-pro-2",
+        "category":  "Medical device prototypes",
+        "title":  "GliaX - Open-Source Stethoscope, Pulse Oximeter \u0026 Otoscope",
+        "source":  "Glia Free Medical Hardware",
+        "buildType":  "Low-Cost Diagnostic Prototypes",
+        "disclaimer":  "Open Hardware Prototype",
+        "summary":  "Validated acoustic stethoscope, pulse oximeter, and otoscope prototypes engineered for low-resource clinical environments.",
+        "url":  "https://glia.org/projects",
+        "tags":  [
+                     "Stethoscope",
+                     "PulseOximeter",
+                     "LowResource"
+                 ]
+    },
+    {
+        "id":  "prj-pro-3",
+        "category":  "Medical device prototypes",
+        "title":  "OpenVentilator \u0026 RespiraWorks - ICU Ventilator Prototype",
+        "source":  "RespiraWorks",
+        "buildType":  "Embedded Firmware \u0026 Flow Control",
+        "disclaimer":  "Open Hardware Prototype",
+        "summary":  "Open-source pressure- and volume-controlled ventilator prototype featuring STM32 firmware and custom flow sensors.",
+        "url":  "https://github.com/RespiraWorks/Ventilator",
+        "tags":  [
+                     "STM32",
+                     "FlowSensors",
+                     "ICU",
+                     "Embedded"
+                 ]
+    },
+    {
+        "id":  "prj-res-1",
+        "category":  "Research project examples",
+        "title":  "HardwareX - Open-Source Scientific \u0026 Biomedical Hardware",
+        "source":  "Elsevier Open Access",
+        "buildType":  "Peer-Reviewed Hardware Papers",
+        "disclaimer":  "Peer-Reviewed Research",
+        "summary":  "Open-access journal publishing reproducible biomedical lab instruments, microfluidic pumps, and imaging rigs with full build files.",
+        "url":  "https://https://sciencedirect.com/journal/hardwarex",
+        "tags":  [
+                     "HardwareX",
+                     "Reproducible",
+                     "Labware",
+                     "OpenAccess"
+                 ]
+    },
+    {
+        "id":  "prj-res-2",
+        "category":  "Research project examples",
+        "title":  "PLOS ONE - Open-Source Labware \u0026 Bioinstrumentation Collection",
+        "source":  "PLOS ONE",
+        "buildType":  "Reproducible Lab Prototypes",
+        "disclaimer":  "Peer-Reviewed Research",
+        "summary":  "Peer-reviewed research articles detailing DIY PCR thermocyclers, syringe pumps, and spectrophotometers.",
+        "url":  "https://journals.plos.org/plosbiology/browse/bioengineering",
+        "tags":  [
+                     "PCR",
+                     "SyringePump",
+                     "Spectrophotometer",
+                     "PLOS"
+                 ]
+    },
+    {
+        "id":  "prj-res-3",
+        "category":  "Research project examples",
+        "title":  "eLife - Tools and Resources in Biomedical Engineering",
+        "source":  "eLife Sciences",
+        "buildType":  "Translational Engineering Builds",
+        "disclaimer":  "Peer-Reviewed Research",
+        "summary":  "Open-access engineering papers presenting novel neural probes, imaging phantoms, and physiological monitoring rigs.",
+        "url":  "https://elifesciences.org/articles/tools-resources",
+        "tags":  [
+                     "NeuralProbes",
+                     "ImagingPhantoms",
+                     "OpenScience"
+                 ]
+    },
+    {
+        "id":  "prj-3dp-1",
+        "category":  "3D printing",
+        "title":  "NIH 3D - Peer-Reviewed Biomedical \u0026 Anatomical STL Library",
+        "source":  "NIH / NIAID",
+        "buildType":  "STL / CAD Medical Models",
+        "disclaimer":  "Educational / Research Models",
+        "summary":  "Official National Institutes of Health repository of downloadable 3D-printable prosthetics, labware, and patient-specific anatomy.",
+        "url":  "https://3d.nih.gov/discover",
+        "tags":  [
+                     "NIH3D",
+                     "STL",
+                     "Anatomy",
+                     "Labware"
+                 ]
+    },
+    {
+        "id":  "prj-3dp-2",
+        "category":  "3D printing",
+        "title":  "e-NABLE - Open-Source 3D-Printed Upper-Limb Prosthetics",
+        "source":  "Enabling The Future",
+        "buildType":  "Assistive Prosthetic Devices",
+        "disclaimer":  "Assistive Open Design",
+        "summary":  "Global open-source engineering designs and parametric sizing guides for 3D-printed mechanical hands and arms.",
+        "url":  "https://enablingthefuture.org/upper-limb-prosthetics/",
+        "tags":  [
+                     "Prosthetics",
+                     "AssistiveTech",
+                     "3DPrinting",
+                     "Parametric"
+                 ]
+    },
+    {
+        "id":  "prj-3dp-3",
+        "category":  "3D printing",
+        "title":  "Open-Source Syringe Pump \u0026 Microfluidic 3D Print Library",
+        "source":  "Pearce Research Group / Appropedia",
+        "buildType":  "Open Lab Automation Hardware",
+        "disclaimer":  "Research Hardware",
+        "summary":  "Parametric OpenSCAD and STL files for precision programmable syringe pumps and tissue-culture holders.",
+        "url":  "https://www.appropedia.org/Open-source_syringe_pump",
+        "tags":  [
+                     "SyringePump",
+                     "Microfluidics",
+                     "OpenSCAD",
+                     "LabAutomation"
+                 ]
+    },
+    {
+        "id":  "prj-elc-1",
+        "category":  "Electronics projects",
+        "title":  "OpenBCI - Open-Source EEG, EMG \u0026 ECG Biosensing Hardware",
+        "source":  "OpenBCI",
+        "buildType":  "Biopotential Amplifier Boards",
+        "disclaimer":  "Research / Educational Hardware",
+        "summary":  "Open hardware schematics, ADS1299 analog front-end designs, and firmware for multi-channel brain and muscle signal acquisition.",
+        "url":  "https://https://openbci.com/Cyton/CytonLanding/",
+        "tags":  [
+                     "EEG",
+                     "EMG",
+                     "ADS1299",
+                     "Biopotential"
+                 ]
+    },
+    {
+        "id":  "prj-elc-2",
+        "category":  "Electronics projects",
+        "title":  "Backyard Brains - DIY Electrophysiology \u0026 Bio-Amplifier Builds",
+        "source":  "Backyard Brains",
+        "buildType":  "Educational Bio-Instrumentation",
+        "disclaimer":  "Educational Hardware",
+        "summary":  "Open schematics and step-by-step circuit builds for EMG muscle controllers, ECG heart monitors, and neuron action potential recorders.",
+        "url":  "https://backyardbrains.com/experiments/",
+        "tags":  [
+                     "Electrophysiology",
+                     "EMG",
+                     "ECG",
+                     "Circuits"
+                 ]
+    },
+    {
+        "id":  "prj-elc-3",
+        "category":  "Electronics projects",
+        "title":  "Analog Devices - Biomedical Front-End Reference Circuits",
+        "source":  "Analog Devices",
+        "buildType":  "Validated Analog Reference Designs",
+        "disclaimer":  "Engineering Reference Design",
+        "summary":  "Complete bill-of-materials, PCB layouts, and noise calculations for pulse oximetry, bio-impedance, and ECG signal chains.",
+        "url":  "https://https://analog.com/en/solutions/healthcare.html",
+        "tags":  [
+                     "BioImpedance",
+                     "SpO2",
+                     "ReferenceDesign",
+                     "PCB"
+                 ]
+    },
+    {
+        "id":  "prj-rob-1",
+        "category":  "Robotics",
+        "title":  "dVRK - da Vinci Research Kit (Surgical Robotics Platform)",
+        "source":  "Johns Hopkins / WPI / Intuitive",
+        "buildType":  "Teleoperated Surgical Robotics",
+        "disclaimer":  "Academic Research Platform",
+        "summary":  "Open-source controllers, ROS packages, and kinematics libraries enabling university labs to develop autonomous surgical tasks.",
+        "url":  "https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki",
+        "tags":  [
+                     "SurgicalRobotics",
+                     "ROS",
+                     "Kinematics",
+                     "Teleoperation"
+                 ]
+    },
+    {
+        "id":  "prj-rob-2",
+        "category":  "Robotics",
+        "title":  "OpenExo - Open-Source Rehabilitation Exoskeleton Framework",
+        "source":  "Northern Arizona University",
+        "buildType":  "Wearable Assistive Robotics",
+        "disclaimer":  "Research Prototype",
+        "summary":  "Modular open-source mechanical actuators, torque controllers, and embedded firmware for ankle and knee rehabilitation exoskeletons.",
+        "url":  "https://openexo.org/documentation/",
+        "tags":  [
+                     "Exoskeleton",
+                     "Rehabilitation",
+                     "WearableRobotics",
+                     "Biomechatronics"
+                 ]
+    },
+    {
+        "id":  "prj-rob-3",
+        "category":  "Robotics",
+        "title":  "CHAI3D - Open-Source Haptics \u0026 Surgical Simulation Engine",
+        "source":  "Stanford / CHAI3D",
+        "buildType":  "Force-Feedback \u0026 Medical Haptics",
+        "disclaimer":  "Research Software \u0026 Hardware",
+        "summary":  "Multi-platform C++ framework for real-time haptic rendering, tissue deformation modeling, and robotic surgical training.",
+        "url":  "https://www.chai3d.org/download/doc",
+        "tags":  [
+                     "Haptics",
+                     "SurgicalSimulation",
+                     "ForceFeedback",
+                     "C++"
+                 ]
+    },
+    {
+        "id":  "prj-des-1",
+        "category":  "Design resources",
+        "title":  "U.S. FDA - Design Control Guidance for Medical Device Manufacturers",
+        "source":  "U.S. FDA CDRH",
+        "buildType":  "Design History File (DHF) \u0026 V\u0026V",
+        "disclaimer":  "Regulatory Design Guide",
+        "summary":  "Official waterfall design control framework covering user needs, design inputs/outputs, verification, validation, and design transfer.",
+        "url":  "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/design-control-guidance-medical-device-manufacturers",
+        "tags":  [
+                     "DesignControls",
+                     "DHF",
+                     "Verification",
+                     "Validation"
+                 ]
+    },
+    {
+        "id":  "prj-des-2",
+        "category":  "Design resources",
+        "title":  "Stanford Mussallem Center for Biodesign - Innovation Process",
+        "source":  "Stanford Biodesign",
+        "buildType":  "Needs-Driven MedTech Biodesign",
+        "disclaimer":  "Educational Framework",
+        "summary":  "Structured methodology for clinical needs finding, concept screening, IP strategy, and medical device prototyping.",
+        "url":  "https://biodesign.stanford.edu/programs/fellowships/innovation-fellowships.html",
+        "tags":  [
+                     "Biodesign",
+                     "NeedsFinding",
+                     "MedTechInnovation",
+                     "Prototyping"
+                 ]
+    },
+    {
+        "id":  "prj-des-3",
+        "category":  "Design resources",
+        "title":  "MatWeb - Medical-Grade Polymers \u0026 Biomaterials Property Index",
+        "source":  "MatWeb Material Data",
+        "buildType":  "Biocompatible Materials Selection",
+        "disclaimer":  "Engineering Material Reference",
+        "summary":  "Searchable datasheets for USP Class VI polymers, medical-grade titanium, PEEK, silicone elastomers, and sterilization compatibility.",
+        "url":  "https://https://matweb.com/search/PropertySearch.aspx",
+        "tags":  [
+                     "Biomaterials",
+                     "USPClassVI",
+                     "PEEK",
+                     "Titanium"
+                 ]
+    }
 ]

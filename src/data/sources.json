@@ -1,32 +1,32 @@
 [
-  {
-    "name": "FDA Medical Device Safety",
-    "url": "https://www.fda.gov/medical-devices",
-    "category": "Regulations & Standards",
-    "role": "Regulatory"
-  },
-  {
-    "name": "IEEE Spectrum - Biomedical",
-    "url": "https://ieee.org",
-    "category": "Biomedical Engineering News",
-    "role": "R&D"
-  },
-  {
-    "name": "PubMed - Biomedical Engineering",
-    "url": "",
-    "category": "Education & Research",
-    "role": "Academic"
-  },
-  {
-    "name": "ScienceDaily - Medical Devices",
-    "url": "https://sciencedaily.com",
-    "category": "Biomedical Engineering News",
-    "role": "R&D"
-  },
-  {
-    "name": "NIH News Releases",
-    "url": "",
-    "category": "Education & Research",
-    "role": "Academic"
-  }
+    {
+        "name":  "FDA Medical Device Safety",
+        "url":  "https://www.fda.gov/medical-devices/medical-device-safety",
+        "category":  "Regulations \u0026 Standards",
+        "role":  "Regulatory"
+    },
+    {
+        "name":  "IEEE Spectrum - Biomedical",
+        "url":  "https://spectrum.ieee.org/topic/biomedical/",
+        "category":  "Biomedical Engineering News",
+        "role":  "R\u0026D"
+    },
+    {
+        "name":  "PubMed - Biomedical Engineering",
+        "url":  "https://pubmed.ncbi.nlm.nih.gov/?term=biomedical+engineering",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic"
+    },
+    {
+        "name":  "ScienceDaily - Medical Devices",
+        "url":  "https://https://sciencedaily.com/news/matter_energy/medical_technology/",
+        "category":  "Biomedical Engineering News",
+        "role":  "R\u0026D"
+    },
+    {
+        "name":  "NIH News Releases",
+        "url":  "https://www.nih.gov/news-events/news-releases",
+        "category":  "Education \u0026 Research",
+        "role":  "Academic"
+    }
 ]

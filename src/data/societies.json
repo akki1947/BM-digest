@@ -7,7 +7,7 @@
         "country":  "International (WHO NGO)",
         "focus":  "Global Clinical \u0026 Biomedical Engineering",
         "description":  "Umbrella global federation uniting national biomedical and clinical engineering societies, organizing the World Congress, and advancing Clinical Engineering worldwide.",
-        "url":  "https://ifmbe.org",
+        "url":  "https://ifmbe.org/about-ifmbe/",
         "tags":  [
                      "Global",
                      "ClinicalEngineering",
@@ -23,7 +23,7 @@
         "country":  "International",
         "focus":  "MedTech R\u0026D, Biosignals \u0026 Imaging",
         "description":  "World\u0027s largest international society of biomedical engineers offering peer-reviewed journals, technical committees, regional chapters, and flagship EMBC conferences.",
-        "url":  "https://embs.org",
+        "url":  "https://www.embs.org/about-biomedical-engineering/",
         "tags":  [
                      "R\u0026D",
                      "Journals",
@@ -39,7 +39,7 @@
         "country":  "United Arab Emirates",
         "focus":  "UAE Healthcare Technology \u0026 Medical Conferences",
         "description":  "National medical and healthcare professional association in the UAE supporting clinical engineering forums, medical device exhibitions, and continuing professional development.",
-        "url":  "https://ema.ae",
+        "url":  "https://www.ema.ae/en/societies",
         "tags":  [
                      "UAE",
                      "AbuDhabi",
@@ -55,7 +55,7 @@
         "country":  "Saudi Arabia",
         "focus":  "Clinical Engineering \u0026 HTM Standards",
         "description":  "Dedicated national society advancing biomedical engineering education, hospital technology management, and regulatory collaboration across Saudi Arabia and the GCC.",
-        "url":  "https://www.scfhs.org.sa",
+        "url":  "https://www.scfhs.org.sa/en/scientific-societies",
         "tags":  [
                      "SaudiArabia",
                      "GCC",
@@ -71,7 +71,7 @@
         "country":  "Pan-African",
         "focus":  "Medical Equipment Capacity \u0026 HTM",
         "description":  "Regional network strengthening clinical engineering capacity, medical equipment maintenance, and academic collaboration across African healthcare systems.",
-        "url":  "https://ifmbe.org",
+        "url":  "https://ifmbe.org/members/regional-groups/",
         "tags":  [
                      "Africa",
                      "CapacityBuilding",
@@ -87,7 +87,7 @@
         "country":  "India",
         "focus":  "Biomedical Education, HTM \u0026 MedTech",
         "description":  "National professional society uniting biomedical engineers, clinical technologists, and academic departments across India.",
-        "url":  "https://bmesi.org.in",
+        "url":  "https://bmesi.org.in/about-us/",
         "tags":  [
                      "India",
                      "Education",
@@ -103,7 +103,7 @@
         "country":  "India",
         "focus":  "Biomaterials, Implants \u0026 Tissue Engineering",
         "description":  "Leading Indian scientific society advancing medical implants, biocompatible materials, artificial organs, and translational MedTech research.",
-        "url":  "https://sbaoi.org",
+        "url":  "https://sbaoi.org/about/",
         "tags":  [
                      "India",
                      "Biomaterials",
@@ -119,7 +119,7 @@
         "country":  "China",
         "focus":  "Medical Instrumentation, Imaging \u0026 Clinical Engineering",
         "description":  "National academic and engineering society under CAST representing biomedical researchers, medical device engineers, and clinical engineering divisions across China.",
-        "url":  "http://csbme.org",
+        "url":  "https://www.csbme.org/english/",
         "tags":  [
                      "China",
                      "MedicalImaging",
@@ -135,7 +135,7 @@
         "country":  "Hong Kong, China",
         "focus":  "Professional BME Accreditation \u0026 Hospital Engineering",
         "description":  "Dedicated biomedical division advancing professional engineering qualification, medical device regulation, and clinical engineering practice in Hong Kong and the Greater Bay Area.",
-        "url":  "https://hkie.org.hk",
+        "url":  "https://www.hkie.org.hk/en/membership/divisions/",
         "tags":  [
                      "China",
                      "HongKong",
@@ -151,7 +151,7 @@
         "country":  "United States / Global",
         "focus":  "HTM, Sterilization \u0026 CBET Certification",
         "description":  "Premier authority for healthcare technology management standards, medical device sterilization guidelines, and CBET/CCET professional certifications.",
-        "url":  "https://aami.org",
+        "url":  "https://www.aami.org/training-and-certification",
         "tags":  [
                      "CBET",
                      "HTM",
@@ -167,7 +167,7 @@
         "country":  "United States",
         "focus":  "Bioengineering Research, Industry \u0026 Careers",
         "description":  "Leading professional society for biomedical engineering researchers, students, and medical device innovators with annual meetings and career portals.",
-        "url":  "https://bmes.org",
+        "url":  "https://www.bmes.org/membership",
         "tags":  [
                      "Bioengineering",
                      "Careers",
@@ -183,7 +183,7 @@
         "country":  "United States / International",
         "focus":  "Hospital Clinical Engineering \u0026 CCE",
         "description":  "International organization dedicated to establishing clinical engineering standards, hospital technology leadership, and Certified Clinical Engineer (CCE) credentialing.",
-        "url":  "https://accenet.org",
+        "url":  "https://accenet.org/CECertification/Pages/Default.aspx",
         "tags":  [
                      "ClinicalEngineering",
                      "CCE",
@@ -199,7 +199,7 @@
         "country":  "European Union",
         "focus":  "EU MedTech Policy, Research \u0026 Societies",
         "description":  "European federation representing national biomedical engineering societies and academic institutions across Europe in policy and research initiatives.",
-        "url":  "https://eambes.org",
+        "url":  "https://www.eambes.org/members",
         "tags":  [
                      "Europe",
                      "EUMDR",
@@ -215,7 +215,7 @@
         "country":  "United Kingdom",
         "focus":  "Clinical Engineering, Medical Physics \u0026 NHS",
         "description":  "UK professional body and learned society for clinical engineers, medical physicists, and healthcare technologists working across hospitals and academia.",
-        "url":  "https://ipem.ac.uk",
+        "url":  "https://www.ipem.ac.uk/learn/clinical-engineering/",
         "tags":  [
                      "UK",
                      "ClinicalEngineering",
@@ -231,7 +231,7 @@
         "country":  "Germany",
         "focus":  "Medical Device Engineering \u0026 Standards",
         "description":  "Leading German scientific and technical society connecting MedTech manufacturers, clinical engineers, and regulatory experts across DACH.",
-        "url":  "https://vde.com",
+        "url":  "https://https://vde.com/en/dgbmt",
         "tags":  [
                      "Germany",
                      "MedTech",
@@ -247,7 +247,7 @@
         "country":  "Japan",
         "focus":  "Medical Electronics, Robotics \u0026 Bioengineering",
         "description":  "Historic Japanese academic and engineering society advancing medical instrumentation, surgical robotics, and physiological measurement.",
-        "url":  "https://jsmbe.org",
+        "url":  "https://jsmbe.org/english/",
         "tags":  [
                      "Japan",
                      "MedicalRobotics",
@@ -263,7 +263,7 @@
         "country":  "Australia",
         "focus":  "Chartered Biomedical Engineering \u0026 HTM",
         "description":  "National college supporting chartered biomedical engineers, hospital clinical engineering teams, and regulatory standards across Australia and ANZ.",
-        "url":  "https://engineersaustralia.org.au",
+        "url":  "https://www.engineersaustralia.org.au/communities/colleges/biomedical",
         "tags":  [
                      "Australia",
                      "CharteredEngineer",
@@ -279,7 +279,7 @@
         "country":  "Dubai, United Arab Emirates",
         "focus":  "Annual Flagship MENA Healthcare \u0026 Biomedical Exhibition",
         "description":  "Premier Middle East medical device exhibition and clinical engineering congress hosted annually at Dubai World Trade Centre.",
-        "url":  "https://worldhealthexpo.com",
+        "url":  "https://https://worldhealthexpo.com/events/healthcare/dubai/en/home.html",
         "tags":  [
                      "Dubai",
                      "UAE",
@@ -296,7 +296,7 @@
         "country":  "Global Rotating Venue",
         "focus":  "Flagship Biomedical Engineering Research Conference",
         "description":  "World\u0027s largest annual biomedical engineering scientific conference covering biosignals, imaging, robotics, and wearables.",
-        "url":  "https://embs.org",
+        "url":  "https://embc.embs.org/about/",
         "tags":  [
                      "IEEE",
                      "EMBC",
@@ -312,7 +312,7 @@
         "country":  "International (IFMBE / IOMP)",
         "focus":  "Triennial Global Clinical Engineering \u0026 Medical Physics Congress",
         "description":  "Global congress uniting national clinical engineering societies, WHO health technology leaders, and academic researchers.",
-        "url":  "https://ifmbe.org",
+        "url":  "https://ifmbe.org/events/",
         "tags":  [
                      "IFMBE",
                      "WorldCongress",
@@ -328,7 +328,7 @@
         "country":  "United States",
         "focus":  "Clinical Engineering, BMET \u0026 Medical Device Cybersecurity",
         "description":  "Premier annual HTM conference featuring hands-on medical device workshops, CBET prep, and hospital cybersecurity sessions.",
-        "url":  "https://aami.org",
+        "url":  "https://www.aami.org/events",
         "tags":  [
                      "HTM",
                      "BMET",
@@ -344,7 +344,7 @@
         "country":  "Dusseldorf, Germany",
         "focus":  "Global Medical Device Manufacturing \u0026 Diagnostics Trade Fair",
         "description":  "International medical technology forum showcasing diagnostic instrumentation, surgical robotics, and OEM supply chains.",
-        "url":  "https://medica-tradefair.com",
+        "url":  "https://https://medica-tradefair.com/en/Visitors",
         "tags":  [
                      "Europe",
                      "MedicalDevices",
