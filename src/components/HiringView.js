@@ -111,12 +111,12 @@ url: 'https://' + ['www', 'careers', 'philips', 'com'].join('.') + '/global/en'
 {
 name: 'Stryker Careers',
 role: 'Surgical Tech, Ortho & Neuro',
-url: 'https://' + ['careers', 'stryker', 'com'].join('.') + '/'
+url: 'https://' + ['careers', 'stryker', 'com'].join('.') + '/jobs/'
 },
 {
 name: 'Boston Scientific Careers',
 role: 'Interventional & Neuromodulation',
-url: 'https://' + ['jobs', 'bostonscientific', 'com'].join('.') + '/'
+url: 'https://' + ['jobs', 'bostonscientific', 'com'].join('.') + '/go/Engineering/4228200/'
 }
 ];
 const JOBS_STORAGE_KEY = 'biomedical_intel_jobs_swr_v9';
@@ -126,8 +126,15 @@ const now = Date.now();
 return list.filter((item) => {
 if (!item || !item.pubDate) return false;
 const ms = new Date(item.pubDate).getTime();
-return !Number.isNaN(ms) && now - ms <= MAX_AGE_MS;
+const age = now - ms; return !Number.isNaN(ms) && age >= -86400000 && age <= MAX_AGE_MS;
 });
+}
+function regionWeight(loc = '') {
+  const s = String(loc).toLowerCase();
+  if (/(abu dhabi|dubai|\buae\b|united arab emirates)/.test(s)) return 0;
+  if (/(\bgcc\b|saudi|riyadh|jeddah|qatar|doha|oman|kuwait|bahrain|mena)/.test(s)) return 1;
+  if (/(india|bengaluru|bangalore|hyderabad|mumbai|delhi|chennai|pune|kolkata|nabh)/.test(s)) return 2;
+  return 3;
 }
 export default function HiringView({ onBackHome }) {
 const [query, setQuery] = useState('');
@@ -213,13 +220,13 @@ const sorted = [...list];
 if (sortBy === 'newest') {
 sorted.sort((a, b) => new Date(b.pubDate || 0).getTime() - new Date(a.pubDate || 0).getTime());
 } else if (sortBy === 'junior_to_exec') {
-sorted.sort((a, b) => (ROLE_RANK[a.roleChip] || 5) - (ROLE_RANK[b.roleChip] || 5));
+sorted.sort((a, b) => (regionWeight(a.location) - regionWeight(b.location)) || ((ROLE_RANK[a.roleChip] || 5) - (ROLE_RANK[b.roleChip] || 5)));
 } else if (sortBy === 'exec_to_junior') {
 sorted.sort((a, b) => (ROLE_RANK[b.roleChip] || 5) - (ROLE_RANK[a.roleChip] || 5));
 } else if (trimmed) {
 sorted.sort((a, b) => (a._score ?? 1) - (b._score ?? 1));
 } else {
-sorted.sort((a, b) => (ROLE_RANK[a.roleChip] || 5) - (ROLE_RANK[b.roleChip] || 5));
+sorted.sort((a, b) => (regionWeight(a.location) - regionWeight(b.location)) || ((ROLE_RANK[a.roleChip] || 5) - (ROLE_RANK[b.roleChip] || 5)));
 }
 return sorted;
 }, [jobs, query, selectedRole, selectedOrgType, sortBy, fuse]);
@@ -382,8 +389,8 @@ onChange: (e) => setSortBy(e.target.value),
 className: 'bg-transparent text-xs font-semibold text-[#0B1E45] focus:outline-none'
 },
 h('option', { value: 'relevance' }, 'Sort: Keyword Relevance'),
-h('option', { value: 'junior_to_exec' }, 'Sort: Junior -> Executive'),
-h('option', { value: 'exec_to_junior' }, 'Sort: Executive -> Junior'),
+h('option', { value: 'junior_to_exec' }, 'Sort: Junior → Executive'),
+h('option', { value: 'exec_to_junior' }, 'Sort: Executive → Junior'),
 h('option', { value: 'newest' }, 'Sort: Most Recent')
 )
 )
@@ -521,7 +528,7 @@ h(
 { className: 'min-w-0 pr-2' },
 h(
 'div',
-{ className: 'text-xs font-bold text-[#0B1E45] group-hover:text-[#1E98B0] truncate' },
+{ className: 'text-xs font-bold text-[#0B1E45] group-hover:text-[#1E98B0]' },
 portal.name
 ),
 h('div', { className: 'text-[11px] text-slate-500 mt-0.5' }, portal.role)

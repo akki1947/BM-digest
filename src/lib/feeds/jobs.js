@@ -306,7 +306,7 @@ export function classifyCorporateRole(title, desc = '') {
   if (
     t.includes('regulatory') ||
     t.includes('quality') ||
-    t.includes('qa ') ||
+    /\bqa\b/.test(t) ||
     t.includes('qa/') ||
     t.includes('iso 13485') ||
     t.includes('iso 14971') ||
@@ -322,7 +322,7 @@ export function classifyCorporateRole(title, desc = '') {
     t.includes('clinical engineer') ||
     t.includes('hospital engineer') ||
     t.includes('biomedical engineer') ||
-    t.includes('htm ')
+    /\bhtm\b/.test(t)
   ) {
     return 'Biomedical / Clinical Eng';
   }
@@ -682,10 +682,7 @@ fetchRemoteOkRoles(),
 fetchArbeitnowRoles()
 ]);
 const todayIso = new Date().toISOString();
-const channels = VERIFIED_ROLE_BOARDS.map((b) => ({
-...b,
-pubDate: todayIso
-}));
+const channels = VERIFIED_ROLE_BOARDS.map((b) => ({ ...b, isChannel: true, pubDate: todayIso }));
 const streams = new Array(jobicy, remoteOk, arbeitnow, channels);
 const merged = new Array();
 const seen = new Set();
