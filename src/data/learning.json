@@ -109,7 +109,7 @@
     },
     {
         "id":  "ss-5",
-        "url":  "https://www.ecri.org/device-evaluation",
+        "url":  "https://home.ecri.org/pages/ecri-device-evaluation-lab-and-solutions",
         "source":  "ECRI Institute",
         "summary":  "Independent medical device safety evaluations, hazard alerts, and hospital technology management guidance.",
         "tag":  "HTM Safety",
@@ -118,7 +118,7 @@
     },
     {
         "id":  "ss-6",
-        "url":  "https://mohap.gov.ae/en/w/medical-products-and-pharmaceutical-industries",
+        "url":  "https://mohap.gov.ae/en/registered-medical-product-directory",
         "source":  "UAE Ministry of Health",
         "summary":  "Regulatory classification and market authorization guidelines for medical devices in the UAE.",
         "tag":  "UAE Regulatory",
@@ -190,7 +190,7 @@
     },
     {
         "id":  "et-4",
-        "url":  "https://www.flukebiomedical.com/resources/application-notes",
+        "url":  "https://www.flukebiomedical.com/knowledge-center/application-notes-white-papers",
         "source":  "Fluke Biomedical",
         "summary":  "Calibration workflows for defibrillator analyzers, ventilator testers, and IEC 60601/62353 safety testers.",
         "tag":  "Calibration \u0026 QA",
@@ -217,7 +217,7 @@
     },
     {
         "id":  "fc-3",
-        "url":  "https://openwho.org/courses",
+        "url":  "https://openwho.org/emergencymanagement",
         "source":  "World Health Organization",
         "summary":  "Free self-paced WHO courses on hospital oxygen systems, biomedical equipment management, and safety.",
         "tag":  "WHO Certification",

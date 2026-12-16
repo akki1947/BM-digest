@@ -7,8 +7,7 @@ import {
   Building2,
   ArrowUpRight,
   ExternalLink,
-  TrendingUp,
-  Layers
+  TrendingUp
 } from 'lucide-react';
 
 const h = React.createElement;
@@ -23,12 +22,36 @@ const GLOBAL_HUB_RANKINGS = [
 ];
 
 const MEDTECH_VC_PORTALS = [
-  { name: 'MedTech Innovator', role: 'Global Flagship MedTech Accelerator', url: 'https://medtechinnovator.org' },
-  { name: 'NIH SEED / SBIR', role: 'Non-Dilutive Biomedical Venture Grants', url: 'https://seed.nih.gov' },
-  { name: 'Y Combinator Bio', role: 'Seed & Early-Stage HealthTech', url: 'https://ycombinator.com' },
-  { name: 'SOSV IndieBio', role: 'DeepTech Life Sciences & Devices', url: 'https://indiebio.co' },
-  { name: 'Hub71 Abu Dhabi', role: 'MENA Global Tech & HealthTech Hub', url: 'https://www.hub71.com' },
-  { name: 'EIT Health Catapult', role: 'European MedTech Venture Network', url: 'https://eithealth.eu' }
+  {
+    name: 'MedTech Innovator',
+    role: 'Global Flagship MedTech Accelerator',
+    url: 'https://medtechinnovator.org'
+  },
+  {
+    name: 'NIH SEED / SBIR',
+    role: 'Non-Dilutive Biomedical Venture Grants',
+    url: 'https://nih.gov'
+  },
+  {
+    name: 'Y Combinator Healthcare',
+    role: 'Seed & Early-Stage HealthTech',
+    url: 'https://ycombinator.com'
+  },
+  {
+    name: 'SOSV NY & SF (formerly IndieBio)',
+    role: 'DeepTech Life Sciences & Devices',
+    url: 'https://sosv.com'
+  },
+  {
+    name: 'Hub71+ Life Sciences',
+    role: 'Abu Dhabi MedTech & Digital Health Hub',
+    url: 'https://hub71.com'
+  },
+  {
+    name: 'EIT Health Acceleration',
+    role: 'European MedTech Venture Network',
+    url: 'https://eithealth.eu'
+  }
 ];
 
 const STAGE_BADGES = {
@@ -113,12 +136,10 @@ export default function StartupHubView({ items = [] }) {
     'div',
     { className: 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start' },
 
-    // Main Editorial Column (8 Columns)
     h(
       'div',
       { className: 'lg:col-span-8 space-y-8' },
 
-      // Top 3 Executive KPI Cards
       h(
         'div',
         { className: 'grid grid-cols-1 sm:grid-cols-3 gap-5' },
@@ -160,85 +181,80 @@ export default function StartupHubView({ items = [] }) {
         )
       ),
 
-      // Filter Header & Pill Bar
       h(
         'div',
-        { className: 'space-y-4' },
-        h(
-          'div',
-          { className: 'flex flex-col sm:flex-row sm:items-center justify-between gap-2' },
-          h(
-            'div',
-            null,
-            h('h2', { className: 'text-lg sm:text-xl font-extrabold text-[#0B1E45] tracking-tight' }, 'Global Biomedical Venture Flow'),
-            h('p', { className: 'text-xs text-slate-500 mt-0.5' }, 'Curated medical device spinouts, commercial SBIR/STTR grants, and growth funding')
-          ),
-          h(
-            'span',
-            { className: 'self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-white border border-slate-200/90 text-[#0B1E45]' },
-            filtered.length + ' Ventures'
-          )
-        ),
-
-        h(
-          'div',
-          { className: 'flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap no-scrollbar' },
-          ...subChips.map((chip) => {
-            const active = subTrack === chip.id;
-            return h(
-              'button',
-              {
-                key: chip.id,
-                type: 'button',
-                onClick: () => setSubTrack(chip.id),
-                className:
-                  'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ' +
-                  (active
-                    ? 'bg-[#0B1E45] text-white border-[#0B1E45] shadow-xs'
-                    : 'bg-white text-slate-600 border-slate-200/90 hover:border-[#1E98B0] hover:text-[#0B1E45]')
-              },
-              h('span', null, chip.label),
-              h(
-                'span',
-                {
-                  className:
-                    'text-[11px] font-bold px-1.5 py-0.2 rounded-full ' +
-                    (active ? 'bg-white/15 text-[#4FD1E8]' : 'bg-slate-100 text-slate-500')
-                },
-                chip.count
-              )
-            );
-          })
-        )
-      ),
-
-      // Featured Surging Ventures (Spacious 2x2 Grid)
-      featuredVentures.length > 0
-        ? h(
-            'div',
-            { className: 'space-y-4' },
-            h(
-              'div',
-              { className: 'flex items-center justify-between' },
-              h(
-                'div',
-                { className: 'flex items-center gap-2' },
-                h(Flame, { className: 'h-4 w-4 text-[#1E98B0]' }),
-                h('h3', { className: 'text-xs font-bold uppercase tracking-wider text-slate-500' }, 'Highlighted MedTech Ventures')
-              ),
-              h('span', { className: 'text-xs text-slate-400' }, 'Top ' + featuredVentures.length + ' featured')
-            ),
-
-            h(
-              'div',
-              { className: 'grid grid-cols-1 md:grid-cols-2 gap-5' },
-              ...featuredVentures.map((item, i) => {
-                const badge = STAGE_BADGES[item._track] || STAGE_BADGES.seed;
-                return h(
-                  'a',
-                  {
-                    key: item.id || i,
-                    href: item.link,
+{ className: 'space-y-4' },
+h(
+'div',
+{ className: 'flex flex-col sm:flex-row sm:items-center justify-between gap-2' },
+h(
+'div',
+null,
+h('h2', { className: 'text-lg sm:text-xl font-extrabold text-[#0B1E45] tracking-tight' }, 'Global Biomedical Venture Flow'),
+h('p', { className: 'text-xs text-slate-500 mt-0.5' }, 'Curated medical device spinouts, commercial SBIR/STTR grants, and growth funding')
+),
+h(
+'span',
+{ className: 'self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-white border border-slate-200/90 text-[#0B1E45]' },
+filtered.length + ' Ventures'
+)
+),
+h(
+'div',
+{ className: 'flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap no-scrollbar' },
+...subChips.map((chip) => {
+const active = subTrack === chip.id;
+return h(
+'button',
+{
+key: chip.id,
+type: 'button',
+onClick: () => setSubTrack(chip.id),
+className:
+'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ' +
+(active
+? 'bg-[#0B1E45] text-white border-[#0B1E45] shadow-xs'
+: 'bg-white text-slate-600 border-slate-200/90 hover:border-[#1E98B0] hover:text-[#0B1E45]')
+},
+h('span', null, chip.label),
+h(
+'span',
+{
+className:
+'text-[11px] font-bold px-1.5 py-0.2 rounded-full ' +
+(active ? 'bg-white/15 text-[#4FD1E8]' : 'bg-slate-100 text-slate-500')
+},
+chip.count
+)
+);
+})
+)
+),
+featuredVentures.length > 0
+? h(
+'div',
+{ className: 'space-y-4' },
+h(
+'div',
+{ className: 'flex items-center justify-between' },
+h(
+'div',
+{ className: 'flex items-center gap-2' },
+h(Flame, { className: 'h-4 w-4 text-[#1E98B0]' }),
+h('h3', { className: 'text-xs font-bold uppercase tracking-wider text-slate-500' }, 'Highlighted MedTech Ventures')
+),
+h('span', { className: 'text-xs text-slate-400' }, 'Top ' + featuredVentures.length + ' featured')
+),
+h(
+'div',
+{ className: 'grid grid-cols-1 md:grid-cols-2 gap-5' },
+...featuredVentures.map((item, i) => {
+const badge = STAGE_BADGES[item._track] || STAGE_BADGES.seed;
+return h(
+'a',
+{
+key: item.id || i,
+href: item.link,
 target: '_blank',
 rel: 'noopener noreferrer',
 className:
@@ -261,22 +277,22 @@ item.pubDate
 ),
 h(
 'h4',
-{ className: 'text-[15px] font-bold text-[#0B1E45] group-hover:text-[#1E98B0] leading-snug line-clamp-2 transition-colors' },
+{ className: 'text-[15px] font-bold text-[#0B1E45] group-hover:text-[#1E98B0] leading-snug transition-colors' },
 item.title
 ),
 h(
 'p',
-{ className: 'text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed' },
+{ className: 'text-xs text-slate-500 mt-2.5 leading-relaxed' },
 item.summary
 )
 ),
 h(
 'div',
-{ className: 'flex items-center justify-between pt-4 mt-5 border-t border-slate-100' },
-h('span', { className: 'text-xs font-semibold text-slate-600 truncate max-w-[200px]' }, item.sourceName),
+{ className: 'flex items-center justify-between gap-3 pt-4 mt-5 border-t border-slate-100' },
+h('span', { className: 'text-xs font-semibold text-slate-600' }, item.sourceName),
 h(
 'span',
-{ className: 'inline-flex items-center gap-1 text-xs font-bold text-[#1E98B0] group-hover:text-[#0B1E45]' },
+{ className: 'inline-flex items-center gap-1 text-xs font-bold text-[#1E98B0] group-hover:text-[#0B1E45] shrink-0' },
 'Explore',
 h(ArrowUpRight, { className: 'h-3.5 w-3.5' })
 )
@@ -286,7 +302,6 @@ h(ArrowUpRight, { className: 'h-3.5 w-3.5' })
 )
 )
 : null,
-// Clean Deal Flow Feed List
 dealStream.length > 0
 ? h(
 'div',
@@ -346,11 +361,9 @@ h(ArrowUpRight, { className: 'h-3.5 w-3.5' })
 )
 : null
 ),
-// Right-Rail Sidebar (4 Columns)
 h(
 'aside',
 { className: 'lg:col-span-4 space-y-6' },
-// Global MedTech Hub Rankings
 h(
 'div',
 { className: 'bg-white border border-slate-200/85 rounded-2xl p-6 shadow-2xs' },
@@ -379,7 +392,7 @@ h(
 'div',
 { className: 'flex items-baseline gap-2 min-w-0' },
 h('span', { className: 'font-mono text-[11px] font-bold text-slate-400' }, hub.rank),
-h('span', { className: 'text-xs font-bold text-[#0B1E45] truncate' }, hub.region)
+h('span', { className: 'text-xs font-bold text-[#0B1E45]' }, hub.region)
 ),
 h('span', { className: 'text-xs font-extrabold text-[#1E98B0] shrink-0' }, hub.count)
 ),
@@ -397,7 +410,6 @@ h('span', { className: 'text-[11px] text-slate-400 shrink-0' }, hub.sub)
 )
 )
 ),
-// Global MedTech VC & Accelerators
 h(
 'div',
 { className: 'bg-white border border-slate-200/85 rounded-2xl p-6 shadow-2xs' },

@@ -1,14 +1,18 @@
 # Biomedical Intel
 
-**One Platform. Global Knowledge. Exclusive Focus on Biomedical Engineering.**
+Clinical engineering, medical device standards, open-source biomedical software, research projects, regulatory policy, and MENA/India hiring intelligence portal.
 
-## Milestones
-* **Phase 0:** Local workspace and GitHub repository setup.
-* **Phase 1:** Kliniko-themed Next.js portal, feeds, and Policy page.
-* **Phase 2:** Modular architecture, Societies page, live clock, and genuine organic visitor counter.
-* **Phase 3 & 5 (Consolidated):** Unified Learning & Engineering Resources hub with 7 specialized tracks (Technical documents, Research Paper, Standards and safety, Biomedical Datasets, Engineering tools, Free Courses, and Medical Equipment & OEM Service Portals) and 31 verified sub-page deep-links.
-* **Phase 4 (Redesigned):** Biomedical Software & Engineering Stack workbench (Cards & Matrix views) across 8 domains with an interactive BME Stack Topology hero diagram and verified documentation links.
-* **Phase 6:** Projects, Innovation & Design page across 8 tracks.
-* **Phase 7:** Modular multi-source cloud-safe feed engine (with PubMed MedTech & Devices backfill), InteractiveRightRail (Live Biosignal & ECG Oscilloscope Lab, Daily BME & CBET Quiz), 2-tier un-truncated editorial feed cards across 5 focused pillars (Spotlight, News, Startups, Inventions, AI & Robotics), and Global Biomedical Startups Hub.
-* **Phase 8:** Strict 60-day Biomedical & Clinical Engineering Hiring Hub (/api/jobs, src/lib/feeds/jobs.js, HiringView.js) with Junior-to-Executive corporate role chips, anti-leakage title filtering, organization type filters, keyword sorting, and global job sources weighted toward India and the Middle East (UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain).
-* **Phase 9:** Interactive Biomedical Tools & Utilities workbench (9 BME/HTM & Biohazard Sterilization calculators, 4 clinical & decontamination templates, and 7 quick reference tables).
+## Core Modules
+- **Home**: Aggregated biomedical engineering and clinical technology news stream.
+- **Software**: Open-source medical imaging, simulation, and clinical engineering software catalog.
+- **Learning**: 7-track structured learning hub (`src/data/learning.json`).
+- **Projects**: Open hardware, research, and biomedical engineering builds (`src/data/projects.json`).
+- **Tools**: Clinical engineering calculators, decontamination templates, and reference tables.
+- **Hiring**: 60-day biomedical engineering roles weighted toward UAE/GCC (MOHAP, DOH, DHA, CBAHI) and India (NABH).
+- **Societies**: Global and regional biomedical engineering societies (`src/data/societies.json`).
+- **Policy**: Regulatory frameworks including IEC 60601, IEC 62353, ISO 13485, ISO 14971, IEC 62304, FDA 524B/CDRH, EU MDR 2017/745, DICOMweb, HL7 v2, HL7 FHIR R4/R5, and WHO guidance.
+
+## Release Notes
+- Replaced broken `404` URLs in `src/data/learning.json` and fixed the nested protocol in `src/data/projects.json`.
+- Removed the legacy `src/data/directory.json` import from `src/app/page.js`.
+- Updated venture links, SOSV NY & SF naming, and label wrapping in `src/components/StartupHubView.js`.
