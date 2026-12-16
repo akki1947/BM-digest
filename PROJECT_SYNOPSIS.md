@@ -56,3 +56,7 @@
 * Redefined HiringView.js role chips from Junior to Executive (Intern / Graduate, Technician / BMET, Biomedical / Clinical Eng, Field Service & Apps, R&D & Product Eng, QA / RA & Clinical, Manager / Lead, Director / Executive) with keyword sorting and organization type filters.
 * Removed on-page keyword pill declarations, enforced a strict 60-day maximum job age, eliminated non-BME and research-grant leakage, and prioritized Intern/Graduate classification before Manager/Lead.
 * Expanded job boards and hospital/OEM career portals with dedicated India (Naukri, LinkedIn India, Foundit, Apollo, Manipal, Fortis) and Middle East (Bayt, Naukrigulf, GulfTalent, LinkedIn MENA, KFSHRC, Hamad Medical Corp) plus UK and APAC coverage.
+
+## 11. Software Stack Workbench Redesign & Feed Gap Fixes (2026-12-16 10:15 GST)
+* Redesigned SoftwareView.js with a single-line hero heading, an enlarged interactive BME Stack Topology SVG diagram (L1 Hardware & CAD -> L2A ECG/EEG & L2B DICOM/PACS -> L3 AI & FEA -> L4 HL7/FHIR), underline domain tabs, and Cards/Matrix toggle backed by 16 verified documentation links in src/data/software.json.
+* Added NCBI PubMed backfill for empty MedTech & Devices (News) streams in src/app/api/feed/route.js, stripped unused Safety & Recalls items, updated the Hospital Clinical / HTM card text, removed the Choose Your Engineering Track section from HomeView.js, and replaced the static 15,420 SSR fallback in VisitorCounter.js.

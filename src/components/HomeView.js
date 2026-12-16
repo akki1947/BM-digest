@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Fuse from 'fuse.js';
 import EchoTelemetryCard from './EchoTelemetryCard';
 import StartupHubView from './StartupHubView';
-import { PersonaQuickBar, InteractiveRightRail } from './EngagementHub';
+import { InteractiveRightRail } from './EngagementHub';
 import {
   Flame,
   Activity,
@@ -170,7 +170,6 @@ export default function HomeView({ items = [], headerQuery = '', onClearHeaderQu
       'div',
       { className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8' },
 
-      h(PersonaQuickBar, { onSelectNav: onSelectNav, onSelectChip: setActiveChipId }),
 
       // Status Bar
       h(

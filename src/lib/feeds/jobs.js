@@ -442,8 +442,8 @@ u1.searchParams.set('page', '1');
 const u2 = new URL('/api/job-board-api', 'https://' + host);
 u2.searchParams.set('page', '2');
 const [r1, r2] = await Promise.all([
-fetchWithTimeout(u1.toString(), { next: { revalidate: 600 } }, 5000),
-fetchWithTimeout(u2.toString(), { next: { revalidate: 600 } }, 5000)
+fetchWithTimeout(u1.toString(), { cache: 'no-store' }, 5000),
+fetchWithTimeout(u2.toString(), { cache: 'no-store' }, 5000)
 ]);
 const d1 = r1.ok ? await r1.json() : { data: new Array() };
 const d2 = r2.ok ? await r2.json() : { data: new Array() };

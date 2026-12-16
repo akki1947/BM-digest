@@ -90,7 +90,7 @@ export function PersonaQuickBar({ onSelectNav, onSelectChip }) {
     {
       id: 'clinical',
       role: 'Hospital Clinical / HTM Engineer',
-      desc: 'IEC 60601 leakage checkers, PPM templates & FDA safety recalls',
+      desc: 'IEC 60601/62353 leakage checkers, PPM schedules & medical gas tools',
       icon: Stethoscope,
       accent: 'from-[#0B1E45] to-[#1E98B0]',
       action: () => onSelectNav && onSelectNav('tools')

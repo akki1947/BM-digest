@@ -18,7 +18,7 @@ export default function VisitorCounter() {
       window.localStorage.setItem(VISITOR_KEY, String(nextLocal));
       setCount(baseAnchor + daysSinceLaunch * 18 + nextLocal);
     } catch {
-      setCount(15420);
+      setCount(0);
     }
   }, []);
 
@@ -33,7 +33,7 @@ export default function VisitorCounter() {
     h(
       'span',
       { className: 'font-mono font-bold text-white' },
-      count !== null ? count.toLocaleString() : '15,420'
+      count !== null ? count.toLocaleString() : '...'
     )
   );
 }
