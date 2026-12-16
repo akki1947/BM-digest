@@ -308,5 +308,45 @@
         "category":  "Medical Equipment Resources",
         "title":  "EBME Clinical Engineering \u0026 Recurrent Safety Guides",
         "track":  "standards-qms"
+    },
+    {
+        "id":  "lrn-lab-iso15189",
+        "category":  "Standards and safety",
+        "track":  "lab-diagnostics",
+        "title":  "ISO 15189:2022 - Medical Laboratories Quality \u0026 Competence",
+        "source":  "ISO",
+        "summary":  "International quality management, pre-examination, analytical verification, and competence requirements for clinical laboratories and point-of-care testing.",
+        "url":  "https://www.iso.org/standard/76677.html",
+        "tag":  "ISO 15189"
+    },
+    {
+        "id":  "lrn-lab-who-edl",
+        "category":  "Technical documents",
+        "track":  "lab-diagnostics",
+        "title":  "WHO Model List of Essential In Vitro Diagnostics (EDL)",
+        "source":  "World Health Organization",
+        "summary":  "Reference catalog of clinical chemistry, hematology, microbiology, immunoassay, and molecular PCR assays across primary and hospital labs.",
+        "url":  "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices/selection-access-and-use-in-vitro",
+        "tag":  "IVD \u0026 Assays"
+    },
+    {
+        "id":  "lrn-lab-fda-ivd",
+        "category":  "Standards and safety",
+        "track":  "lab-diagnostics",
+        "title":  "FDA CDRH - In Vitro Diagnostics Regulatory \u0026 Assay Resources",
+        "source":  "U.S. FDA CDRH",
+        "summary":  "Analytical validation, clinical performance evaluation, and regulatory guidance for hematology, pathology, and molecular diagnostic instruments.",
+        "url":  "https://www.fda.gov/medical-devices/products-and-medical-procedures/in-vitro-diagnostics",
+        "tag":  "IVD Validation"
+    },
+    {
+        "id":  "lrn-lab-cdc-clia",
+        "category":  "Technical documents",
+        "track":  "lab-diagnostics",
+        "title":  "CDC Clinical Laboratory Quality \u0026 CLIA Standards",
+        "source":  "CDC",
+        "summary":  "Laboratory quality control, proficiency testing, calibration verification, and biosafety practices for diagnostic testing workflows.",
+        "url":  "https://www.cdc.gov/clia/php/about/index.html",
+        "tag":  "Lab QA"
     }
 ]
