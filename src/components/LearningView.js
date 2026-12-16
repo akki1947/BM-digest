@@ -8,107 +8,113 @@ import {
   Wrench,
   PlayCircle,
   Stethoscope,
+  Microscope,
   ArrowLeft,
   ArrowRight,
   ExternalLink,
   GraduationCap,
   ChevronRight
 } from 'lucide-react';
+import {
+  LEARNING_TRACKS,
+  classifyLearningItem,
+  resolveCuratedTrack
+} from '@/lib/feeds/learningFeeds';
+import LearningFeedPanel from '@/components/LearningFeedPanel';
 
 const h = React.createElement;
 
-const SUBCATEGORIES = [
-  {
-    id: 'Technical documents',
-    num: '01',
-    title: 'Technical documents',
-    desc: 'Clinical service notes, device manuals, and lifecycle maintenance specifications.',
-    icon: FileText
-  },
-  {
-    id: 'Research Paper',
-    num: '02',
-    title: 'Research Paper',
-    desc: 'Open-access biomedical engineering studies, journals, and clinical trials.',
-    icon: BookOpen
-  },
-  {
-    id: 'Standards and safety',
-    num: '03',
-    title: 'Standards and safety',
-    desc: 'IEC 60601 electrical safety, ISO 13485 quality systems, and risk compliance.',
-    icon: ShieldCheck
-  },
-  {
-    id: 'Engineering tools',
-    num: '04',
-    title: 'Engineering tools',
-    desc: 'Biosignal analysis toolkits, open CAD libraries, and calibration utilities.',
-    icon: Wrench
-  },
-  {
-    id: 'Free Courses',
-    num: '05',
-    title: 'Free Courses',
-    desc: 'Free university lectures, FDA regulatory training modules, and WHO courses.',
-    icon: PlayCircle
-  },
-  {
-    id: 'Medical Equipment Resources',
-    num: '06',
-    title: 'Medical Equipment Resources',
-    desc: 'Technical specs, preventive maintenance guides, and clinical equipment demonstrations.',
-    icon: Stethoscope
-  }
-];
+const TRACK_ICONS = {
+  'foundations': BookOpen,
+  'clinical-htm': Stethoscope,
+  'imaging-signals': Wrench,
+  'standards-qms': ShieldCheck,
+  'lab-diagnostics': Microscope,
+  'research-methods': FileText,
+  'career-certs': PlayCircle
+};
 
 export default function LearningView({ items = [], liveResearch = [], onBackHome }) {
-  const [activeChild, setActiveChild] = useState(null);
+  const [activeTrackId, setActiveTrackId] = useState(null);
   const [subTagFilter, setSubTagFilter] = useState('All');
 
   const allLearningItems = useMemo(() => {
-    const mappedLive = liveResearch.map((r) => ({
-      id: r.id,
-      category: 'Research Paper',
-      title: r.title,
-      source: r.sourceName || 'NIH PubMed',
-      summary: r.summary,
-      url: r.link,
-      tag: 'Live Research Study'
-    }));
-    return [...items, ...mappedLive];
+    const curated = [];
+    for (const item of Array.isArray(items) ? items : []) {
+      const trackId = resolveCuratedTrack(item);
+      if (!trackId) continue;
+      curated.push({
+        id: item.id || item.url,
+        trackId: trackId,
+        title: item.title,
+        source: item.source || 'Curated Reference',
+        summary: item.summary || '',
+        url: item.url || '',
+        tag: item.tag || 'Curated Guide'
+      });
+    }
+
+    const mappedLive = [];
+    for (const r of Array.isArray(liveResearch) ? liveResearch : []) {
+      const candidate = {
+        title: r.title,
+        summary: r.summary,
+        url: r.link || r.url
+      };
+      const trackId = classifyLearningItem(candidate);
+      if (!trackId) continue;
+      mappedLive.push({
+        id: r.id || candidate.url,
+        trackId: trackId,
+        title: r.title,
+        source: r.sourceName || 'Verified Feed',
+        summary: r.summary || '',
+        url: candidate.url || '',
+        tag: 'Live Feed'
+      });
+    }
+
+    const seen = new Set();
+    const combined = [];
+    for (const entry of [...curated, ...mappedLive]) {
+      const key = String(entry.url || entry.id).trim();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      combined.push(entry);
+    }
+    return combined;
   }, [items, liveResearch]);
 
   const selectedMeta = useMemo(
-    () => SUBCATEGORIES.find((c) => c.id === activeChild) || null,
-    [activeChild]
+    () => LEARNING_TRACKS.find((t) => t.id === activeTrackId) || null,
+    [activeTrackId]
   );
 
   const childItems = useMemo(() => {
-    if (!activeChild) return [];
-    const base = allLearningItems.filter((i) => i.category === activeChild);
+    if (!activeTrackId) return [];
+    const base = allLearningItems.filter((i) => i.trackId === activeTrackId);
     if (subTagFilter === 'All') return base;
     return base.filter((i) => i.tag === subTagFilter);
-  }, [activeChild, subTagFilter, allLearningItems]);
+  }, [activeTrackId, subTagFilter, allLearningItems]);
 
   const childTags = useMemo(() => {
-    if (!activeChild) return [];
-    const base = allLearningItems.filter((i) => i.category === activeChild);
+    if (!activeTrackId) return [];
+    const base = allLearningItems.filter((i) => i.trackId === activeTrackId);
     const unique = Array.from(new Set(base.map((i) => i.tag).filter(Boolean)));
     return unique.length > 1 ? ['All', ...unique] : [];
-  }, [activeChild, allLearningItems]);
+  }, [activeTrackId, allLearningItems]);
 
   const renderFooterChip = () =>
     h(
       'div',
       { className: 'mt-10 pt-6 border-t border-slate-200/80 flex flex-wrap justify-center gap-3' },
-      activeChild
+      activeTrackId
         ? h(
             'button',
             {
               type: 'button',
               onClick: () => {
-                setActiveChild(null);
+                setActiveTrackId(null);
                 setSubTagFilter('All');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               },
@@ -124,7 +130,7 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
         {
           type: 'button',
           onClick: () => {
-            setActiveChild(null);
+            setActiveTrackId(null);
             setSubTagFilter('All');
             if (onBackHome) onBackHome();
           },
@@ -137,7 +143,7 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
     );
 
   if (selectedMeta) {
-    const ChildIcon = selectedMeta.icon;
+    const ChildIcon = TRACK_ICONS[selectedMeta.id] || BookOpen;
     return h(
       'div',
       { className: 'flex-1 flex flex-col bg-[#F4F8FA]' },
@@ -155,7 +161,7 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
               {
                 type: 'button',
                 onClick: () => {
-                  setActiveChild(null);
+                  setActiveTrackId(null);
                   setSubTagFilter('All');
                 },
                 className: 'text-[#1E98B0] hover:underline cursor-pointer'
@@ -163,14 +169,14 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
               'Learning'
             ),
             h(ChevronRight, { className: 'h-3.5 w-3.5' }),
-            h('span', { className: 'text-[#0B1E45]' }, selectedMeta.title)
+            h('span', { className: 'text-[#0B1E45]' }, selectedMeta.label)
           ),
           h(
             'div',
             { className: 'flex items-center gap-3' },
             h(
               'div',
-              { className: 'h-11 w-11 rounded-xl bg-[#E8F4F7] flex items-center justify-center' },
+              { className: 'h-11 w-11 rounded-xl bg-[#E8F4F7] flex items-center justify-center shrink-0' },
               h(ChildIcon, { className: 'h-5 w-5 text-[#1E98B0]' })
             ),
             h(
@@ -178,8 +184,8 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
               null,
               h(
                 'h1',
-                { className: 'text-2xl sm:text-3xl font-extrabold text-[#0B1E45]' },
-                selectedMeta.title
+                { className: 'text-2xl sm:text-3xl font-extrabold text-[#0B1E45] whitespace-nowrap' },
+                selectedMeta.label
               ),
               h('p', { className: 'text-xs sm:text-sm text-slate-600 mt-0.5' }, selectedMeta.desc)
             )
@@ -217,7 +223,9 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
           { className: 'grid grid-cols-1 md:grid-cols-2 gap-6' },
           ...childItems.map((item) => {
             const hrefUrl =
-              item.url && item.url.startsWith('http') ? item.url : 'https://' + item.url;
+              item.url && item.url.startsWith('https://')
+                ? item.url
+                : 'https://' + String(item.url || '').replace(/^https?:\/\//i, '');
             return h(
               'article',
               {
@@ -250,7 +258,7 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
                 ),
                 h(
                   'h2',
-                  { className: 'text-lg font-bold text-[#0B1E45] mb-2' },
+                  { className: 'text-lg font-bold text-[#0B1E45] leading-snug mb-2' },
                   item.title
                 ),
                 h('p', { className: 'text-sm text-slate-600 leading-relaxed mb-4' }, item.summary)
@@ -287,9 +295,9 @@ export default function LearningView({ items = [], liveResearch = [], onBackHome
       { className: 'bg-white border-b border-slate-200/90 py-8 sm:py-10' },
       h(
         'div',
-        { className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' },
-        h(
-          'div',
+{ className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' },
+h(
+'div',
 {
 className:
 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8F4F7] text-[#0E3A47] text-xs font-bold uppercase tracking-wider mb-3'
@@ -299,32 +307,32 @@ h('span', null, 'Biomedical Knowledge Hub')
 ),
 h(
 'h1',
-{ className: 'text-2xl sm:text-4xl font-extrabold text-[#0B1E45] tracking-tight' },
+{ className: 'text-2xl sm:text-4xl font-extrabold text-[#0B1E45] tracking-tight whitespace-nowrap' },
 'Learning & Engineering Resources'
 ),
 h(
 'p',
 { className: 'text-sm sm:text-base text-slate-600 mt-2 max-w-2xl' },
-'Select a specialized learning track below to open its dedicated resource section.'
+'Structured reference tracks and strictly filtered live feeds for students, BMET technicians, clinical engineers, and researchers.'
 )
 )
 ),
 h(
 'div',
-{ className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-9' },
+{ className: 'max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-9 space-y-10' },
 h(
 'div',
 { className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' },
-...SUBCATEGORIES.map((sub) => {
-const SubIcon = sub.icon;
-const count = allLearningItems.filter((i) => i.category === sub.id).length;
+...LEARNING_TRACKS.map((sub) => {
+const SubIcon = TRACK_ICONS[sub.id] || BookOpen;
+const count = allLearningItems.filter((i) => i.trackId === sub.id).length;
 return h(
 'button',
 {
 key: sub.id,
 type: 'button',
 onClick: () => {
-setActiveChild(sub.id);
+setActiveTrackId(sub.id);
 setSubTagFilter('All');
 window.scrollTo({ top: 0, behavior: 'smooth' });
 },
@@ -353,7 +361,7 @@ h(
 className:
 'text-xs font-extrabold px-3 py-1 rounded-full bg-[#F4F8FA] text-[#0B1E45]'
 },
-sub.num + ' • ' + count + ' Items'
+sub.num + ' · ' + count + ' Items'
 )
 ),
 h(
@@ -362,7 +370,7 @@ h(
 className:
 'text-lg sm:text-xl font-bold text-[#0B1E45] group-hover:text-[#1E98B0] transition-colors mb-2'
 },
-sub.title
+sub.label
 ),
 h('p', { className: 'text-sm text-slate-600 leading-relaxed mb-5' }, sub.desc)
 ),
@@ -372,7 +380,7 @@ h(
 className:
 'pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#1E98B0]'
 },
-h('span', null, 'Explore ' + sub.title),
+h('span', null, 'Explore ' + sub.label),
 h(ArrowRight, {
 className: 'h-4 w-4 group-hover:translate-x-1 transition-transform'
 })
@@ -380,6 +388,7 @@ className: 'h-4 w-4 group-hover:translate-x-1 transition-transform'
 );
 })
 ),
+h(LearningFeedPanel),
 renderFooterChip()
 )
 );
