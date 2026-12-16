@@ -263,10 +263,10 @@ export default function ProjectsView({ items = [], onBackHome }) {
                       'span',
                       {
                         className:
-                          'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#E8F4F7] text-[#0E3A47] truncate max-w-[65%]'
+                          'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#E8F4F7] text-[#0E3A47] max-w-[65%]'
                       },
 h(CardIcon, { className: 'h-3.5 w-3.5 text-[#1E98B0] shrink-0' }),
-h('span', { className: 'truncate' }, item.source)
+h('span', { className: '' }, item.source)
 ),
 h(
 'span',
@@ -332,7 +332,7 @@ className:
 },
 h(
 'span',
-{ className: 'text-xs font-medium text-slate-400 truncate' },
+{ className: 'text-xs font-medium text-slate-400' },
 item.category
 ),
 h(

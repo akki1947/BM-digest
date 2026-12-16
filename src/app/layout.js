@@ -4,7 +4,7 @@ import './globals.css';
 const h = React.createElement;
 
 export const metadata = {
-  metadataBase: new URL('https://vercel.app'),
+  metadataBase: new URL('https://biomedicalintel.vercel.app/home'),
   manifest: '/manifest.json',
   title: {
     default: 'Biomedical Intel | Global Biomedical Engineering Intelligence & Directory',
@@ -25,7 +25,7 @@ export const metadata = {
     title: 'Biomedical Intel | Global Biomedical Engineering Intelligence',
     description:
       'One Platform. Global Knowledge. Live MedTech news, safety alerts, clinical engineering manuals, free software, datasets, and global societies.',
-    url: 'https://vercel.app',
+    url: 'https://biomedicalintel.vercel.app/home',
     siteName: 'Biomedical Intel',
     locale: 'en_US',
     type: 'website'

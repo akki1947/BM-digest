@@ -118,7 +118,7 @@ export default function PortalWorkspace({
           ),
           h(
             'div',
-            { className: 'truncate' },
+            { className: '' },
             h(
               'div',
               { className: 'text-lg sm:text-xl font-extrabold tracking-tight leading-none' },
@@ -127,7 +127,7 @@ export default function PortalWorkspace({
             ),
             h(
               'p',
-              { className: 'hidden sm:block text-[10px] text-slate-200 mt-1 truncate' },
+              { className: 'hidden sm:block text-[10px] text-slate-200 mt-1' },
               'One Platform. Global Knowledge.'
             )
           )

@@ -243,7 +243,7 @@ key: k,
 type: 'button',
 onClick: () => setEcgMode(k),
 className:
-'py-1.5 px-2 rounded-lg text-[10px] font-bold border transition cursor-pointer truncate ' +
+'py-1.5 px-2 rounded-lg text-[10px] font-bold border transition cursor-pointer ' +
 (active
 ? 'bg-[#0B1E45] text-white border-[#0B1E45]'
 : 'bg-[#F4F8FA] text-slate-600 border-slate-200 hover:border-[#1E98B0]')

@@ -65,7 +65,7 @@ h(
 { className: 'flex items-center gap-1 text-[10px] font-bold tracking-wider text-[#5CE1E6]' },
 h('span', null, shortDate),
 h('span', { className: 'text-white/40' }, '•'),
-h('span', { className: 'truncate max-w-[68px]' }, zoneLabel)
+h('span', { className: ' max-w-[68px]' }, zoneLabel)
 ),
 h(
 'span',

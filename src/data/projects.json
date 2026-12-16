@@ -146,7 +146,7 @@
         "buildType":  "Peer-Reviewed Hardware Papers",
         "disclaimer":  "Peer-Reviewed Research",
         "summary":  "Open-access journal publishing reproducible biomedical lab instruments, microfluidic pumps, and imaging rigs with full build files.",
-        "url":  "https://https://sciencedirect.com/journal/hardwarex",
+        "url":  "https://sciencedirect.com/journal/hardwarex",
         "tags":  [
                      "HardwareX",
                      "Reproducible",
@@ -241,7 +241,7 @@
         "buildType":  "Biopotential Amplifier Boards",
         "disclaimer":  "Research / Educational Hardware",
         "summary":  "Open hardware schematics, ADS1299 analog front-end designs, and firmware for multi-channel brain and muscle signal acquisition.",
-        "url":  "https://https://openbci.com/Cyton/CytonLanding/",
+        "url":  "https://openbci.com/Cyton/CytonLanding/",
         "tags":  [
                      "EEG",
                      "EMG",
@@ -273,7 +273,7 @@
         "buildType":  "Validated Analog Reference Designs",
         "disclaimer":  "Engineering Reference Design",
         "summary":  "Complete bill-of-materials, PCB layouts, and noise calculations for pulse oximetry, bio-impedance, and ECG signal chains.",
-        "url":  "https://https://analog.com/en/solutions/healthcare.html",
+        "url":  "https://analog.com/en/solutions/healthcare.html",
         "tags":  [
                      "BioImpedance",
                      "SpO2",
@@ -369,7 +369,7 @@
         "buildType":  "Biocompatible Materials Selection",
         "disclaimer":  "Engineering Material Reference",
         "summary":  "Searchable datasheets for USP Class VI polymers, medical-grade titanium, PEEK, silicone elastomers, and sterilization compatibility.",
-        "url":  "https://https://matweb.com/search/PropertySearch.aspx",
+        "url":  "https://matweb.com/search/PropertySearch.aspx",
         "tags":  [
                      "Biomaterials",
                      "USPClassVI",

@@ -25,32 +25,32 @@ const MEDTECH_VC_PORTALS = [
   {
     name: 'MedTech Innovator',
     role: 'Global Flagship MedTech Accelerator',
-    url: 'https://medtechinnovator.org'
+    url: 'https://medtechinnovator.org/program/'
   },
   {
     name: 'NIH SEED / SBIR',
     role: 'Non-Dilutive Biomedical Venture Grants',
-    url: 'https://nih.gov'
+    url: 'https://seed.nih.gov/program-overview'
   },
   {
     name: 'Y Combinator Healthcare',
     role: 'Seed & Early-Stage HealthTech',
-    url: 'https://ycombinator.com'
+    url: 'https://www.ycombinator.com/companies/industry/healthcare'
   },
   {
     name: 'SOSV NY & SF (formerly IndieBio)',
     role: 'DeepTech Life Sciences & Devices',
-    url: 'https://sosv.com'
+    url: 'https://sosv.com/locations/'
   },
   {
     name: 'Hub71+ Life Sciences',
     role: 'Abu Dhabi MedTech & Digital Health Hub',
-    url: 'https://hub71.com'
+    url: 'https://www.hub71.com/programmes/hub71-life-sciences'
   },
   {
     name: 'EIT Health Acceleration',
     role: 'European MedTech Venture Network',
-    url: 'https://eithealth.eu'
+    url: 'https://eithealth.eu/what-we-do/acceleration-programmes/'
   }
 ];
 
