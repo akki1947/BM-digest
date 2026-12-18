@@ -5,7 +5,8 @@ import {
   isStrictlyBiomedical,
   isFreshDate,
   classifyNewsCategory,
-  fetchWithTimeout
+  fetchWithTimeout,
+  cleanSummary
 } from './helpers';
 
 // 1. OpenAlex Global Biomedical Engineering & MedTech Works API (News + AI/Robotics)
@@ -244,7 +245,7 @@ export async function fetchIeeeSpectrumRss() {
         title: title,
         link: link,
         pubDate: parsedDate.toISOString(),
-        summary: summary.length > 165 ? summary.slice(0, 165) + '...' : summary || 'IEEE Spectrum biomedical feature.',
+        summary: cleanSummary(summary, 185) || 'IEEE Spectrum biomedical feature.',
         sourceName: 'IEEE Spectrum BME',
         category: i <= 4 ? 'Spotlight' : 'AI, Robotics & Digital',
         highlightBadge: i <= 4 ? 'Emerging Technology' : null
@@ -376,10 +377,10 @@ export async function fetchOpenFdaRecalls() {
           id: 'openfda-' + (eventNum || results.length),
           title:
             (item.recalling_firm ? item.recalling_firm + ' - ' : '') +
-            (desc.length > 90 ? desc.slice(0, 90) + '...' : desc),
+            cleanSummary(desc, 100),
           link: 'https://' + fdaPortalHost + '/scripts/cdrh/cfdocs/cfRES/res.cfm?id=' + eventNum,
           pubDate: parsed.toISOString(),
-          summary: reason.length > 160 ? reason.slice(0, 160) + '...' : reason,
+          summary: cleanSummary(reason, 180),
           sourceName: 'US FDA Recalls',
           category: 'Safety & Recalls',
           highlightBadge: 'Safety Alert'
@@ -416,7 +417,7 @@ export async function fetchOpenFdaRecalls() {
           title: title,
           link: link,
           pubDate: isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString(),
-          summary: summary.length > 160 ? summary.slice(0, 160) + '...' : summary || 'Health Canada medical device safety recall notice.',
+          summary: cleanSummary(summary, 180) || 'Health Canada medical device safety recall notice.',
           sourceName: 'Health Canada',
           category: 'Safety & Recalls',
           highlightBadge: 'Safety Alert'
@@ -454,7 +455,7 @@ export async function fetchOpenFdaRecalls() {
           title: title,
           link: link,
           pubDate: isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString(),
-          summary: summary.length > 160 ? summary.slice(0, 160) + '...' : summary || 'CISA medical device cybersecurity vulnerability advisory.',
+          summary: cleanSummary(summary, 180) || 'CISA medical device cybersecurity vulnerability advisory.',
           sourceName: 'CISA Medical Cyber',
           category: 'Safety & Recalls',
           highlightBadge: 'Cyber Advisory'

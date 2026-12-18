@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Fuse from 'fuse.js';
+import { formatPortalDate } from '../lib/feeds/helpers';
 import EchoTelemetryCard from './EchoTelemetryCard';
 import StartupHubView from './StartupHubView';
 import { InteractiveRightRail } from './EngagementHub';
@@ -30,11 +31,6 @@ const STREAM_META = {
     label: 'Biomedical News',
     icon: Activity,
     badgeBg: 'bg-[#E8F4F7] text-[#0E3A47]'
-  },
-  'Safety & Recalls': {
-    label: 'Safety & Recalls',
-    icon: ShieldAlert,
-    badgeBg: 'bg-amber-50 text-amber-800 border border-amber-200/80'
   },
   'Startups': { label: 'Startup', icon: Rocket, badgeBg: 'bg-purple-50 text-purple-700' },
   'Discoveries': { label: 'Invention', icon: Sparkles, badgeBg: 'bg-sky-50 text-sky-700' },
@@ -271,11 +267,7 @@ item.pubDate
 ? h(
 'time',
 { className: 'text-xs font-medium text-slate-400' },
-new Date(item.pubDate).toLocaleDateString('en-GB', {
-day: '2-digit',
-month: 'short',
-year: 'numeric'
-})
+formatPortalDate(item.pubDate)
 )
 : null
 ),
@@ -364,25 +356,6 @@ h(
 h(InteractiveRightRail, {
 onOpenTools: () => onSelectNav && onSelectNav('tools')
 })
-)
-),
-// Back to Home Chip
-h(
-'div',
-{ className: 'mt-10 pt-6 border-t border-slate-200/80 flex justify-center' },
-h(
-'button',
-{
-type: 'button',
-onClick: () => {
-resetFilters();
-if (onBackHome) onBackHome();
-},
-className:
-'inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-slate-200/90 text-xs sm:text-sm font-semibold text-[#0B1E45] hover:bg-[#0B1E45] hover:text-white hover:border-[#0B1E45] shadow-2xs transition-all duration-200 cursor-pointer'
-},
-h(ArrowLeft, { className: 'h-4 w-4 text-[#1E98B0]' }),
-h('span', null, 'Back to Home')
 )
 )
 )

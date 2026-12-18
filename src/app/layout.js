@@ -4,7 +4,7 @@ import './globals.css';
 const h = React.createElement;
 
 export const metadata = {
-  metadataBase: new URL('https://biomedicalintel.vercel.app/home'),
+  metadataBase: new URL('https://biomedicalintel.vercel.app'),
   manifest: '/manifest.json',
   title: {
     default: 'Biomedical Intel | Global Biomedical Engineering Intelligence & Directory',
@@ -24,8 +24,8 @@ export const metadata = {
   openGraph: {
     title: 'Biomedical Intel | Global Biomedical Engineering Intelligence',
     description:
-      'One Platform. Global Knowledge. Live MedTech news, safety alerts, clinical engineering manuals, free software, datasets, and global societies.',
-    url: 'https://biomedicalintel.vercel.app/home',
+      'One Platform. Global Knowledge. Live MedTech news, clinical engineering manuals, open-source software, datasets, and global societies.',
+    url: 'https://biomedicalintel.vercel.app',
     siteName: 'Biomedical Intel',
     locale: 'en_US',
     type: 'website'
@@ -44,8 +44,11 @@ export default function RootLayout({ children }) {
     { lang: 'en' },
     h(
       'body',
-{ className: 'bg-[#F4F8FA] text-[#0B1E45] antialiased selection:bg-[#1E98B0] selection:text-white' },
-children
-)
-);
+      {
+        className:
+          'bg-[#F4F8FA] text-[#0B1E45] antialiased selection:bg-[#1E98B0] selection:text-white'
+      },
+      children
+    )
+  );
 }

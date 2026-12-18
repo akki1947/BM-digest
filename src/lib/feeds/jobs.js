@@ -1,4 +1,6 @@
-import { stripAllHtml, fetchWithTimeout } from './helpers';
+import { stripAllHtml, fetchWithTimeout,
+  cleanSummary
+} from './helpers';
 
 let jobsCache = {
   items: null,
@@ -383,7 +385,7 @@ async function fetchJobicyRoles() {
         sourceTag: 'Jobicy',
         pubDate: new Date(j.pubDate).toISOString(),
         link: j.url,
-        summary: desc.length > 165 ? desc.slice(0, 165) + '...' : desc || 'Verified biomedical & MedTech role.'
+        summary: cleanSummary(desc, 175) || 'Verified biomedical & MedTech role.'
       });
       if (results.length >= 14) break;
     }
@@ -425,7 +427,7 @@ roleChip: classifyCorporateRole(title, desc),
 sourceTag: 'RemoteOK',
 pubDate: new Date(j.date).toISOString(),
 link: j.url,
-summary: desc.length > 165 ? desc.slice(0, 165) + '...' : 'Biomedical device or clinical engineering role.'
+summary: cleanSummary(desc, 175) || 'Biomedical device or clinical engineering role.'
 });
 if (results.length >= 14) break;
 }
@@ -467,7 +469,7 @@ roleChip: classifyCorporateRole(title, desc),
 sourceTag: 'Arbeitnow',
 pubDate: new Date(rawDate).toISOString(),
 link: j.url,
-summary: desc.length > 165 ? desc.slice(0, 165) + '...' : desc || 'Industrial biomedical & clinical engineering opening.'
+summary: cleanSummary(desc, 175) || 'Industrial biomedical & clinical engineering opening.'
 });
 if (results.length >= 14) break;
 }

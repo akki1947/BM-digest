@@ -1,6 +1,8 @@
 export const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 export const FALLBACK_WINDOW_MS = 180 * 24 * 60 * 60 * 1000;
 
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 const BME_INCLUDE_KEYWORDS = [
   'biomedical',
   'medical device',
@@ -79,17 +81,39 @@ export function stripAllHtml(raw) {
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+    .replace(/'/g, "'")
     .replace(/&apos;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8216;/g, "'")
-    .replace(/&#8220;/g, '"')
-    .replace(/&#8221;/g, '"')
-    .replace(/&#8211;/g, '-')
-    .replace(/&#8212;/g, ' - ')
+    .replace(/’/g, "'")
+    .replace(/‘/g, "'")
+    .replace(/“/g, '"')
+    .replace(/”/g, '"')
+    .replace(/–/g, '-')
+    .replace(/—/g, ' - ')
     .replace(/&nbsp;/g, ' ');
   text = text.replace(/<[^>]*>?/gm, ' ');
   return text.replace(/\s+/g, ' ').trim();
+}
+
+export function cleanSummary(raw, maxLen = 220) {
+  const cleaned = stripAllHtml(raw);
+  if (!cleaned || cleaned.length <= maxLen) return cleaned;
+  const slice = cleaned.slice(0, maxLen);
+  const lastSentence = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+  if (lastSentence >= Math.floor(maxLen * 0.55)) {
+    return slice.slice(0, lastSentence + 1).trim();
+  }
+  const lastSpace = slice.lastIndexOf(' ');
+  const bounded = lastSpace > 40 ? slice.slice(0, lastSpace) : slice;
+  return bounded.replace(/[,;:\-]+$/, '').trim() + '...';
+}
+
+export function formatPortalDate(dateInput) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  if (isNaN(d.getTime())) return '';
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  const month = MONTHS_SHORT[d.getUTCMonth()];
+  const year = d.getUTCFullYear();
+  return `${day} ${month} ${year}`;
 }
 
 export function isStrictlyBiomedical(title, summary = '', trustedSource = false) {
@@ -151,7 +175,7 @@ export async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
 }
 
 export function interleaveStreams(streams) {
-  const mixed = new Array();
+  const mixed = [];
   const seen = new Set();
   const maxLen = Math.max(...streams.map((s) => s.length), 0);
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { formatPortalDate } from '../lib/feeds/helpers';
 import React, { useState, useMemo } from 'react';
 import {
   Rocket,
@@ -271,7 +272,7 @@ h(
 'span',
 { className: 'text-[11px] font-medium text-slate-400' },
 item.pubDate
-? new Date(item.pubDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+? formatPortalDate(item.pubDate)
 : 'Recent'
 )
 ),
@@ -333,7 +334,7 @@ item.pubDate
 ? h(
 'time',
 { className: 'text-[11px] text-slate-400' },
-'· ' + new Date(item.pubDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+'· ' + formatPortalDate(item.pubDate)
 )
 : null
 ),
