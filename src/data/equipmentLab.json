@@ -1,0 +1,250 @@
+[
+  {
+    "id": "eq-defib",
+    "name": "Biphasic Defibrillator & Pacemaker",
+    "department": "Critical Care & Emergency",
+    "riskClass": "High Risk (Class IIb / Class III)",
+    "standard": "IEC 60601-2-4 / IEC 62353",
+    "analyzer": "Defibrillator & Transcutaneous Pacer Analyzer (50 Ohm Load)",
+    "principle": "Charges a high-voltage capacitor bank (up to ~2 kV) and discharges a controlled biphasic truncated exponential or rectilinear waveform (2 J to 360 J) across transthoracic paddles/pads, using impedance sensing to compensate for chest resistance (25–180 Ohm).",
+    "pmChecks": [
+      "Verify delivered energy accuracy across 2 J, 50 J, 150 J, and 200/360 J into a 50 Ohm analyzer load (±15% or ±3 J).",
+      "Test R-wave synchronized cardioversion discharge delay (< 60 ms from R-wave peak) and transcutaneous pacing rate/current accuracy.",
+      "Inspect battery capacity, charge time to maximum energy (< 10 s), paddle/pad integrity, and IEC 62353 Type CF applied-part leakage."
+    ],
+    "resources": [
+      {
+        "type": "Video",
+        "title": "Defibrillator & Pacemaker Testing Video Lab (Fluke Biomedical)",
+        "url": "https://www.flukebiomedical.com/resource/video/defibrillator-and-pacemaker-testing"
+      },
+      {
+        "type": "PPT / Slides",
+        "title": "Clinical Electrocardiography & Defibrillation Lecture Slides (MIT OCW)",
+        "url": "https://ocw.mit.edu/courses/hst-582j-biomedical-signal-and-image-processing-spring-2007/pages/lecture-notes/"
+      },
+      {
+        "type": "Manual / Guide",
+        "title": "Defibrillator Circuit Theory, Paddles & Service Notes (Frank's Workshop)",
+        "url": "https://frankshospitalworkshop.com"
+      }
+    ]
+  },
+  {
+    "id": "eq-vent",
+    "name": "ICU Mechanical Ventilator",
+    "department": "Critical Care & Emergency",
+    "riskClass": "Life Support (Class IIb / Class III)",
+    "standard": "ISO 80601-2-12 / IEC 60601-1",
+    "analyzer": "Bidirectional Gas Flow & Pressure Analyzer + Test Lung",
+    "principle": "Blends medical-grade O2 and compressed air (or internal turbine flow) through proportional inspiratory valves and an active PEEP/exhalation valve to deliver pressure-controlled or volume-controlled breaths with closed-loop flow and airway pressure feedback.",
+    "pmChecks": [
+      "Validate tidal volume (±10%), respiratory rate, I:E ratio, Peak Inspiratory Pressure (PIP), and PEEP baseline on a calibrated test lung.",
+      "Calibrate galvanic/paramagnetic O2 sensor (21% room air & 100% O2) and hot-wire/differential-pressure flow sensors.",
+      "Verify high-pressure gas failure, apnea, occlusion, disconnect alarms, and minimum 30–60 min internal backup battery runtime."
+    ],
+    "resources": [
+      {
+        "type": "Video",
+        "title": "Incoming Inspection & Ventilator Gas Flow Testing Video (Fluke Biomedical)",
+        "url": "https://flukebiomedical.com"
+      },
+      {
+        "type": "PPT / Slides",
+        "title": "WHO Oxygen Therapy & Respiratory Equipment Training Modules (OpenWHO)",
+        "url": "https://who.int"
+      },
+      {
+        "type": "Manual / Guide",
+        "title": "WHO Technical Specifications for Invasive & Non-Invasive Ventilators",
+        "url": "https://who.int"
+      }
+    ]
+  },
+  {
+    "id": "eq-monitor",
+    "name": "Multiparameter Patient Monitor",
+    "department": "Critical Care & Wards",
+    "riskClass": "Medium-High Risk (Class IIb)",
+    "standard": "IEC 60601-2-27 / IEC 60601-2-30 / ISO 80601-2-61",
+    "analyzer": "Multiparameter Patient Simulator (ECG, SpO2, NIBP, IBP, Temp)",
+    "principle": "Acquires low-amplitude biopotentials (ECG 0.5–5 mV via high-CMRR instrumentation amplifiers), dual-wavelength red/IR photoplethysmography (660/940 nm SpO2), oscillometric cuff pressure pulses (NIBP), and Wheatstone-bridge transducer waveforms (IBP).",
+    "pmChecks": [
+      "Verify 3/5/12-lead ECG heart rate accuracy, arrhythmia detection, pacemaker pulse rejection, and 1 mV calibration pulse.",
+      "Perform NIBP static pressure calibration, cuff leak-rate test (< 6 mmHg/min), and over-pressure relief valve trip check (< 300 mmHg adult).",
+      "Test SpO2 saturation curve across 70–100% using an optical finger simulator and verify audible/visual alarm latching."
+    ],
+    "resources": [
+      {
+        "type": "Video",
+        "title": "Why & How to Test Vital Signs Patient Monitors Video (Fluke Biomedical)",
+        "url": "https://www.flukebiomedical.com/resource/video/why-it-vital-test-vital-signs"
+      },
+      {
+        "type": "PPT / Slides",
+        "title": "Biomedical Data Acquisition, Filtering & ECG Slides (MIT OCW)",
+        "url": "https://ocw.mit.edu/courses/hst-582j-biomedical-signal-and-image-processing-spring-2007/pages/lecture-notes/"
+      },
+      {
+        "type": "Manual / Guide",
+        "title": "Philips Healthcare Clinical Monitoring Technical Documentation",
+        "url": "https://philips.ae"
+      }
+    ]
+  },
+  {
+    "id": "eq-infusion",
+    "name": "Volumetric & Syringe Infusion Pumps",
+    "department": "Critical Care & Wards",
+    "riskClass": "High Risk (Class IIb)",
+    "standard": "IEC 60601-2-24 / Therapy Category A",
+    "analyzer": "Infusion Device Analyzer (Flow, Volume & Occlusion Pressure)",
+    "principle": "Drives micro-stepped linear peristaltic fingers (volumetric) or a precision lead-screw plunger (syringe) to deliver intravenous medications at 0.1–1,200 mL/h with ultrasonic air-in-line detection and strain-gauge downstream occlusion sensing.",
+    "pmChecks": [
+      "Measure flow rate and delivered volume accuracy at low (5 mL/h) and high (100 mL/h) rates (must stay within ±5%).",
+      "Verify downstream occlusion alarm trip pressure (typically 300–800 mmHg) and post-occlusion bolus reduction.",
+      "Inspect mechanical anti-free-flow door clamp, ultrasonic air-in-line sensor sensitivity, and syringe barrel size recognition."
+    ],
+    "resources": [
+      {
+        "type": "Video",
+        "title": "Infusion Device Analyzer Flow & Volume Procedure Video (Fluke Biomedical)",
+        "url": "https://www.flukebiomedical.com/resource/video/ida-6-infusion-device-analyzer-how-run-procedure"
+      },
+      {
+        "type": "PPT / Slides",
+        "title": "Vascular Infusion Systems & Category A Safety Training (EBME UK)",
+        "url": "https://ebme.co.uk"
+      },
+      {
+        "type": "Manual / Guide",
+        "title": "Infusion & Syringe Pump Service Guides & Analyzer Manuals (Frank's Workshop)",
+        "url": "https://frankshospitalworkshop.com"
+      }
+    ]
+  },
+  {
+    "id": "eq-esu",
+    "name": "Electrosurgical Unit (ESU / Diathermy)",
+    "department": "Operating Theater & Surgery",
+    "riskClass": "High Risk (Class IIb)",
+    "standard": "IEC 60601-2-2 / IEC 62353",
+    "analyzer": "Electrosurgery Analyzer (Variable RF Load & REM/CQM Tester)",
+    "principle": "Generates high-frequency alternating current (300 kHz – 3 MHz, above neuromuscular stimulation threshold) to produce localized Joule heating for continuous sine-wave cutting, damped high-crest-factor coagulation, or bipolar desiccation.",
+    "pmChecks": [
+      "Test Return Electrode Monitoring (REM / CQM) alarm across split-pad resistance thresholds (typically 5–135 Ohm) to prevent pad-site burns.",
+      "Measure RF power output across rated load impedances (100–500 Ohm) in Monopolar Cut, Blend, Coag, and Bipolar modes (±20%).",
+      "Measure high-frequency (HF) leakage current (< 150 mA) and inspect footswitch/handswitch activation interlocks."
+    ],
+    "resources": [
+      {
+        "type": "Video",
+        "title": "Electrosurgery REM, RF Output & HF Leakage Testing Video (Fluke Biomedical)",
+        "url": "https://www.flukebiomedical.com/resource/video/next-level-electrosurgery-testing"
+      },
+      {
+        "type": "PPT / Slides",
+        "title": "Electromagnetic Compatibility (EMC) & 500 kHz ESU Interference Guide (EBME UK)",
+        "url": "https://ebme.co.uk"
+      },
+      {
+        "type": "Manual / Guide",
+        "title": "Electrosurgery & Electrical Safety Application Notes (Fluke Biomedical)",
+        "url": "https://flukebiomedical.com"
+      }
+    ]
+  },
+  {
+    "id": "eq-anesthesia",
+    "name": "Anesthesia Delivery Workstation",
+    "department": "Operating Theater & Surgery",
+    "riskClass": "Life Support (Class IIb / Class III)",
+    "standard": "ISO 80601-2-13 / IEC 60601-1",
+    "analyzer": "Gas Flow Analyzer + Anesthetic Agent & CO2 Analyzer",
+    "principle": "Combines high-pressure pipeline/cylinder gas regulators, hypoxic-guard flowmeters (minimum 25% O2 ratio), agent-specific temperature-compensated vaporizers (Sevoflurane/Isoflurane/Desflurane), CO2 soda-lime circle absorber, and bellows ventilator.",
+    "pmChecks": [
+      "Verify hypoxic guard / O2 fail-safe interlock so N2O flow cuts off immediately if O2 supply pressure drops below threshold.",
+      "Perform breathing circuit low-pressure leak test (< 150 mL/min at 30 cmH2O) and scavenging system (AGSS) negative pressure check.",
+"Verify vaporizer output concentration accuracy (±15% or ±0.2 vol%), APL valve relief, and ascending/descending bellows ventilator volumes."
+],
+"resources": [
+{
+"type": "Video",
+"title": "Testing Anesthesia Delivery Respiratory Support Video (Fluke Biomedical)",
+"url": "https://flukebiomedical.com"
+},
+{
+"type": "PPT / Slides",
+"title": "Core Anesthesia Workstation Technical & Lifecycle Module (WHO / Frank's)",
+"url": "http://www.frankshospitalworkshop.com/organisation/biomed_documents/Core%20Medical%20Equipment%20-%20WHO.pdf"
+},
+{
+"type": "Manual / Guide",
+"title": "Clinical Engineering Articles on Anaesthesia & AGSS (EBME UK)",
+"url": "https://ebme.co.uk"
+}
+]
+},
+{
+"id": "eq-imaging",
+"name": "Diagnostic Ultrasound & X-Ray / CT",
+"department": "Radiology & Diagnostic Imaging",
+"riskClass": "Medium-High Risk (Class IIa / IIb)",
+"standard": "IEC 60601-2-37 / IEC 60601-2-44 / DICOM",
+"analyzer": "Tissue-Mimicking Ultrasound Phantom / Non-Invasive kVp & Dose Meter",
+"principle": "Ultrasound arrays emit 2–15 MHz piezoelectric pulses and beamform time-of-flight echoes (axial resolution = spatial pulse length / 2); X-ray/CT systems accelerate electrons across 40–140 kVp onto tungsten targets for attenuation projection.",
+"pmChecks": [
+"Ultrasound: Inspect transducer lens/strain-relief for delamination and verify axial/lateral resolution, dead zone, and depth calibration on a phantom.",
+"X-Ray / CT: Verify kVp accuracy (±5%), exposure timer reproducibility, mAs linearity, half-value layer (HVL), and collimator light-field alignment.",
+"Verify DICOM Store/Worklist connectivity to hospital PACS and inspect protective lead aprons/interlocks."
+],
+"resources": [
+{
+"type": "Video",
+"title": "Medical Imaging Phantoms & kVp QA White Papers & Videos (Fluke Biomedical)",
+"url": "https://flukebiomedical.com"
+},
+{
+"type": "PPT / Slides",
+"title": "Principles of Medical Imaging Lecture Notes & PDFs (MIT OCW 22.058)",
+"url": "https://ocw.mit.edu/courses/22-058-principles-of-medical-imaging-fall-2002/pages/lecture-notes/"
+},
+{
+"type": "Manual / Guide",
+"title": "Siemens Healthineers Operator Manuals & DICOM Conformance Library",
+"url": "https://siemens-healthineers.com"
+}
+]
+},
+{
+"id": "eq-dialysis",
+"name": "Hemodialysis Machine & RO Water Loop",
+"department": "Renal & Nephrology Unit",
+"riskClass": "High Risk (Class IIb)",
+"standard": "IEC 60601-2-16 / ISO 23500",
+"analyzer": "Dialysate Conductivity/pH/Temperature Meter & Pressure Gauge",
+"principle": "Proportions purified reverse-osmosis (RO) water with acid and bicarbonate concentrates via volumetric/conductivity feedback while pumping blood extracorporeally across a semi-permeable hollow-fiber dialyzer for solute clearance and ultrafiltration.",
+"pmChecks": [
+"Verify dialysate conductivity (typically 13.0–15.0 mS/cm within ±0.1 mS/cm), pH (7.1–7.5), and temperature (35–39 °C) bypass interlocks.",
+"Test optical/ultrasonic blood-leak detector (triggers at < 0.35 mL blood/min), venous air-trap ultrasonic bubble detector, and arterial/venous pressure alarms.",
+"Verify ultrafiltration (UF) volumetric balance accuracy and chemical/heat disinfection cycle completion."
+],
+"resources": [
+{
+"type": "Video",
+"title": "Electrical Safety & IEC 62353 Testing Procedure Video (Fluke Biomedical)",
+"url": "https://www.flukebiomedical.com/resource/video/fluke-biomedical-oneqa-how-run-electrical-safety-test-procedure"
+},
+{
+"type": "PPT / Slides",
+"title": "WHO Medical Equipment Management & Lifecycle Training (WHO)",
+"url": "https://who.int"
+},
+{
+"type": "Manual / Guide",
+"title": "EBME Recurrent Safety & Preventive Maintenance Checklists (EBME UK)",
+"url": "https://ebme.co.uk"
+}
+]
+}
+]

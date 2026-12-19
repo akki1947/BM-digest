@@ -11,3 +11,9 @@ Clinical engineering, medical device standards, open-source biomedical software,
 - Fixed root metadataBase/OpenGraph URLs, UTF-8 punctuation encoding, and stale search/category labels across layout.js, PortalWorkspace.js, and HomeView.js.
 - Replaced synthetic visitor inflation and SSR ellipsis in VisitorCounter.js with organic session telemetry.
 - Added sentence/word-boundary clipping (cleanSummary) and uniform DD MMM YYYY date formatting (formatPortalDate) across news, startup, and job feeds.
+## Release Notes (2026-12-19 11:47 Asia/Dubai)
+
+- Upgraded LearningView.js into a 4-mode Biomedical Academy & Career Workbench: 7-Track Curriculum, Medical Equipment Lab, BME Interview Prep Studio, and Career Prospects & Roadmaps.
+- Added src/data/equipmentLab.json and EquipmentLabPanel.js with 8 core hospital devices, IEC 60601/62353 preventive maintenance checks, and verified free video lectures, PPT/slide modules, and service manuals.
+- Added src/data/interviewPrep.json and InterviewPrepPanel.js covering Fresher, Intermediate, and Senior BME scenarios (including UAE DOH/DHA/MOHAP, Saudi CBAHI, and India NABH clinical audits) with persistent mastery tracking.
+- Added src/data/careerRoadmaps.json and CareerRoadmapsPanel.js with Final-Year Student and Mid-Level Professional pathways across 5 MedTech tracks and enriched learning.json to 43 verified deep sub-page links.

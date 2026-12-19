@@ -1,3 +1,5 @@
+import { cleanSummary } from './helpers';
+
 export const LEARNING_TRACKS = [
   {
     id: 'foundations',
@@ -39,7 +41,7 @@ export const LEARNING_TRACKS = [
     num: '06',
     label: 'Research & Preprints',
     audience: 'Researchers',
-    desc: 'Peer-reviewed biomedical studies, clinical trials, systematic reviews, and bioengineering preprints.'
+    desc: 'Peer-reviewed biomedical engineering studies, clinical device trials, and bioengineering preprints.'
   },
   {
     id: 'career-certs',
@@ -57,8 +59,8 @@ function rssUrl(host, path) {
 export const LEARNING_RSS_FEEDS = [
   {
     id: 'pubmed-bme-core',
-    name: 'PubMed: Biomedical Engineering',
-    url: rssUrl('pubmed.ncbi.nlm.nih.gov', '/rss/search/1u1k5y0/?limit=20&format=abstract&term=biomedical+engineering+OR+clinical+engineering')
+    name: 'PubMed: Biomedical & Clinical Eng',
+    url: rssUrl('pubmed.ncbi.nlm.nih.gov', '/rss/search/1u1k5y0/?limit=20&format=abstract&term=biomedical+engineering+OR+clinical+engineering+OR+medical+device')
   },
   {
     id: 'biorxiv-bioeng',
@@ -66,14 +68,14 @@ export const LEARNING_RSS_FEEDS = [
     url: rssUrl('connect.biorxiv.org', '/biorxiv_xml.php?subject=bioengineering')
   },
   {
-    id: 'biorxiv-bioinfo',
-    name: 'bioRxiv: Bioinformatics',
-    url: rssUrl('connect.biorxiv.org', '/biorxiv_xml.php?subject=bioinformatics')
+    id: 'biorxiv-biophysics',
+    name: 'bioRxiv: Biophysics & Bioinstrumentation',
+    url: rssUrl('connect.biorxiv.org', '/biorxiv_xml.php?subject=biophysics+bioinformatics')
   },
   {
-    id: 'medrxiv-all',
-    name: 'medRxiv: Clinical Preprints',
-    url: rssUrl('connect.medrxiv.org', '/medrxiv_xml.php?subject=all')
+    id: 'medrxiv-imaging-icu',
+    name: 'medRxiv: Radiology, Informatics & ICU',
+    url: rssUrl('connect.medrxiv.org', '/medrxiv_xml.php?subject=radiology_and_imaging+health_informatics+intensive_care_and_critical_care_medicine')
   },
   {
     id: 'jmir-bme',
@@ -96,7 +98,7 @@ const LEGACY_CATEGORY_MAP = {
   'Free Courses': 'career-certs'
 };
 
-const GLOBAL_NOISE_RE = /\b(stock price|shareholder|dividend|box office|nfl|nba|fifa|recipe|cryptocurrency|bitcoin|real estate|celebrity)\b/i;
+const GLOBAL_NOISE_RE = /\b(stock price|shareholder|dividend|box office|nfl|nba|fifa|recipe|cryptocurrency|bitcoin|real estate|celebrity|dietary risk|sunlight exposure|oseltamivir|methylphenidate|atomoxetine|melanoma|nevus)\b/i;
 
 const TRACK_RULES = [
   {
@@ -104,9 +106,9 @@ const TRACK_RULES = [
     include: [
       { re: /\b(iec\s*60601|iec\s*62353|iec\s*62304|iec\s*81001|iec\s*82304|iec\s*80001)\b/i, w: 6 },
       { re: /\b(iso\s*13485|iso\s*14971|iso\s*15189|iso\s*10993|iso\s*11073)\b/i, w: 6 },
-      { re: /\b(section\s*524b|524b|sbom|eu\s*mdr|2017\/745|ivdr|cdrh|510\(k\)|de\s*novo|pma)\b/i, w: 5 },
+      { re: /\b(section\s*524b|524b|sbom|eu\s*mdr|2017\/745|ivdr|cdrh|510\(k\)|de\s*novo|pma|medical\s*device)\b/i, w: 5 },
       { re: /\b(nabh|cbahi|doh\s*abu\s*dhabi|dha\s*dubai|mohap|emirates\s*drug\s*establishment|qms|capa|dhf)\b/i, w: 5 },
-      { re: /\b(cybersecurity|vulnerability\s*disclosure|recognized\s*consensus\s*standard)\b/i, w: 4 }
+      { re: /\b(cybersecurity|vulnerability\s*disclosure|recognized\s*consensus\s*standard|recall|safety\s*alert)\b/i, w: 5 }
     ],
     exclude: /\b(undergraduate\s*syllabus|histology\s*stain|blood\s*smear)\b/i
   },
@@ -114,9 +116,9 @@ const TRACK_RULES = [
     id: 'clinical-htm',
     include: [
       { re: /\b(bmet|clinical\s*engineering|healthcare\s*technology\s*management|htm|cmms)\b/i, w: 6 },
-      { re: /\b(preventive\s*maintenance|electrical\s*safety\s*test|leakage\s*current|defibrillator\s*analyzer|infusion\s*pump)\b/i, w: 6 },
-      { re: /\b(ventilator\s*calibration|patient\s*monitor|electrosurgical|autoclave|sterilizer|decontamination)\b/i, w: 5 },
-      { re: /\b(equipment\s*lifecycle|incoming\s*inspection|service\s*manual|troubleshooting)\b/i, w: 4 }
+      { re: /\b(preventive\s*maintenance|electrical\s*safety\s*test|leakage\s*current|defibrillator|infusion\s*pump)\b/i, w: 6 },
+      { re: /\b(ventilator|patient\s*monitor|electrosurgical|anesthesia\s*workstation|autoclave|sterilizer|hemodialysis)\b/i, w: 5 },
+      { re: /\b(equipment\s*lifecycle|incoming\s*inspection|service\s*manual|troubleshooting|calibration)\b/i, w: 5 }
     ],
     exclude: /\b(mouse\s*model|in\s*vivo|xenograft|gwas|transcriptomics)\b/i
   },
@@ -124,7 +126,7 @@ const TRACK_RULES = [
     id: 'imaging-signals',
     include: [
       { re: /\b(dicom|dicomweb|pacs|hl7\s*fhir|hl7\s*v2|rdsr|ieee\s*11073)\b/i, w: 6 },
-      { re: /\b(mri|ct\s*reconstruction|pet\/ct|spect|ultrasound\s*beamforming|photoacoustic)\b/i, w: 5 },
+      { re: /\b(mri|ct\s*reconstruction|pet\/ct|spect|ultrasound|beamforming|photoacoustic|tomography)\b/i, w: 5 },
       { re: /\b(ecg|eeg|emg|ppg|wfdb|physionet|biosignal|waveform|segmentation|radiomics)\b/i, w: 5 }
     ],
     exclude: /\b(autoclave|sterilization\s*cycle|job\s*posting|salary)\b/i
@@ -133,8 +135,8 @@ const TRACK_RULES = [
     id: 'lab-diagnostics',
     include: [
       { re: /\b(hematology|haematology|clinical\s*chemistry|cellular\s*pathology|cytology|transfusion\s*science)\b/i, w: 6 },
-      { re: /\b(microbiology|virology|immunoassay|elisa|pcr|flow\s*cytometry|point-of-care|ivd)\b/i, w: 5 },
-      { re: /\b(full\s*blood\s*count|biomarker\s*assay|microfluidic\s*chip|biosensor)\b/i, w: 4 }
+      { re: /\b(microbiology|virology|immunoassay|elisa|pcr|flow\s*cytometry|point-of-care|ivd|in\s*vitro\s*diagnostic)\b/i, w: 5 },
+      { re: /\b(full\s*blood\s*count|biomarker\s*assay|microfluidic|biosensor|lateral\s*flow)\b/i, w: 5 }
     ],
     exclude: /\b(electrical\s*safety\s*analyzer|leakage\s*current|pacs\s*archive)\b/i
   },
@@ -142,14 +144,14 @@ const TRACK_RULES = [
     id: 'career-certs',
     include: [
       { re: /\b(cbet|ccet|cce|ich\s*gcp|gcp\s*e6|gclp|certification|accreditation|cpd|licensing\s*exam)\b/i, w: 6 },
-      { re: /\b(competency-based|fellowship|internship|curriculum|continuing\s*education)\b/i, w: 4 }
+      { re: /\b(competency-based|fellowship|internship|curriculum|continuing\s*education|training\s*module)\b/i, w: 5 }
     ],
     exclude: /\b(preprint|randomized\s*trial|finite\s*element)\b/i
   },
   {
     id: 'foundations',
     include: [
-      { re: /\b(anatomy|physiology|cell\s*biology|biochemistry|pathophysiology|biomechanics|biomaterials)\b/i, w: 5 },
+      { re: /\b(anatomy|physiology|biomechanics|biomaterials|bioinstrumentation|biomedical\s*education)\b/i, w: 5 },
       { re: /\b(textbook|lecture|introductory|first-year|undergraduate|tutorial|primer|study\s*guide)\b/i, w: 5 }
     ],
     exclude: /\b(510\(k\)|section\s*524b|preventive\s*maintenance\s*schedule)\b/i
@@ -157,8 +159,8 @@ const TRACK_RULES = [
   {
     id: 'research-methods',
     include: [
-      { re: /\b(preprint|clinical\s*trial|systematic\s*review|meta-analysis|cohort\s*study|benchmark)\b/i, w: 5 },
-      { re: /\b(finite\s*element|tissue\s*engineering|drug\s*delivery|nanoparticle|organ-on-a-chip|protocol)\b/i, w: 4 }
+      { re: /\b(biomedical\s*engineering|bioengineering|medical\s*device|neural\s*engineering|prosthetic|implantable)\b/i, w: 5 },
+      { re: /\b(finite\s*element|tissue\s*engineering|drug\s*delivery|nanoparticle|organ-on-a-chip|clinical\s*trial)\b/i, w: 5 }
     ],
     exclude: /\b(cbet\s*exam|service\s*manual|preventive\s*maintenance)\b/i
   }
@@ -198,7 +200,7 @@ export function classifyLearningItem(item) {
         score += term.w;
       }
     }
-    if (score >= 4) {
+    if (score >= 5) {
       scored.push({ id: rule.id, score: score });
     }
   }
@@ -232,7 +234,7 @@ export function partitionLearningFeed(items) {
     seen.add(url);
     buckets[track].push({
       title: String(item.title || '').trim(),
-      summary: String(item.summary || '').trim(),
+      summary: cleanSummary(item.summary || '', 190),
       url: url,
       source: String(item.source || item.sourceName || 'Verified Feed').trim(),
       pubDate: item.pubDate || null,

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "iq-f1",
+    "level": "Fresher",
+    "roleTarget": "Graduate BME / Junior BMET",
+    "domain": "Electrical Safety & IEC 60601",
+    "question": "What is the clinical and electrical difference between IEC 60601-1 Applied Part Types B, BF, and CF, and why is Type CF mandatory for intracardiac catheters?",
+    "modelAnswer": "Type B (Body) has no galvanic isolation from earth and is limited to non-conductive patient contact (e.g., LED exam lamps, hospital beds). Type BF (Body Floating) isolates the patient circuit from earth using optical/transformer barriers for surface contact (ECG, SpO2, NIBP). Type CF (Cardiac Floating) provides the highest galvanic isolation with ultra-low allowable AC patient leakage (10 µA in Normal Condition, 50 µA in Single Fault Condition vs. 100 µA / 500 µA for Type B/BF) because conductive catheters bypass high skin impedance (~10–100 kΩ) directly to the myocardium, where currents as low as 50–100 µA can trigger microshock ventricular fibrillation.",
+    "keyPoints": [
+      "Quote exact IEC 60601-1 AC patient leakage limits: Type CF = 10 µA NC / 50 µA SFC; Type B & BF = 100 µA NC / 500 µA SFC.",
+      "Explain microshock vs. macroshock: bypassing epidermal resistance drops internal cardiac impedance to ~500 Ω.",
+      "Mention IEC 62353 for routine in-service recurrent hospital testing versus IEC 60601-1 for OEM type testing."
+    ],
+    "redFlags": [
+      "Confusing Type BF with Type CF leakage thresholds.",
+      "Claiming IEC 60601-1 is repeated identically on the hospital floor instead of IEC 62353."
+    ]
+  },
+  {
+    "id": "iq-f2",
+    "level": "Fresher",
+    "roleTarget": "Graduate BME / Junior BMET",
+    "domain": "Biosignals & Instrumentation",
+    "question": "Why does an ECG front-end amplifier require a high Common-Mode Rejection Ratio (CMRR > 100 dB) and a Driven Right Leg (DRL) circuit?",
+    "modelAnswer": "Surface ECG biopotentials are tiny (0.5–5 mV) while capacitive coupling from 50/60 Hz mains wiring induces up to several volts of common-mode interference across the patient's body. High CMRR in the instrumentation amplifier suppresses signals appearing equally on both differential inputs, while the Driven Right Leg (DRL) circuit senses the inverted common-mode voltage and feeds a micro-ampere cancellation current back to the right-leg electrode—actively lowering the patient's common-mode voltage and compensating for electrode-skin impedance mismatch.",
+    "keyPoints": [
+      "Contrast ECG amplitude (0.5–5 mV, 0.05–150 Hz diagnostic bandwidth) against 50/60 Hz mains pickup.",
+      "Explain why electrode-skin impedance imbalance converts common-mode noise into differential interference (potential divider effect).",
+      "Note that DRL includes a current-limiting resistor for IEC 60601 patient fault protection."
+    ],
+    "redFlags": [
+      "Assuming a simple 50/60 Hz notch filter alone solves saturation without front-end CMRR/DRL.",
+      "Forgetting that diagnostic ECG requires 0.05–150 Hz bandwidth (whereas narrow monitoring filters distort ST-segment elevation)."
+    ]
+  },
+  {
+    "id": "iq-f3",
+    "level": "Fresher",
+    "roleTarget": "Junior BMET / Hospital Trainee",
+    "domain": "Clinical Troubleshooting",
+    "question": "An ICU nurse reports that a multiparameter monitor displays a noisy ECG baseline and intermittent 'Lead Off' alarms. Walk through your step-by-step troubleshooting before opening the chassis.",
+    "modelAnswer": "Follow a patient-first, outside-in clinical engineering workflow: (1) Confirm patient safety and swap to a backup monitor if the patient is unstable; (2) Inspect disposable Ag/AgCl electrodes for dried hydrogel, poor skin prep, or placement over bony prominences; (3) Check trunk cable and snap/pinch leadwires for broken shielding or fluid ingress; (4) Verify monitor filter mode (Diagnostic vs. Monitor) and nearby 50/60 Hz interference sources; (5) Connect a calibrated ECG patient simulator to isolate whether the fault lies in the cable/accessories or the monitor's internal ECG acquisition board.",
+    "keyPoints": [
+      "Over 80% of ICU monitor artifacts originate at the electrode-skin interface or leadwire cable rather than internal PCB failure.",
+      "Using a calibrated ECG simulator cleanly separates accessory failure from internal front-end hardware faults.",
+      "Document findings and root cause in the hospital CMMS work order."
+    ],
+    "redFlags": [
+      "Immediately disassembling the monitor before checking electrodes, leadwires, and simulator output.",
+      "Ignoring clinical workflow and patient continuity during active ICU care."
+    ]
+  },
+  {
+    "id": "iq-f4",
+    "level": "Fresher",
+    "roleTarget": "Graduate BME / QA Trainee",
+    "domain": "Preventive Maintenance & Calibration",
+    "question": "During preventive maintenance on a biphasic defibrillator, what critical parameters must be verified on a defibrillator analyzer and why is the 50-ohm test load standard?",
+    "modelAnswer": "A defibrillator analyzer simulates average human transthoracic impedance using a precision non-inductive 50 Ω load resistor. You must verify: (1) Delivered energy accuracy across low, medium, and maximum settings (within ±15% or ±3 J per IEC 60601-2-4); (2) Charge time to maximum energy (< 10 seconds); (3) R-wave synchronized cardioversion timing (< 60 ms after the R-wave peak to avoid T-wave 'R-on-T' ventricular fibrillation); (4) Transcutaneous pacemaker pulse rate and mA output; and (5) IEC 62353 electrical safety and battery load capacity.",
+    "keyPoints": [
+      "50 Ω represents standardized adult transthoracic impedance.",
+      "Synchronized cardioversion must fire within 60 ms of the R-wave peak, never on the vulnerable T-wave.",
+      "Always inspect paddle surfaces for pitting/arc burns that increase contact resistance."
+    ],
+    "redFlags": [
+      "Testing only at a single energy level instead of minimum, mid, and maximum joule settings.",
+      "Omitting synchronized cardioversion timing verification."
+    ]
+  },
+  {
+    "id": "iq-i1",
+    "level": "Intermediate",
+    "roleTarget": "Clinical Engineer / BMET II",
+    "domain": "Life-Support Troubleshooting",
+    "question": "An ICU ventilator repeatedly triggers a 'Low Minute Volume / Circuit Leak' alarm despite passing its pre-use leak check. How do you diagnose the root cause systematically?",
+    "modelAnswer": "Isolate the pneumatic circuit from the patient airway: (1) Place the ventilator on a calibrated test lung—if the alarm disappears, the leak is patient-side (cuff under-inflation, uncuffed ETT, chest tube bronchopleural fistula, or disconnected HME/heated humidifier water trap); (2) If the leak persists on the test lung, inspect the expiratory cassette/flow sensor membrane, heated humidifier chamber seals, and water-trap O-rings; (3) Verify proportional inspiratory/expiratory valve calibration and O2/air inlet supply pressures (typically 280–600 kPa / 40–87 psi).",
+    "keyPoints": [
+      "Test-lung isolation immediately separates clinical airway/cuff leaks from ventilator pneumatic faults.",
+      "Expiratory flow sensors and humidifier chambers are the highest-frequency mechanical leak points.",
+      "Always run a post-repair tidal volume and PEEP check on a bidirectional flow analyzer before returning to ICU."
+    ],
+    "redFlags": [
+      "Silencing or widening alarm limits instead of isolating the leak source.",
+      "Returning a repaired ventilator to clinical service without bidirectional flow analyzer verification."
+    ]
+  },
+  {
+    "id": "iq-i2",
+    "level": "Intermediate",
+    "roleTarget": "Medical Device R&D / Systems Engineer",
+    "domain": "ISO 13485 & ISO 14971 Risk Management",
+    "question": "Explain the difference between Verification and Validation (V&V) in medical device design controls, and how ISO 14971 risk controls feed into V&V.",
+    "modelAnswer": "Verification ('Did we build the device right?') confirms through objective evidence—bench tests, IEC 60601 lab reports, static code analysis—that design outputs meet every quantitative design input requirement. Validation ('Did we build the right device?') proves through usability/summative human factors testing (IEC 62366) and clinical evaluation that the finished production device meets user needs and intended clinical use. Under ISO 14971, every hazard analysis (FMEA/FTA) risk control measure must be traced into design inputs, verified for implementation, and verified for effectiveness in reducing residual risk.",
+    "keyPoints": [
+      "Verification = Design Output vs. Design Input; Validation = Finished Device vs. User Needs & Intended Use.",
+      "ISO 14971 risk control hierarchy: (1) Inherent safety by design, (2) Protective measures in device/manufacturing, (3) Information for safety / IFU.",
+      "Maintain a bidirectional Design Traceability Matrix linking User Needs -> Inputs -> Outputs -> Risk Controls -> V&V Protocols."
+    ],
+    "redFlags": [
+      "Using engineering prototypes instead of production-equivalent units for design validation.",
+      "Relying solely on IFU warnings as a primary risk control when inherent design safety is feasible."
+    ]
+  },
+  {
+    "id": "iq-i3",
+    "level": "Intermediate",
+    "roleTarget": "Clinical Systems / Imaging Engineer",
+    "domain": "DICOM, PACS & HL7 FHIR Integration",
+    "question": "A newly installed ultrasound scanner acquires images locally but fails to push studies to the hospital PACS, while Modality Worklist (MWL) works. How do you troubleshoot this?",
+"modelAnswer": "Because Modality Worklist (DICOM C-FIND) succeeds, basic TCP/IP connectivity and subnet routing are intact. Focus on DICOM C-STORE configuration: (1) Verify that the PACS server's Application Entity (AE) Title, IP address, and listening port (e.g., 104 or 11112) match the ultrasound's Storage SCP configuration—AE Titles are strictly case-sensitive; (2) Confirm the ultrasound's own Calling AE Title is registered in the PACS whitelist; (3) Check Transfer Syntax negotiation (e.g., Explicit VR Little Endian vs. JPEG Lossless) and run a DICOM C-ECHO ping to inspect the exact association rejection code.",
+"keyPoints": [
+"Separate network transport (TCP ping / C-ECHO) from DICOM service classes (MWL C-FIND vs. Storage C-STORE).",
+"Case-sensitive AE Title mismatches and unregistered Calling AE Titles on PACS are the #1 root causes.",
+"Mention HL7 v2 ORM/ORU or HL7 FHIR DiagnosticReport/Observation for RIS/EMR order-to-report synchronization."
+],
+"redFlags": [
+"Assuming MWL working means PACS has whitelisted the modality for C-STORE.",
+"Overlooking Transfer Syntax compression mismatches on multi-frame ultrasound cine loops."
+]
+},
+{
+"id": "iq-i4",
+"level": "Intermediate",
+"roleTarget": "Hospital Biomedical Engineer (GCC / India)",
+"domain": "Hospital Accreditation & PM Compliance",
+"question": "How do you structure Preventive Maintenance (PM) scheduling and Equipment Management (EM) risk scoring to pass UAE (DOH/DHA), Saudi (CBAHI), or India (NABH) hospital audits?",
+"modelAnswer": "Implement a risk-based Equipment Management (EM) scoring model (Fennigkoh-Smith or ECRI-adapted: Clinical Function + Physical Risk + Maintenance Requirements) in your CMMS so life-support and high-risk devices (ventilators, defibrillators, anesthesia, infusion pumps) are prioritized for 100% on-time PM completion. Maintain complete audit trails for every asset: asset tag, incoming acceptance test (IAR), calibration certificates traceable to NIST/national standards, IEC 62353 electrical safety logs, manufacturer recall/FSCA tracking, and documented clinical user training.",
+"keyPoints": [
+"Life-support PM completion rate is a critical KPI in DOH Abu Dhabi, DHA Dubai, CBAHI, and NABH audits (target ≥ 98–100%).",
+"Every test analyzer (defib, flow, electrical safety) must hold a valid annual calibration certificate.",
+"Maintain an active Field Safety Corrective Action (FSCA) / FDA & MOHAP recall log tied to hospital serial numbers."
+],
+"redFlags": [
+"Using flat arbitrary PM intervals for all devices without documented risk justification.",
+"Missing traceable calibration certificates for biomedical test equipment during accreditation audits."
+]
+},
+{
+"id": "iq-s1",
+"level": "Senior",
+"roleTarget": "HTM Manager / Senior Clinical Engineer",
+"domain": "Capital Planning & Lifecycle TCO",
+"question": "As HTM Manager, how do you build a business case to replace an aging fleet of 40 infusion pumps or a 10-year-old CT scanner using Total Cost of Ownership (TCO) and clinical risk metrics?",
+"modelAnswer": "Move beyond purchase price by presenting a 5-to-7-year TCO and clinical risk matrix to hospital leadership: (1) Calculate annual service cost ratio (cumulative repair + parts cost vs. Replacement Asset Value—flagging assets exceeding 15–20% annual repair spend or 50% cumulative spend); (2) Quantify clinical downtime hours, Mean Time Between Failures (MTBF), and OEM End-of-Support (EOS) parts scarcity; (3) Factor in cybersecurity exposure (unsupported legacy OS), consumable/proprietary tubing lock-in costs, and smart-pump DERS (Dose Error Reduction System) medication safety ROI.",
+"keyPoints": [
+"Service Cost Ratio (Annual Maintenance Cost / Acquisition Cost) and OEM End-of-Service-Life (EOSL) notices anchor objective replacement scoring.",
+"Include proprietary disposable/consumable costs over 5 years, which often exceed capital hardware cost on infusion and dialysis fleets.",
+"Align capital replacement with hospital infection control, cybersecurity, and accreditation risk."
+],
+"redFlags": [
+"Evaluating capital bids solely on upfront CapEx while ignoring 5-year service contracts and proprietary consumables.",
+"Failing to quantify clinical downtime impact on ICU/OR throughput."
+]
+},
+{
+"id": "iq-s2",
+"level": "Senior",
+"roleTarget": "Principal Regulatory / QMS Lead",
+"domain": "FDA 510(k) / EU MDR & AI/ML SaMD",
+"question": "How do regulatory pathways differ between U.S. FDA 510(k) / De Novo and EU MDR 2017/745 for a Class IIb AI-enabled clinical decision support or imaging device?",
+"modelAnswer": "U.S. FDA clearance relies on demonstrating Substantial Equivalence (SE) to a legally marketed predicate device via 510(k)—or establishing a novel moderate-risk classification via De Novo—alongside a Predetermined Change Control Plan (PCCP) for locked/adaptive AI/ML models and FDA Section 524B cybersecurity documentation (SBOM, threat modeling). Conversely, EU MDR 2017/745 does not recognize predicate equivalence for Class IIb/III devices without full clinical data; it mandates Notified Body conformity assessment, Rule 11 software classification, a rigorous Clinical Evaluation Report (CER), Post-Market Clinical Follow-up (PMCF), and EUDAMED UDI registration.",
+"keyPoints": [
+"FDA = Predicate Substantial Equivalence (510(k)) or De Novo + PCCP for AI updates; EU MDR = Rule 11 + Notified Body + CER/PMCF.",
+"Highlight FDA QMSR alignment with ISO 13485:2016 and IEC 62304 software lifecycle classes (A, B, C).",
+"Address algorithm bias, dataset representativeness, and post-market drift monitoring."
+],
+"redFlags": [
+"Assuming an FDA 510(k) predicate automatically satisfies EU MDR clinical evaluation requirements.",
+"Ignoring IEC 62304 software safety classification or FDA 524B SBOM cybersecurity mandates."
+]
+},
+{
+"id": "iq-s3",
+"level": "Senior",
+"roleTarget": "Clinical Engineering Lead / Hospital IT Architect",
+"domain": "Medical Device Cybersecurity (FDA 524B / MDS2)",
+"question": "How do you secure networked medical devices (patient monitors, infusion pumps, imaging modalities) against ransomware without disrupting real-time clinical telemetry or voiding OEM warranties?",
+"modelAnswer": "Apply a defense-in-depth HTM cybersecurity architecture: (1) Require Manufacturer Disclosure Statement for Medical Device Security (MDS2) and Software Bill of Materials (SBOM) during pre-purchase evaluation; (2) Segment medical devices onto dedicated clinical VLANs with strict firewall ACLs permitting only required DICOM/HL7 ports and blocking outbound internet access; (3) Enforce MAC/802.1X network access control, disable unused USB/serial ports, deploy passive medical-IoT network monitoring to detect anomalous traffic, and coordinate validated OEM OS patches during scheduled PM windows.",
+"keyPoints": [
+"Never install unapproved third-party endpoint agents onto FDA/CE-cleared medical devices without OEM validation.",
+"Use MDS2 forms, SBOM vulnerability tracking, and VLAN micro-segmentation as primary hospital controls.",
+"Maintain an offline clinical downtime continuity plan for ICU, OR, and Radiology."
+],
+"redFlags": [
+"Running aggressive active vulnerability scans on live ICU ventilators or infusion pumps (which can crash embedded network stacks).",
+"Connecting legacy Windows-based ultrasound/CT consoles directly to open hospital enterprise networks."
+]
+},
+{
+"id": "iq-s4",
+"level": "Senior",
+"roleTarget": "Director of Biomedical Engineering",
+"domain": "Sentinel Event & Root Cause Analysis (RCA)",
+"question": "A serious adverse event involving an infusion pump or electrosurgical unit occurs in the operating room. Describe your immediate containment, forensic preservation, and Root Cause Analysis protocol.",
+"modelAnswer": "Execute a strict clinical forensic protocol: (1) Immediately quarantine the exact device along with all attached disposables, IV sets, dispersive pads, power cords, and fluid bags—do not wipe logs, change settings, or reset alarms; (2) Photograph control panel settings and extract internal event/error logs with a witness present; (3) Conduct an objective, non-punitive RCA (5-Whys / Fishbone) examining device hardware, human factors/UI workflow, and clinical environment; (4) Submit mandatory regulatory vigilance reports (FDA MedWatch / MOHAP / ECRI) within statutory timelines and implement systemic CAPA.",
+"keyPoints": [
+"Quarantine device + exact disposables/cables in 'as-found' state—never clear device memory before forensic log download.",
+"Distinguish device malfunction from use-error / human factors interface design (IEC 62366).",
+"Coordinate with Hospital Risk Management, Quality, and OEM field engineering for joint inspection."
+],
+"redFlags": [
+"Testing or resetting the suspected device on the floor before sequestering it and preserving disposables.",
+"Treating RCA as individual blame rather than systemic engineering and workflow analysis."
+]
+}
+]

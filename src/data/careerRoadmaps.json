@@ -1,0 +1,197 @@
+[
+  {
+    "id": "track-htm",
+    "title": "Hospital Clinical Engineering & HTM Leadership",
+    "demandBadge": "High Demand · UAE / GCC & India Hospitals",
+    "summary": "Manage life-support hospital fleets, preventive maintenance programs, capital technology planning, and accreditation readiness across tertiary hospitals and healthcare groups.",
+    "certifications": [
+      {
+        "name": "AAMI CBET (Certified Biomedical Equipment Technician)",
+        "url": "aami.org"
+      },
+      {
+        "name": "ACCE CCE (Certified Clinical Engineer)",
+        "url": "accenet.org"
+      }
+    ],
+    "regionalOutlook": {
+      "uaeGcc": "Strong expansion across Abu Dhabi (DOH), Dubai (DHA), and Saudi (CBAHI) tertiary hospital networks; high demand for engineers skilled in CMMS governance, ICU/OR fleet management, and vendor SLA oversight.",
+      "india": "Rapid multi-specialty hospital chain growth (NABH accreditation) driving demand for biomedical engineers, regional HTM managers, and medical gas/equipment compliance leads.",
+      "global": "Aging hospital infrastructure and connected-device cybersecurity create steady leadership openings for Clinical Engineering Managers and HTM Directors."
+    },
+    "studentPath": {
+      "targetRoles": "Biomedical Trainee, Junior BMET, Clinical Engineering Intern",
+      "timeline": "Final Semester -> Months 1–12",
+      "steps": [
+        "Complete a 3–6 month hospital biomedical department internship logging hands-on PMs on patient monitors, infusion pumps, and defibrillators.",
+        "Build a final-year capstone around electrical safety testing (IEC 62353) or CMMS risk-priority scheduling.",
+        "Master fundamental troubleshooting with simulators (ECG, SpO2, NIBP) and prepare a clean PM documentation portfolio."
+      ]
+    },
+    "midLevelPath": {
+      "targetRoles": "Senior Clinical Engineer, HTM Team Lead, Biomedical Manager",
+      "timeline": "Years 3–8+",
+      "steps": [
+        "Earn AAMI CBET or ACCE CCE certification and lead hospital-wide DOH/DHA/CBAHI/NABH biomedical audit readiness.",
+        "Transition from reactive repairs to Capital Replacement Planning (TCO analysis), OEM service contract negotiation, and medical-IoT VLAN security.",
+        "Mentor junior BMETs and align CMMS KPIs (MTBF, uptime %, life-support PM compliance) with hospital executive leadership."
+      ]
+    }
+  },
+  {
+    "id": "track-rd",
+    "title": "Medical Device R&D, Embedded Systems & Biosignals",
+    "demandBadge": "High Growth · Wearables, Robotics & Diagnostics",
+    "summary": "Design, prototype, and verify next-generation diagnostic instruments, wearable biosensors, surgical robotics, and embedded medical hardware/firmware.",
+    "certifications": [
+      {
+        "name": "IEEE EMBS Technical Communities & Standards",
+        "url": "https://embs.org"
+      },
+      {
+        "name": "IEC 60601 Medical Electrical Design Standards",
+        "url": "https://iec.ch"
+      }
+    ],
+    "regionalOutlook": {
+      "uaeGcc": "Growing sovereign health-tech innovation hubs (Abu Dhabi & Dubai) funding AI diagnostics, remote patient monitoring, and local MedTech assembly.",
+      "india": "Major global MedTech R&D centers in Bengaluru, Hyderabad, Pune, and Chennai hiring heavily for embedded firmware, hardware V&V, and mechanical CAD.",
+      "global": "High compensation in North America, EU, and APAC for engineers bridging analog biopotential front-ends, embedded C/Python, and IEC 60601 compliance."
+    },
+    "studentPath": {
+      "targetRoles": "Junior R&D Engineer, Hardware/Firmware V&V Engineer, Test Engineer",
+      "timeline": "Final Semester -> Months 1–12",
+      "steps": [
+        "Build a working hardware-plus-software capstone (e.g., STM32/ESP32 ECG/PPG acquisition with real-time digital filtering and Python visualization).",
+        "Learn schematic capture/PCB layout (KiCad/Altium), signal processing (MATLAB/SciPy), and basic ISO 13485 Design History File (DHF) documentation.",
+        "Publish code, test bench waveforms, and failure-mode analyses in a structured engineering portfolio."
+      ]
+    },
+    "midLevelPath": {
+      "targetRoles": "Senior Systems Engineer, Lead V&V Engineer, R&D Project Manager",
+      "timeline": "Years 3–8+",
+      "steps": [
+        "Own end-to-end Design Controls (User Needs -> Design Inputs -> Verification & Validation) and lead IEC 60601-1 / EMC pre-compliance lab testing.",
+        "Bridge clinical usability studies (IEC 62366) with manufacturing transfer (DFM/DFA) and supplier engineering.",
+        "Add PMP or Systems Engineering credentials to lead cross-functional hardware, firmware, and clinical teams."
+      ]
+    }
+  },
+  {
+    "id": "track-qara",
+    "title": "Regulatory Affairs, Quality Assurance & Clinical Evaluation",
+    "demandBadge": "Recession-Resilient · Global & MENA Market Access",
+    "summary": "Navigate FDA 510(k)/De Novo submissions, EU MDR 2017/745 technical files, ISO 13485 QMS audits, ISO 14971 risk files, and MOHAP/SFDA registrations.",
+    "certifications": [
+      {
+        "name": "RAPS RAC (Regulatory Affairs Certification — Devices)",
+        "url": "https://raps.org"
+      },
+      {
+        "name": "ASQ CMDA / CQE (Certified Medical Device Auditor)",
+        "url": "https://asq.org"
+      }
+    ],
+    "regionalOutlook": {
+      "uaeGcc": "Essential for regional MedTech distributors and manufacturers managing UAE MOHAP, Saudi SFDA, and GCC medical device registrations and post-market vigilance.",
+      "india": "Surging demand due to CDSCO Medical Device Rules (MDR 2017) enforcement and global RA/QA shared-service centers.",
+      "global": "EU MDR, FDA QMSR (ISO 13485 alignment), and AI/SaMD regulations make experienced RA/QA specialists among the hardest roles to fill globally."
+    },
+    "studentPath": {
+      "targetRoles": "Junior QA/RA Associate, Regulatory Documentation Specialist, CAPA Analyst",
+      "timeline": "Final Semester -> Months 1–12",
+      "steps": [
+        "Complete free FDA CDRH Learn modules and map how a Class II device moves from predicate search to 510(k) clearance.",
+        "Practice drafting a sample ISO 14971 Hazard Analysis / FMEA table and Design Traceability Matrix for your final-year project.",
+        "Target entry roles in QMS documentation control, incoming inspection QA, or post-market surveillance."
+      ]
+    },
+    "midLevelPath": {
+      "targetRoles": "Regulatory Affairs Manager, Lead QMS Auditor, Principal Clinical Evaluation Specialist",
+      "timeline": "Years 3–8+",
+      "steps": [
+        "Earn RAPS RAC (Devices) or ASQ Certified Biomedical Auditor (CBA) credential.",
+        "Lead Notified Body EU MDR audits, FDA Pre-Submissions, or multi-country GCC (MOHAP/SFDA) registration portfolios.",
+        "Pivot from hospital BMET/R&D roles into QA/RA by leveraging hands-on device failure-mode and clinical workflow expertise."
+      ]
+    }
+  },
+  {
+    "id": "track-field",
+    "title": "OEM Field Service & Clinical Applications Specialist",
+    "demandBadge": "High Mobility · Top OEM Compensation & Travel",
+    "summary": "Install, calibrate, and troubleshoot high-value imaging, lab, and surgical systems—or train physicians and sonographers on advanced clinical workflows.",
+    "certifications": [
+      {
+        "name": "Fluke Biomedical QA & Electrical Safety Training",
+        "url": "https://flukebiomedical.com"
+      },
+      {
+        "name": "EBME Clinical Engineering & Calibration Guides",
+        "url": "https://ebme.co.uk"
+      }
+    ],
+    "regionalOutlook": {
+      "uaeGcc": "High-volume OEM regional hubs in Dubai & Abu Dhabi serving GCC hospitals with Siemens Healthineers, GE HealthCare, Philips, Medtronic, and Mindray.",
+      "india": "Extensive tier-1 to tier-3 diagnostic center expansion driving continuous hiring for Field Service Engineers (FSE) and Clinical Application Specialists.",
+      "global": "High demand for specialized MRI/CT, Cath-Lab, robotic surgery, and IVD automation field engineers with strong customer communication."
+    },
+    "studentPath": {
+      "targetRoles": "Trainee Field Service Engineer, Junior Clinical Applications Specialist",
+      "timeline": "Final Semester -> Months 1–12",
+      "steps": [
+        "Build strong fundamentals in electronics schematics, power supplies, pneumatics, and Windows/Linux networking diagnostics.",
+        "Develop clear clinical communication skills—Applications Specialists translate complex imaging/lab physics into physician workflows.",
+        "Highlight willingness to travel, customer empathy, and structured root-cause troubleshooting on your CV."
+      ]
+    },
+    "midLevelPath": {
+      "targetRoles": "Senior Modality Specialist (MRI/CT/Cath-Lab), Regional Service Manager, Product Manager",
+      "timeline": "Years 3–8+",
+      "steps": [
+        "Specialize in a high-complexity modality (MRI cryogenics/RF, CT gantries, surgical navigation, or high-throughput IVD analyzers).",
+        "Transition from field execution into Regional Service Operations Management, Technical Training, or OEM Clinical Marketing / Product Management.",
+        "Build executive relationships with hospital Biomedical Directors across GCC/India accounts."
+      ]
+    }
+  },
+  {
+    "id": "track-digital",
+    "title": "MedTech AI, Hospital Interoperability & Clinical Informatics",
+    "demandBadge": "Fastest Growing · Software + Healthcare Convergence",
+"summary": "Architect DICOM/PACS imaging pipelines, HL7 FHIR hospital telemetry integrations, medical device cybersecurity, and validated clinical AI algorithms.",
+"certifications": [
+{
+"name": "HL7 FHIR Foundation & Interoperability Standards",
+"url": "https://hl7.org"
+},
+{
+"name": "MIT PhysioNet & WFDB Biosignal Toolkits",
+"url": "https://physionet.org"
+}
+],
+"regionalOutlook": {
+"uaeGcc": "National health-data exchanges (Malaffi in Abu Dhabi, Nabidh in Dubai) create intense demand for HL7 FHIR, DICOM, and medical-IoT integration engineers.",
+"india": "ABDM (Ayushman Bharat Digital Mission) and global healthcare AI startups hiring biomedical engineers who understand clinical data + Python/ML.",
+"global": "Rapid growth in Software as a Medical Device (SaMD), hospital command centers, and FDA 524B medical cybersecurity."
+},
+"studentPath": {
+"targetRoles": "Junior Clinical Data / Imaging Engineer, MedTech Software QA, Integration Analyst",
+"timeline": "Final Semester -> Months 1–12",
+"steps": [
+"Build a portfolio project using open MIT PhysioNet (ECG/MIMIC) or TCIA DICOM datasets with Python (PyDICOM, WFDB, MONAI).",
+"Learn DICOM C-STORE/MWL networking and HL7 v2 / FHIR JSON resource structures.",
+"Understand IEC 62304 software lifecycle basics so you stand out from pure computer-science graduates."
+]
+},
+"midLevelPath": {
+"targetRoles": "Clinical AI Engineer, Medical Device Cybersecurity Architect, Principal Interoperability Lead",
+"timeline": "Years 3–8+",
+"steps": [
+"Lead hospital-wide telemetry integration (ICU monitors/ventilators -> EMR via HL7/FHIR) and MDS2/SBOM cybersecurity assessments.",
+"For AI/SaMD engineers: master clinical validation, bias auditing, and FDA Predetermined Change Control Plans (PCCP).",
+"Combine clinical domain fluency with cloud/edge architecture to lead digital health product teams."
+]
+}
+}
+]
